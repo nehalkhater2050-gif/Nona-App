@@ -95,9 +95,9 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 <div id="report"></div>
 <script>
 var COLORS=['#efdf9a','#ebc3b0','#e6b8c9','#cfbfe0','#b9d6e8','#bfdcc3'];
-var TABS=[['notes','📝','ملاحظات'],['lists','✅','قوائم'],['vault','🔐','الخزنة'],['acc','💰','حساباتي'],['ach','🏆','إنجازاتي']];
+var TABS=[['lists','✅','قوائم'],['notes','📝','ملاحظات'],['acc','💰','حساباتي'],['vault','🔐','الخزنة'],['ach','🏆','إنجازاتي']];
 var S={notes:[],lists:[],safes:[{id:'s1',name:'الخزنة الرئيسية',open:0}],tx:[],closed:[]};
-var tab='notes',openList=null,showSet=false,askDel=null,askClose=false,txType='in',msg='',askSal=false,pmsg='',renId=null,delRep=null,openAch=null,delAch=null,achMsg='',delRowId=null,achForm=false;
+var tab='acc',openList=null,showSet=false,askDel=null,askClose=false,txType='in',msg='',askSal=false,pmsg='',renId=null,delRep=null,openAch=null,delAch=null,achMsg='',delRowId=null,achForm=false;
 try{var raw=localStorage.getItem('nona_v1');if(raw){var p=JSON.parse(raw);if(p&&p.safes)S=p}}catch(e){}
 if(S.salary==null)S.salary=0;
 if(!S.ach)S.ach=[];
