@@ -79,14 +79,19 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 .gt{width:100%;border-collapse:collapse}
 .gt tr[data-rid]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.gt th,.gt td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--bd);font-size:14px}.gt th{color:var(--mut);font-weight:500}.gt .tt td{font-weight:800;color:var(--pri);border-bottom:0;border-top:2px solid var(--pri);font-size:16px}
 .hd{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#gate{display:none;position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto;align-items:center;justify-content:center;padding:20px}
+#gate.show{display:flex}
+.gbox{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;text-align:center}
 @media print{body>*:not(#report){display:none!important}#report{position:static;display:block!important;padding:0}#report .bar{display:none}}
 </style>
+<script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v17 تجريبية</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v1 تجريبية</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
+<div id="gate"></div>
 <div id="report"></div>
 <script>
 var COLORS=['#efdf9a','#ebc3b0','#e6b8c9','#cfbfe0','#b9d6e8','#bfdcc3'];
@@ -103,7 +108,7 @@ var RM={'#efdf9a':ROWC[0],'#ebc3b0':ROWC[1],'#e6b8c9':ROWC[2],'#cfbfe0':ROWC[3],
 S.ach.forEach(function(l){l.rows.forEach(function(r){if(RM[r.c])r.c=RM[r.c]})});
 var CM={'#fff176':'#efdf9a','#ffab91':'#ebc3b0','#f48fb1':'#e6b8c9','#ce93d8':'#cfbfe0','#81d4fa':'#b9d6e8','#a5d6a7':'#bfdcc3','#ffe03a':'#efdf9a','#ff8a65':'#ebc3b0','#ff5c9d':'#e6b8c9','#b45fd8':'#cfbfe0','#38b6ff':'#b9d6e8','#5fd38d':'#bfdcc3'};
 (S.notes||[]).forEach(function(n){if(CM[n.c])n.c=CM[n.c]});
-function save(){try{localStorage.setItem('nona_v1',JSON.stringify(S))}catch(e){}}
+function save(nt){if(!nt)S.upd=Date.now();try{localStorage.setItem('nona_v1',JSON.stringify(S))}catch(e){}if(!nt)fbPush()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')+' ج.م'}
@@ -225,7 +230,7 @@ function doRenCat(){var v=$('cr').value.trim();if(!v)return;cats(tab).forEach(fu
 function doDelCat(){var id=cf[tab],k=tab;if(k==='lists')S.lcats=S.lcats.filter(function(c){return c.id!==id});else S.cats=S.cats.filter(function(c){return c.id!==id});S[k].forEach(function(x){if(x.cat===id)delete x.cat});cf[k]='all';delCat=false;catMgr=false;save();render()}
 function pickCat(k,id){var p=$('pop');p.className='show';p.innerHTML='<div class="pbox" style="height:auto;max-height:80vh;overflow-y:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">نقل إلى تصنيف</b>'+(cats(k).length?'':'<p style="text-align:center;color:var(--mut);margin:0">لا توجد تصنيفات بعد. أضيفي تصنيفاً من أعلى الصفحة.</p>')+cats(k).map(function(c){return '<button class="btn ghost" onclick="setCat(\''+k+'\',\''+id+'\',\''+c.id+'\')">'+esc(c.name)+'</button>'}).join('')+'<button class="btn ghost" onclick="setCat(\''+k+'\',\''+id+'\',\'\')">بدون تصنيف</button><button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>'}
 function setCat(k,id,c){S[k].forEach(function(x){if(x.id===id){if(c)x.cat=c;else delete x.cat}});save();closePop()}
-function openBackup(){var p=$('pop');p.className='show';p.innerHTML='<div class="pbox bk" style="height:auto;max-height:85vh;overflow-y:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">💾 نسخة احتياطية</b><p style="margin:0;font-size:13px;color:var(--mut)">لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" readonly style="height:110px">'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b style="margin-top:6px">استيراد</b><textarea id="bi" placeholder="الصقي النسخة هنا" style="height:90px"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" style="font-size:13px;text-align:center"></span><button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>'}
+function openBackup(){var p=$('pop');p.className='show';p.innerHTML='<div class="pbox bk" style="height:auto;max-height:85vh;overflow-y:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">💾 نسخة احتياطية</b>'+acctRow()+'<p style="margin:0;font-size:13px;color:var(--mut)">لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" readonly style="height:110px">'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b style="margin-top:6px">استيراد</b><textarea id="bi" placeholder="الصقي النسخة هنا" style="height:90px"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" style="font-size:13px;text-align:center"></span><button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>'}
 function copyBk(){var t=$('bk'),m=$('bm'),ok=false;t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(e){}try{ok=document.execCommand('copy')}catch(e){}if(ok){m.className='in';m.textContent='تم النسخ ✓';return}if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){m.className='in';m.textContent='تم النسخ ✓'},function(){m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'});return}m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'}
 function doImport(){var m=$('bm');try{var o=JSON.parse($('bi').value.trim());if(!o||!o.safes||!o.notes||!o.lists)throw 0;S=o;if(S.salary==null)S.salary=0;S.tx=S.tx||[];S.closed=S.closed||[];S.ach=S.ach||[];S.cats=S.cats||[];S.lcats=S.lcats||JSON.parse(JSON.stringify(S.cats));save();applyTheme();closePop()}catch(e){m.className='out';m.textContent='النص غير صالح. تأكدي من لصق النسخة كاملة.'}}
 function addAch(){var v=$('an').value.trim();if(!v)return;S.ach.push({id:uid(),name:v,rows:[]});save();render()}
@@ -336,6 +341,85 @@ function showReport(id){
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 applyTheme();
 render();
+
+/* ---- Firebase login + cloud sync ---- */
+var FBU=null,FBdb=null,FBauth=null,FBon=false,GL=false,skipLogin=false,pushT=null,SYNC='';
+function fbEnabled(){var c=window.FB_CONFIG;return !!(c&&c.apiKey&&String(c.apiKey).indexOf('PASTE')<0)}
+function fbFail(){GL=false;FBon=false;renderGate()}
+function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=fbFail;document.head.appendChild(s)}
+function fbInit(){
+ var B='https://www.gstatic.com/firebasejs/10.12.2/';
+ loadScript(B+'firebase-app-compat.js',function(){
+  loadScript(B+'firebase-auth-compat.js',function(){
+   loadScript(B+'firebase-firestore-compat.js',function(){
+    try{
+     firebase.initializeApp(window.FB_CONFIG);
+     FBauth=firebase.auth();FBdb=firebase.firestore();FBon=true;
+     FBauth.onAuthStateChanged(function(u){GL=false;FBU=u;if(u)pullNow();renderGate()});
+    }catch(e){fbFail()}
+   });
+  });
+ });
+}
+function authMsg(c){
+ var m={'auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/user-not-found':'البريد أو كلمة السر غير صحيحة.','auth/wrong-password':'البريد أو كلمة السر غير صحيحة.','auth/invalid-credential':'البريد أو كلمة السر غير صحيحة.','auth/email-already-in-use':'هذا البريد مسجّل من قبل، استخدمي «دخول».','auth/weak-password':'كلمة السر ضعيفة (6 أحرف على الأقل).','auth/network-request-failed':'تعذّر الاتصال بالإنترنت.','auth/too-many-requests':'محاولات كثيرة، حاولي لاحقاً.'};
+ return m[c]||'حدث خطأ، حاولي مرة أخرى.';
+}
+function renderGate(){
+ var g=$('gate');
+ if(GL){g.className='show';g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 حسابات نونا</h2><p style="color:var(--mut)">جارٍ التحميل...</p></div>';return}
+ if(!FBon||FBU||skipLogin){g.className='';g.innerHTML='';return}
+ g.className='show';
+ g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 حسابات نونا</h2><p style="margin:0;color:var(--mut)">سجّلي الدخول لتُحفظ بياناتك وتفتحيها من أي جهاز.</p><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="gp" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" style="direction:ltr"><button class="btn" onclick="doAuth(false)">دخول</button><button class="btn ghost" onclick="doAuth(true)">إنشاء حساب جديد</button><button class="x" style="color:var(--mut);font-size:14px" onclick="doReset()">نسيتُ كلمة السر</button><span id="gm" style="font-size:13px"></span><button class="x" style="color:var(--mut);font-size:13px" onclick="skipLogin=true;renderGate()">متابعة بدون حساب</button></div>';
+}
+function doAuth(create){
+ var e=$('ge').value.trim(),p=$('gp').value,m=$('gm');m.className='';m.textContent='';
+ if(!e||!p){m.className='out';m.textContent='أدخلي البريد وكلمة السر.';return}
+ m.textContent='جارٍ التحقق...';
+ var pr=create?FBauth.createUserWithEmailAndPassword(e,p):FBauth.signInWithEmailAndPassword(e,p);
+ pr.catch(function(er){m.className='out';m.textContent=authMsg(er&&er.code)});
+}
+function doReset(){
+ var e=$('ge').value.trim(),m=$('gm');
+ if(!e){m.className='out';m.textContent='اكتبي بريدك أولاً ثم اضغطي «نسيتُ كلمة السر».';return}
+ FBauth.sendPasswordResetEmail(e).then(function(){m.className='in';m.textContent='أُرسل رابط إعادة التعيين إلى بريدك.'},function(er){m.className='out';m.textContent=authMsg(er&&er.code)});
+}
+function docRef(){return FBdb.collection('users').doc(FBU.uid)}
+function setSync(ok){SYNC=ok?'✓ تمت':'⚠ تعذّرت، ستُعاد المحاولة'}
+function fbPush(){if(!FBon||!FBU)return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
+function pushNow(){
+ if(!FBon||!FBU)return;
+ docRef().set({data:JSON.stringify(S),upd:S.upd||Date.now()}).then(function(){setSync(true)},function(){setSync(false)});
+}
+function normalize(){
+ if(S.salary==null)S.salary=0;
+ ['notes','lists','safes','tx','closed','ach','cats','lcats'].forEach(function(k){if(!S[k])S[k]=[]});
+}
+function emptyLocal(){return !S.notes.length&&!S.lists.length&&!S.tx.length&&!S.ach.length&&!S.closed.length&&S.safes.length<=1&&!(S.safes[0]&&+S.safes[0].open)}
+function adopt(o,ru){var th=S.theme;S=o;normalize();if(th)S.theme=th;S.upd=ru;save(true);applyTheme();render()}
+function pullNow(){
+ if(!FBon||!FBU)return;
+ docRef().get().then(function(d){
+  if(d.exists){
+   var r=d.data(),ru=r.upd||0;
+   if(ru>(S.upd||0)||emptyLocal()){try{adopt(JSON.parse(r.data),ru);setSync(true)}catch(e){}}
+   else if((S.upd||0)>ru)pushNow();
+   else setSync(true);
+  }else pushNow();
+ },function(){setSync(false)});
+}
+function acctRow(){
+ if(!FBon)return '';
+ if(!FBU)return '<div style="text-align:center;font-size:13px;color:var(--mut)">غير مسجّلة الدخول <button class="x" style="color:var(--pri);font-size:13px" onclick="skipLogin=false;closePop();renderGate()">تسجيل الدخول</button></div>';
+ return '<div style="text-align:center;font-size:13px;direction:ltr">'+esc(FBU.email)+'</div><div style="text-align:center;font-size:13px;color:var(--mut)">المزامنة: '+(SYNC||'—')+'</div><button class="btn ghost" onclick="doOut()">تسجيل الخروج (يمسح بيانات هذا الجهاز فقط)</button>';
+}
+function doOut(){
+ var m=$('bm');
+ docRef().set({data:JSON.stringify(S),upd:S.upd||Date.now()}).then(function(){return FBauth.signOut()}).then(function(){try{localStorage.removeItem('nona_v1')}catch(e){}location.reload()}).catch(function(){m.className='out';m.textContent='تعذّر الحفظ في السحابة (لا يوجد اتصال)، لم يتم الخروج.'});
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pullNow()});
+window.addEventListener('online',function(){pullNow()});
+if(fbEnabled()){GL=true;renderGate();fbInit();setTimeout(function(){if(GL){GL=false;renderGate()}},8000)}
 </script>
 </body>
 </html>
