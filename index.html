@@ -163,7 +163,8 @@ function endDrag(e,cancel){
 }
 document.addEventListener('pointerup',function(e){endDrag(e,false)});
 document.addEventListener('pointercancel',function(e){endDrag(e,true)});
-function dropOn(k,id,tid){
+function dropItem(id,tid){pmsg='';var a=curList().items,i=a.findIndex(function(x){return x.id===id}),j=a.findIndex(function(x){return x.id===tid});if(i<0||j<0||i===j){render();return}if(!!a[i].d!==!!a[j].d){pmsg='لا يمكن النقل بين البنود المنجزة وغير المنجزة.';render();return}var it=a.splice(i,1)[0];a.splice(j,0,it);save();render()}
+function dropOn(k,id,tid){if(k==='items'){dropItem(id,tid);return}
  pmsg='';var a=ordered(S[k]);
  var i=a.findIndex(function(x){return x.id===id}),j=a.findIndex(function(x){return x.id===tid});
  if(i<0||j<0||i===j){render();return}
@@ -246,7 +247,7 @@ function closePop(){$('pop').className='';$('pop').innerHTML='';render()}
 function delNote(id){S.notes=S.notes.filter(function(n){return n.id!==id});save();render()}
 /* ---- lists ---- */
 function vLists(){S.lists=ordered(S.lists);if(openList)return vLists0();var _a=S.lists;S.lists=_a.filter(function(l){return inCat('lists',l)});try{return catBar('lists')+vLists0()}finally{S.lists=_a}}
-function vLists0(){
+function vLists0(){S.lists.forEach(function(l){l.items.forEach(function(i){if(!i.id)i.id=uid()});l.items=l.items.filter(function(i){return !i.d}).concat(l.items.filter(function(i){return i.d}))});
  var l=S.lists.filter(function(x){return x.id===openList})[0];
  if(!l){
   var h='<div class="card row"><input id="ln" placeholder="اسم القائمة (مثلاً: مشتريات)"><button class="btn fit" onclick="addList()">إضافة</button></div>';
@@ -256,15 +257,15 @@ function vLists0(){
   return h;
  }
  var h='<button class="btn ghost" onclick="openList=null;render()">→ كل القوائم</button><div class="card"><h2 style="margin:0 0 8px">'+esc(l.name)+'</h2><div class="row"><input id="ti" placeholder="مهمة جديدة" onkeydown="if(event.key===\'Enter\')addItem()"><button class="btn fit" onclick="addItem()">+</button></div>';
- l.items.forEach(function(i,k){h+='<div class="todo '+(i.d?'done':'')+'"><input type="checkbox" '+(i.d?'checked':'')+' onchange="tick('+k+')"><span>'+esc(i.t)+'</span><button class="x" onclick="delItem('+k+')">✕</button></div>'});
+ l.items.forEach(function(i,k){h+='<div class="todo '+(i.d?'done':'')+'" data-k="items" data-id="'+i.id+'"><input type="checkbox" '+(i.d?'checked':'')+' onchange="tick('+k+')"><span>'+esc(i.t)+'</span><button class="x hd">⠿</button><button class="x" onclick="delItem('+k+')">✕</button></div>'});
  if(!l.items.length)h+='<div class="empty">القائمة فارغة</div>';
  return h+'</div>';
 }
 function curList(){return S.lists.filter(function(x){return x.id===openList})[0]}
 function addList(){var v=$('ln').value.trim();if(!v)return;S.lists.push({id:uid(),name:v,items:[],cat:catOf('lists')});save();render()}
 function delList(id){S.lists=S.lists.filter(function(x){return x.id!==id});save();render()}
-function addItem(){var v=$('ti').value.trim();if(!v)return;curList().items.push({t:v,d:false});save();render();$('ti').focus()}
-function tick(k){var i=curList().items[k];i.d=!i.d;save();render()}
+function addItem(){var v=$('ti').value.trim();if(!v)return;var its=curList().items,fd=its.findIndex(function(x){return x.d}),nw={id:uid(),t:v,d:false};if(fd<0)its.push(nw);else its.splice(fd,0,nw);save();render();$('ti').focus()}
+function tick(k){var a=curList().items,i=a.splice(k,1)[0];i.d=!i.d;if(i.d)a.push(i);else{var fd=a.findIndex(function(x){return x.d});if(fd<0)a.push(i);else a.splice(fd,0,i)}save();render()}
 function delItem(k){curList().items.splice(k,1);save();render()}
 /* ---- vault ---- */
 function vVault(){
