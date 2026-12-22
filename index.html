@@ -97,7 +97,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 var COLORS=['#efdf9a','#ebc3b0','#e6b8c9','#cfbfe0','#b9d6e8','#bfdcc3'];
 var TABS=[['lists','✅','قوائم'],['notes','📝','ملاحظات'],['acc','💰','حساباتي'],['vault','🔐','الخزنة'],['ach','🏆','إنجازاتي']];
 var S={notes:[],lists:[],safes:[{id:'s1',name:'الخزنة الرئيسية',open:0}],tx:[],closed:[]};
-var tab='acc',openList=null,showSet=false,askDel=null,askClose=false,txType='in',msg='',askSal=false,pmsg='',renId=null,delRep=null,openAch=null,delAch=null,achMsg='',delRowId=null,achForm=false;
+var tab='acc',openList=null,showSet=false,askDel=null,askClose=false,txType='out',msg='',askSal=false,pmsg='',renId=null,delRep=null,openAch=null,delAch=null,achMsg='',delRowId=null,achForm=false;
 try{var raw=localStorage.getItem('nona_v1');if(raw){var p=JSON.parse(raw);if(p&&p.safes)S=p}}catch(e){}
 if(S.salary==null)S.salary=0;
 if(!S.ach)S.ach=[];
@@ -116,9 +116,9 @@ function mname(d){return new Date(d||Date.now()).toLocaleDateString('ar-EG',{mon
 function bal(s){var b=+s.open||0;S.tx.forEach(function(t){if(t.safe===s.id)b+=t.type==='in'?t.amt:-t.amt});return b}
 function total(){return S.safes.reduce(function(a,s){return a+(s.hide?0:bal(s))},0)}
 function cur(){return S.tx.filter(function(t){return !t.cid})}
-function sumTx(l){var i=0,o=0;l.forEach(function(t){t.type==='in'?i+=t.amt:o+=t.amt});return{i:i,o:o,n:i-o}}
+function sumTx(l){var i=0,o=0;l.forEach(function(t){if(t.tr)return;t.type==='in'?i+=t.amt:o+=t.amt});return{i:i,o:o,n:i-o}}
 function $(id){return document.getElementById(id)}
-function go(t){tab=t;showSet=false;askDel=null;askClose=false;askSal=false;pmsg='';renId=null;delRep=null;delAch=null;delRowId=null;achForm=false;addCat=false;renCat=false;delCat=false;catMgr=false;achMsg='';msg='';render()}
+function go(t){tab=t;showSet=false;askDel=null;askClose=false;askSal=false;pmsg='';renId=null;delRep=null;delAch=null;delRowId=null;achForm=false;addCat=false;renCat=false;delCat=false;catMgr=false;showTr=false;trMsg='';achMsg='';msg='';render()}
 function render(){
  $('nav').innerHTML=TABS.map(function(t){return '<button class="'+(tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');
  $('app').innerHTML=(pmsg&&(tab==='notes'||tab==='lists')?'<div class="card out" style="margin:0 0 8px">'+pmsg+'</div>':'')+({notes:vNotes,lists:vLists,vault:vVault,acc:vAcc,ach:vAch})[tab]();
@@ -185,7 +185,7 @@ function vAch(){
    h+='<div class="card row" data-k="ach" data-id="'+x.id+'" onclick="openAch=\''+x.id+'\';achMsg=\'\';achForm=false;render()"><div><b>'+esc(x.name)+'</b><small style="color:var(--mut);display:block">'+x.rows.length+' بند · الإجمالي '+fmt(achTotal(x))+'</small></div><button class="x fit hd" onclick="event.stopPropagation()">⠿</button>'+(delAch===x.id?'<button class="btn red fit" style="padding:6px 10px" onclick="event.stopPropagation();delAchList(\''+x.id+'\')">تأكيد الحذف</button>':'<button class="x fit" onclick="event.stopPropagation();delAch=\''+x.id+'\';render()">🗑</button>')+'</div>'});
   if(!S.ach.length)h+='<div class="empty">أنشئي أول قائمة إنجازات</div>';
   return h}
- h='<button class="btn ghost" onclick="openAch=null;render()">→ كل القوائم</button><div class="card row"><h2 style="margin:0">'+esc(l.name)+'</h2><button class="btn fit" onclick="achForm=!achForm;achMsg=\'\';render()">'+(achForm?'✕ إخفاء':'+ إضافة')+'</button></div><div class="card" style="display:'+(achForm?'block':'none')+'"><input id="at" placeholder="البند"><div style="height:8px"></div><div class="row"><input id="ad" type="month" value="'+today().slice(0,7)+'"><input id="aa" type="number" inputmode="decimal" placeholder="المبلغ"></div><div style="height:8px"></div><button class="btn" style="width:100%" onclick="addRow()">إضافة بند</button>'+(achMsg?'<p class="out" style="margin:8px 0 0">'+achMsg+'</p>':'')+'</div>';
+ h='<button class="btn ghost" onclick="openAch=null;render()">→ كل القوائم</button><div class="card row"><h2 style="margin:0">'+esc(l.name)+'</h2><button class="x fit" onclick="renameDlg(\'ach\',\''+l.id+'\')">✏️</button><button class="btn fit" onclick="achForm=!achForm;achMsg=\'\';render()">'+(achForm?'✕ إخفاء':'+ إضافة')+'</button></div><div class="card" style="display:'+(achForm?'block':'none')+'"><input id="at" placeholder="البند"><div style="height:8px"></div><div class="row"><input id="ad" type="month" value="'+today().slice(0,7)+'"><input id="aa" type="number" inputmode="decimal" placeholder="المبلغ"></div><div style="height:8px"></div><button class="btn" style="width:100%" onclick="addRow()">إضافة بند</button>'+(achMsg?'<p class="out" style="margin:8px 0 0">'+achMsg+'</p>':'')+'</div>';
  h+='<div class="card" style="padding:6px;overflow-x:auto"><table class="gt"><tr><th>#</th><th>البند</th><th>التاريخ</th><th>المبلغ</th><th></th></tr>';
  l.rows.slice().sort(function(a,b){return (a.d||'9999').localeCompare(b.d||'9999')}).forEach(function(r,i){h+='<tr data-rid="'+r.id+'" oncontextmenu="return false" style="'+(r.c?'background:'+r.c+';color:#1a0f14':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.t)+'</td><td>'+(r.d?new Date(r.d.slice(0,7)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}):'—')+'</td><td>'+fmt(+r.a||0)+'</td><td style="white-space:nowrap">'+(delRowId===r.id?'<button class="btn red" style="padding:4px 8px;font-size:12px" onclick="delRow(\''+r.id+'\')">تأكيد</button> <button class="x" onclick="delRowId=null;render()">↩</button>':'<button class="x" onclick="delRowId=\''+r.id+'\';render()">✕</button>')+'</td></tr>'});
  if(!l.rows.length)h+='<tr><td colspan="5" class="empty">لا توجد بنود بعد</td></tr>';
@@ -234,6 +234,69 @@ function setCat(k,id,c){S[k].forEach(function(x){if(x.id===id){if(c)x.cat=c;else
 function openBackup(){var p=$('pop');p.className='show';p.innerHTML='<div class="pbox bk" style="height:auto;max-height:85vh;overflow-y:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">💾 نسخة احتياطية</b>'+acctRow()+'<p style="margin:0;font-size:13px;color:var(--mut)">لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" readonly style="height:110px">'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b style="margin-top:6px">استيراد</b><textarea id="bi" placeholder="الصقي النسخة هنا" style="height:90px"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" style="font-size:13px;text-align:center"></span><button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>'}
 function copyBk(){var t=$('bk'),m=$('bm'),ok=false;t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(e){}try{ok=document.execCommand('copy')}catch(e){}if(ok){m.className='in';m.textContent='تم النسخ ✓';return}if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){m.className='in';m.textContent='تم النسخ ✓'},function(){m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'});return}m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'}
 function doImport(){var m=$('bm');try{var o=JSON.parse($('bi').value.trim());if(!o||!o.safes||!o.notes||!o.lists)throw 0;S=o;if(S.salary==null)S.salary=0;S.tx=S.tx||[];S.closed=S.closed||[];S.ach=S.ach||[];S.cats=S.cats||[];S.lcats=S.lcats||JSON.parse(JSON.stringify(S.cats));save();applyTheme();closePop()}catch(e){m.className='out';m.textContent='النص غير صالح. تأكدي من لصق النسخة كاملة.'}}
+var showTr=false,trMsg='';
+function fmtI(n){return (Math.round(n)||0).toLocaleString('en-US')+' ج.م'}
+function rbals(){
+ var vis=S.safes.filter(function(s){return !s.hide}),R={};
+ S.safes.forEach(function(s){R[s.id]=Math.round(bal(s))});
+ var tot=Math.round(vis.reduce(function(a,s){return a+bal(s)},0));
+ var fl=vis.map(function(s){var b=bal(s),f=Math.floor(b);return{s:s,f:f,r:b-f}});
+ var diff=tot-fl.reduce(function(a,x){return a+x.f},0);
+ fl.sort(function(a,b){return b.r-a.r});
+ fl.forEach(function(x,i){R[x.s.id]=x.f+(i<diff?1:0)});
+ return R;
+}
+function trBox(){
+ if(S.safes.length<2)return '';
+ var h='<button class="btn" style="width:100%;margin-bottom:10px" onclick="showTr=!showTr;trMsg=\'\';render()">'+(showTr?'✕ إخفاء':'↔ تحويل بين الخزن')+'</button>';
+ if(!showTr)return h;
+ var o=S.safes.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' ('+fmt(bal(s))+')</option>'}).join('');
+ var o2=S.safes.map(function(s,i){return '<option value="'+s.id+'"'+(i===1?' selected':'')+'>'+esc(s.name)+' ('+fmt(bal(s))+')</option>'}).join('');
+ return h+'<div class="card"><b>من</b><div style="height:6px"></div><select id="tf">'+o+'</select><div style="height:8px"></div><b>إلى</b><div style="height:6px"></div><select id="tt">'+o2+'</select><div style="height:8px"></div><input id="tm" type="number" inputmode="decimal" placeholder="المبلغ"><div style="height:8px"></div><button class="btn" style="width:100%" onclick="doTransfer()">تحويل</button>'+(trMsg?'<p class="out" style="margin:8px 0 0">'+trMsg+'</p>':'')+'</div>';
+}
+function doTransfer(){
+ var f=$('tf').value,t=$('tt').value,a=parseFloat($('tm').value);
+ if(f===t){trMsg='اختاري خزنتين مختلفتين.';render();return}
+ if(!(a>0)){trMsg='أدخلي مبلغاً صحيحاً.';render();return}
+ var fs=S.safes.filter(function(s){return s.id===f})[0],ts=S.safes.filter(function(s){return s.id===t})[0];
+ if(!fs||!ts)return;
+ if(a>bal(fs)+0.001){trMsg='رصيد «'+esc(fs.name)+'» لا يكفي لهذا التحويل.';render();return}
+ var id=uid(),d=Date.now();
+ S.tx.push({id:uid(),type:'out',amt:a,safe:f,note:'تحويل إلى '+ts.name,date:d,cid:null,tr:id});
+ S.tx.push({id:uid(),type:'in',amt:a,safe:t,note:'تحويل من '+fs.name,date:d,cid:null,tr:id});
+ trMsg='';showTr=false;save();render();
+}
+var delKid=null;
+function findList(id,a){a=a||S.lists;for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i];var r=findList(id,a[i].kids||[]);if(r)return r}return null}
+function parentOf(id,a,p){a=a||S.lists;for(var i=0;i<a.length;i++){if(a[i].id===id)return p||null;var r=parentOf(id,a[i].kids||[],a[i].id);if(r)return r}return null}
+function normList(l){l.items.forEach(function(i){if(!i.id)i.id=uid()});l.items=l.items.filter(function(i){return !i.d}).concat(l.items.filter(function(i){return i.d}));(l.kids||[]).forEach(normList)}
+function backBtn(){var p=parentOf(openList),pl=p?findList(p):null;return '<button class="btn ghost" onclick="openList='+(p?'\''+p+'\'':'null')+';delKid=null;render()">→ '+(pl?esc(pl.name):'كل القوائم')+'</button>'}
+function listTitle(l){return '<div class="row" style="margin-bottom:8px"><h2 style="margin:0">'+esc(l.name)+'</h2><button class="x fit" onclick="renameDlg(\'list\',\''+l.id+'\')">✏️</button></div>'}
+function subBox(l){
+ if(!l)return '';
+ l.kids=l.kids||[];
+ var h='<div class="card"><b>قوائم فرعية</b><div style="height:8px"></div><div class="row"><input id="sl" placeholder="اسم قائمة فرعية"><button class="btn fit" onclick="addKid()">إضافة</button></div>';
+ l.kids.forEach(function(k){
+  var d=k.items.filter(function(i){return i.d}).length,n=(k.kids||[]).length;
+  h+='<div class="tx" style="cursor:pointer" onclick="openList=\''+k.id+'\';delKid=null;render()"><span><b>'+esc(k.name)+'</b><small>'+d+' / '+k.items.length+' تمت'+(n?' · '+n+' قوائم فرعية':'')+'</small></span>'+(delKid===k.id?'<button class="btn red fit" style="padding:6px 10px" onclick="event.stopPropagation();doDelKid(\''+k.id+'\')">تأكيد الحذف</button>':'<button class="x" onclick="event.stopPropagation();delKid=\''+k.id+'\';render()">🗑</button>')+'</div>';
+ });
+ if(!l.kids.length)h+='<div class="empty" style="padding:10px">لا توجد قوائم فرعية</div>';
+ return h+'</div>';
+}
+function addKid(){var l=findList(openList),v=$('sl').value.trim();if(!l||!v)return;(l.kids=l.kids||[]).push({id:uid(),name:v,items:[],kids:[]});save();render()}
+function doDelKid(id){var l=findList(openList);if(!l)return;l.kids=(l.kids||[]).filter(function(k){return k.id!==id});delKid=null;save();render()}
+function renameDlg(kind,id){
+ var x=kind==='ach'?S.ach.filter(function(a){return a.id===id})[0]:findList(id);if(!x)return;
+ var p=$('pop');p.className='show';
+ p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:12px"><b style="text-align:center">تعديل الاسم</b><input id="rnm" value="'+esc(x.name)+'"><div class="row"><button class="btn" onclick="saveRename(\''+kind+'\',\''+id+'\')">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div></div>';
+ var i=$('rnm');if(i){i.focus();i.select()}
+}
+function saveRename(kind,id){
+ var v=$('rnm').value.trim();if(!v)return;
+ var x=kind==='ach'?S.ach.filter(function(a){return a.id===id})[0]:findList(id);
+ if(x)x.name=v;save();closePop();
+}
+function kidsView(a,dp){var h='';a.forEach(function(k){var d=k.items.filter(function(i){return i.d}).length;h+='<div onclick="event.stopPropagation();openList=\''+k.id+'\';render()" style="margin-top:6px;margin-inline-start:'+(dp*14)+'px;padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span>• '+esc(k.name)+'</span><small style="color:var(--mut)">'+d+' / '+k.items.length+' تمت</small></div>'+kidsView(k.kids||[],dp+1)});return h}
 function addAch(){var v=$('an').value.trim();if(!v)return;S.ach.push({id:uid(),name:v,rows:[]});save();render()}
 function delAchList(id){S.ach=S.ach.filter(function(x){return x.id!==id});delAch=null;save();render()}
 function addRow(){var t=$('at').value.trim();if(!t){achMsg='أدخلي اسم البند.';render();return}curAch().rows.push({id:uid(),t:t,d:$('ad').value,a:parseFloat($('aa').value)||0});achMsg='';save();render()}
@@ -246,32 +309,32 @@ function popColor(id,c){S.notes.forEach(function(n){if(n.id===id)n.c=c});save();
 function closePop(){$('pop').className='';$('pop').innerHTML='';render()}
 function delNote(id){S.notes=S.notes.filter(function(n){return n.id!==id});save();render()}
 /* ---- lists ---- */
-function vLists(){S.lists=ordered(S.lists);if(openList)return vLists0();var _a=S.lists;S.lists=_a.filter(function(l){return inCat('lists',l)});try{return catBar('lists')+vLists0()}finally{S.lists=_a}}
-function vLists0(){S.lists.forEach(function(l){l.items.forEach(function(i){if(!i.id)i.id=uid()});l.items=l.items.filter(function(i){return !i.d}).concat(l.items.filter(function(i){return i.d}))});
- var l=S.lists.filter(function(x){return x.id===openList})[0];
+function vLists(){S.lists=ordered(S.lists);if(openList)return vLists0()+subBox(findList(openList));var _a=S.lists;S.lists=_a.filter(function(l){return inCat('lists',l)});try{return catBar('lists')+vLists0()}finally{S.lists=_a}}
+function vLists0(){S.lists.forEach(normList);
+ var l=findList(openList);
  if(!l){
   var h='<div class="card row"><input id="ln" placeholder="اسم القائمة (مثلاً: مشتريات)"><button class="btn fit" onclick="addList()">إضافة</button></div>';
   S.lists.forEach(function(x){var d=x.items.filter(function(i){return i.d}).length;
-   h+='<div class="card row" data-k="lists" data-id="'+x.id+'" onclick="openList=\''+x.id+'\';render()"><div><b>'+esc(x.name)+'</b><small style="color:var(--mut);display:block">'+d+' / '+x.items.length+' تمت'+(x.cat&&catNameK(x.cat,'lists')?' · 🏷 '+esc(catNameK(x.cat,'lists')):'')+'</small></div><button class="x fit" onclick="event.stopPropagation();pickCat(\'lists\',\''+x.id+'\')">🏷</button><button class="x fit" style="opacity:'+(x.pin?1:.45)+'" onclick="event.stopPropagation();pinItem(\'lists\',\''+x.id+'\')">📌</button><button class="x fit hd" onclick="event.stopPropagation()">⠿</button><button class="x fit" onclick="event.stopPropagation();delList(\''+x.id+'\')">🗑</button></div>'});
+   h+='<div class="card" data-k="lists" data-id="'+x.id+'"><div class="row" onclick="openList=\''+x.id+'\';render()"><div><b>'+esc(x.name)+'</b><small style="color:var(--mut);display:block">'+d+' / '+x.items.length+' تمت'+(x.cat&&catNameK(x.cat,'lists')?' · 🏷 '+esc(catNameK(x.cat,'lists')):'')+'</small></div><button class="x fit" onclick="event.stopPropagation();pickCat(\'lists\',\''+x.id+'\')">🏷</button><button class="x fit" style="opacity:'+(x.pin?1:.45)+'" onclick="event.stopPropagation();pinItem(\'lists\',\''+x.id+'\')">📌</button><button class="x fit hd" onclick="event.stopPropagation()">⠿</button><button class="x fit" onclick="event.stopPropagation();delList(\''+x.id+'\')">🗑</button></div>'+kidsView(x.kids||[],1)+'</div>'});
   if(!S.lists.length)h+='<div class="empty">أنشئي أول قائمة</div>';
   return h;
  }
- var h='<button class="btn ghost" onclick="openList=null;render()">→ كل القوائم</button><div class="card"><h2 style="margin:0 0 8px">'+esc(l.name)+'</h2><div class="row"><input id="ti" placeholder="مهمة جديدة" onkeydown="if(event.key===\'Enter\')addItem()"><button class="btn fit" onclick="addItem()">+</button></div>';
+ var h=''+backBtn()+'<div class="card">'+listTitle(l)+'<div class="row"><input id="ti" placeholder="مهمة جديدة" onkeydown="if(event.key===\'Enter\')addItem()"><button class="btn fit" onclick="addItem()">+</button></div>';
  l.items.forEach(function(i,k){h+='<div class="todo '+(i.d?'done':'')+'" data-k="items" data-id="'+i.id+'"><input type="checkbox" '+(i.d?'checked':'')+' onchange="tick('+k+')"><span>'+esc(i.t)+'</span><button class="x hd">⠿</button><button class="x" onclick="delItem('+k+')">✕</button></div>'});
  if(!l.items.length)h+='<div class="empty">القائمة فارغة</div>';
  return h+'</div>';
 }
-function curList(){return S.lists.filter(function(x){return x.id===openList})[0]}
+function curList(){return findList(openList)}
 function addList(){var v=$('ln').value.trim();if(!v)return;S.lists.push({id:uid(),name:v,items:[],cat:catOf('lists')});save();render()}
 function delList(id){S.lists=S.lists.filter(function(x){return x.id!==id});save();render()}
 function addItem(){var v=$('ti').value.trim();if(!v)return;var its=curList().items,fd=its.findIndex(function(x){return x.d}),nw={id:uid(),t:v,d:false};if(fd<0)its.push(nw);else its.splice(fd,0,nw);save();render();$('ti').focus()}
 function tick(k){var a=curList().items,i=a.splice(k,1)[0];i.d=!i.d;if(i.d)a.push(i);else{var fd=a.findIndex(function(x){return x.d});if(fd<0)a.push(i);else a.splice(fd,0,i)}save();render()}
 function delItem(k){curList().items.splice(k,1);save();render()}
 /* ---- vault ---- */
-function vVault(){
- var h='<div class="total"><small>الإجمالي</small><b>'+fmt(total())+'</b>'+(S.safes.some(function(s){return s.hide})?'<small style="font-size:12px">لا يشمل الخزن غير المحسوبة</small>':'')+'</div><div class="card"><div class="row" style="margin-bottom:4px"><b>الخزن</b><button class="btn ghost fit" onclick="showSet=!showSet;askDel=null;render()">⚙️ الإعدادات</button></div>';
+function vVault(){var RB=rbals();
+ var h='<div class="total"><small>الإجمالي</small><b>'+fmtI(Math.round(total()))+'</b>'+(S.safes.some(function(s){return s.hide})?'<small style="font-size:12px">لا يشمل الخزن غير المحسوبة</small>':'')+'</div>'+salBox()+trBox()+'<div class="card"><div class="row" style="margin-bottom:4px"><b>الخزن</b><button class="btn ghost fit" onclick="showSet=!showSet;askDel=null;render()">⚙️ الإعدادات</button></div>';
  S.safes.forEach(function(s){
-  h+='<div class="safe" style="'+(s.hide?'opacity:.55':'')+'"><span>'+esc(s.name)+(s.hide?'<small style="display:block;color:var(--mut);font-size:11px">غير محسوبة في الإجمالي</small>':'')+'</span><span style="display:flex;align-items:center;gap:6px"><b>'+fmt(bal(s))+'</b><button class="x" title="إخفاء من الإجمالي" onclick="toggleHide(\''+s.id+'\')">'+(s.hide?'🙈':'🐵')+'</button>';
+  h+='<div class="safe" data-k="safes" data-id="'+s.id+'" style="'+(s.hide?'opacity:.55':'')+'"><span>'+esc(s.name)+(s.hide?'<small style="display:block;color:var(--mut);font-size:11px">غير محسوبة في الإجمالي</small>':'')+'</span><span style="display:flex;align-items:center;gap:6px"><b>'+fmtI(RB[s.id])+'</b><button class="x hd">⠿</button><button class="x" title="إخفاء من الإجمالي" onclick="toggleHide(\''+s.id+'\')">'+(s.hide?'🙈':'🐵')+'</button>';
   if(showSet)h+=askDel===s.id?'<button class="btn red fit" style="padding:6px 10px" onclick="delSafe(\''+s.id+'\')">تأكيد الحذف</button>':'<button class="x" onclick="askDel=\''+s.id+'\';render()">🗑</button>';
   h+='</span></div>'});
  if(!S.safes.length)h+='<div class="empty">لا توجد خزن</div>';
@@ -304,7 +367,7 @@ function vAcc(){
  var h='<div class="card" style="text-align:center;margin-top:6px"><small style="color:var(--mut)">الشهر الحالي</small><div style="font-weight:800;font-size:18px">'+mname()+'</div></div>'+
  '<div class="sum"><div>إيرادات<b class="in">'+fmt(m.i)+'</b></div><div>مصروفات<b class="out">'+fmt(m.o)+'</b></div><div>الإجمالي<b>'+fmt(m.n)+'</b></div></div>';
  if(!S.safes.length)return h+'<div class="card empty">أضيفي خزنة أولاً من تبويب الخزنة</div>';
- h+=salBox();
+ 
  h+='<div class="card"><div class="seg"><button class="i '+(txType==='in'?'on':'')+'" onclick="txType=\'in\';render()">إيراد</button><button class="o '+(txType==='out'?'on':'')+'" onclick="txType=\'out\';render()">مصروف</button></div><div style="height:8px"></div>'+
  '<input id="ta" type="number" inputmode="decimal" placeholder="المبلغ"><div style="height:8px"></div><select id="ts">'+S.safes.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('')+'</select><div style="height:8px"></div><input id="tn" placeholder="بيان (اختياري)"><div style="height:8px"></div><button class="btn" style="width:100%" onclick="addTx()">حفظ</button>'+(msg?'<p class="out" style="margin:8px 0 0">'+msg+'</p>':'')+'</div>';
  h+='<div class="card"><b>حركات الشهر</b>';
@@ -319,7 +382,7 @@ function vAcc(){
 }
 function addTx(){var a=parseFloat($('ta').value);if(!(a>0)){msg='أدخلي مبلغاً صحيحاً';render();return}
  S.tx.push({id:uid(),type:txType,amt:a,safe:$('ts').value,note:$('tn').value.trim(),date:Date.now(),cid:null});msg='';save();render()}
-function delTx(id){S.tx=S.tx.filter(function(t){return t.id!==id});save();render()}
+function delTx(id){var t=S.tx.filter(function(x){return x.id===id})[0],k=t&&t.tr;S.tx=S.tx.filter(function(x){return k?x.tr!==k:x.id!==id});save();render()}
 function repRow(k){
  if(renId===k.id)return '<div class="tx" style="gap:8px"><input id="rn" value="'+esc(k.label)+'" style="flex:1"><button class="btn fit" style="padding:6px 12px" onclick="saveRen(\''+k.id+'\')">حفظ</button><button class="btn ghost fit" style="padding:6px 12px" onclick="renId=null;render()">إلغاء</button></div>';
  if(delRep===k.id)return '<div class="tx" style="display:block"><p style="margin:0 0 8px">حذف تقرير «'+esc(k.label)+'»؟ سيُحذف التقرير فقط، وتبقى أرصدة الخزن كما هي.</p><div class="row"><button class="btn red" onclick="delReport(\''+k.id+'\')">تأكيد الحذف</button><button class="btn ghost" onclick="delRep=null;render()">إلغاء</button></div></div>';
@@ -330,12 +393,12 @@ function closeMonth(){var id=uid(),l=mname();cur().forEach(function(t){t.cid=id}
 function showReport(id){
  var k=S.closed.filter(function(x){return x.id===id})[0];if(!k)return;
  var l=S.tx.filter(function(t){return t.cid===id}),m=sumTx(l);
- var rows=l.map(function(t,n){var s=S.safes.filter(function(x){return x.id===t.safe})[0];return '<tr><td>'+(n+1)+'</td><td>'+new Date(t.date).toLocaleDateString('ar-EG')+'</td><td>'+(t.type==='in'?'إيراد':'مصروف')+'</td><td>'+esc(t.note)+'</td><td>'+esc(s?s.name:'—')+'</td><td>'+fmt(t.amt)+'</td></tr>'}).join('');
- var vs=S.safes.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+fmt(bal(s))+'</td></tr>'}).join('');
+ var rows=l.map(function(t,n){var s=S.safes.filter(function(x){return x.id===t.safe})[0];return '<tr><td>'+(n+1)+'</td><td>'+new Date(t.date).toLocaleDateString('ar-EG')+'</td><td>'+(t.tr?'تحويل':(t.type==='in'?'إيراد':'مصروف'))+'</td><td>'+esc(t.note)+'</td><td>'+esc(s?s.name:'—')+'</td><td>'+fmt(t.amt)+'</td></tr>'}).join('');
+ var RR=rbals();var vs=S.safes.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+fmtI(RR[s.id])+'</td></tr>'}).join('');
  $('report').innerHTML='<div class="bar"><button class="btn" onclick="$(\'report\').className=\'\'">إغلاق</button></div><h2>حسابات نونا — تقرير '+esc(k.label)+'</h2>'+
  '<p>إيرادات: <b>'+fmt(m.i)+'</b> &nbsp; مصروفات: <b>'+fmt(m.o)+'</b> &nbsp; الإجمالي: <b>'+fmt(m.n)+'</b></p>'+
  '<table><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>البيان</th><th>الخزنة</th><th>المبلغ</th></tr>'+rows+'</table>'+
- '<h3>أرصدة الخزن وقت الإقفال</h3><table><tr><th>الخزنة</th><th>الرصيد</th></tr>'+vs+'<tr><th>الإجمالي</th><th>'+fmt(total())+'</th></tr></table>'+
+ '<h3>أرصدة الخزن وقت الإقفال</h3><table><tr><th>الخزنة</th><th>الرصيد</th></tr>'+vs+'<tr><th>الإجمالي</th><th>'+fmtI(Math.round(total()))+'</th></tr></table>'+
  '<p class="bar" style="color:#666;font-size:13px">لحفظ ملف PDF: استخدمي Export ← PDF من أعلى الصفحة.</p>';
  $('report').className='show';
 }
