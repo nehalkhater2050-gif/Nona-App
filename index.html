@@ -92,12 +92,14 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 .pbox.ex textarea{flex:none;background:var(--bg);color:var(--tx);font-weight:400;font-size:15px;line-height:1.6;min-height:110px;border:1px solid var(--bd);border-radius:12px;padding:10px;resize:vertical}
 .pbox.ex textarea::placeholder{color:var(--mut);opacity:1}
 .sq .cm{position:absolute;top:3px;inset-inline-end:4px;font-style:normal;font-size:13px}
+.sq small{font-weight:700;font-size:12px}
+.sq.s1 small,.sq.s2 small{opacity:.9}
 @media print{body>*:not(#report){display:none!important}#report{position:static;display:block!important;padding:0}#report .bar{display:none}}
 </style>
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v2</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v2.3</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -356,14 +358,15 @@ function vCare(){
  if(!t)return h+(careAdd?'':'<div class="empty">اضغطي «+ تبويب» لإنشاء أول تبويب عناية.</div>');
  if(!careMgr&&!careAdd)h+='<p style="margin:-4px 0 8px;font-size:12px;color:var(--mut)">اضغطي مطولاً على تبويب لتعديل اسمه أو حذفه.</p>';
  if(careMgr){
-  if(careDel)h+='<div class="card"><p style="margin:0 0 8px">حذف تبويب «'+esc(t.name)+'»؟ سيُحذف معه كل ما فيه من منتجات وقائمة براندات سوداء.</p><div class="row"><button class="btn red" onclick="doDelCareTab()">تأكيد الحذف</button><button class="btn ghost" onclick="careDel=false;render()">إلغاء</button></div></div>';
+  if(careDel)h+='<div class="card"><p style="margin:0 0 8px">حذف تبويب «'+esc(t.name)+'»؟ سيُحذف معه كل ما فيه من منتجات وملاحظات وقائمة براندات سوداء.</p><div class="row"><button class="btn red" onclick="doDelCareTab()">تأكيد الحذف</button><button class="btn ghost" onclick="careDel=false;render()">إلغاء</button></div></div>';
   else h+='<div class="row" style="margin-bottom:8px"><button class="btn ghost" onclick="careRenDlg()">✏️ تعديل الاسم</button><button class="btn ghost" onclick="careDel=true;render()">🗑 حذف التبويب</button></div>';
  }
  h+='<button class="btn" style="width:100%;margin-bottom:10px" onclick="prodDlg(\'\')">+ إضافة منتج</button>';
  h+=filtBox();
  h+='<div class="card"><div class="sqg" id="sqg">'+sqHtml(t)+'</div><p style="margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center">ضغطة: أخضر (تمام) · ضغطتان: أحمر (غير مناسب) · ثلاث: يرجع طبيعي. ضغطة مطولة للتعديل أو الحذف.</p></div>';
- h+='<div class="card"><b>🚫 البراندات السوداء لتبويب «'+esc(t.name)+'»</b><div style="height:8px"></div><div class="row"><input id="bln" placeholder="اسم البراند" onkeydown="if(event.key===\'Enter\')addBl()"><button class="btn fit" onclick="addBl()">إضافة</button></div>'+(blMsg?'<p class="out" style="margin:8px 0 0">'+esc(blMsg)+'</p>':'');
- t.bl.forEach(function(b){h+='<div class="tx"><span>'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red fit" style="padding:6px 10px" onclick="doDelBl(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x" onclick="delBl=\''+b.id+'\';render()">✕</button>')+'</div>'});
+ h+='<div class="card"><b>📝 ملاحظات</b><div style="height:8px"></div><textarea placeholder="اكتبي ملاحظاتك عن هذا التبويب..." style="min-height:110px;resize:vertical" oninput="saveCareNote(this.value)">'+esc(t.notes||'')+'</textarea></div>';
+ h+='<div class="card"><b>🚫 القائمة السوداء</b><div style="height:8px"></div><div class="row"><input id="bln" placeholder="اسم البراند" onkeydown="if(event.key===\'Enter\')addBl()"><button class="btn fit" onclick="addBl()">إضافة</button></div>'+(blMsg?'<p class="out" style="margin:8px 0 0">'+esc(blMsg)+'</p>':'');
+ t.bl.slice().sort(function(x,y){return String(x.name).localeCompare(String(y.name),'ar')}).forEach(function(b){h+='<div class="tx"><span>'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red fit" style="padding:6px 10px" onclick="doDelBl(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x" onclick="delBl=\''+b.id+'\';render()">✕</button>')+'</div>'});
  if(!t.bl.length)h+='<div class="empty" style="padding:10px">لا توجد براندات في القائمة السوداء</div>';
  return h+'</div>';
 }
@@ -397,6 +400,7 @@ function addBl(){
  if(isBl(v)){blMsg='هذا البراند موجود بالفعل في القائمة السوداء لهذا التبويب.';render();return}
  t.bl.push({id:uid(),name:v});blMsg='';save();render();
 }
+function saveCareNote(v){var t=careTabObj();if(t){t.notes=v;save()}}
 function doDelBl(id){var t=careTabObj();if(!t)return;t.bl=t.bl.filter(function(b){return b.id!==id});delBl=null;save();render()}
 document.addEventListener('pointerdown',function(e){
  var el=e.target.closest&&e.target.closest('[data-ccid],[data-pid]');if(!el)return;
