@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>حسابات نونا</title>
+<title>الزهرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c2185b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -94,12 +94,21 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 .sq .cm{position:absolute;top:3px;inset-inline-end:4px;font-style:normal;font-size:13px}
 .sq small{font-weight:700;font-size:15px}
 .sq.s1 small,.sq.s2 small{opacity:.9}
+.opt{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:14px;padding:10px 12px;text-align:start}
+.opt.on{border-color:var(--pri)}
+html:root[data-style="space"]{--bg:#0a0f2c;--card:#151b3f;--tx:#eef0ff;--mut:#9aa3d6;--pri:#7a5af8;--bd:#2a3366;--ok:#5be3a1;--no:#ff7a8a}
+html:root[data-style="space"] body{background-color:#0a0f2c;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#ffd479,transparent),radial-gradient(1px 1px at 210px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 260px 90px,#cfd6ff,transparent),radial-gradient(circle at 85% 12%,rgba(123,92,255,.35),transparent 28%),radial-gradient(circle at 10% 85%,rgba(255,120,180,.22),transparent 30%);background-size:300px 220px,300px 220px,300px 220px,300px 220px,300px 220px,100% 100%,100% 100%;background-attachment:fixed}
+html:root[data-style="space"] body::before{content:"🪐";position:fixed;top:120px;inset-inline-end:-6px;font-size:64px;opacity:.5;z-index:-1;pointer-events:none}
+html:root[data-style="space"] body::after{content:"🌕";position:fixed;bottom:110px;inset-inline-start:8px;font-size:40px;opacity:.4;z-index:-1;pointer-events:none}
+html:root[data-style="space"] h1{color:#ffd479}
+html:root[data-style="space"] .total{background:linear-gradient(135deg,#4b3bd6,#7a2fbf 55%,#c2417a)}
+html:root[data-style="space"] .card,html:root[data-style="space"] nav{box-shadow:0 0 0 1px rgba(122,90,248,.15)}
 @media print{body>*:not(#report){display:none!important}#report{position:static;display:block!important;padding:0}#report .bar{display:none}}
 </style>
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v2.6</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v3</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -184,7 +193,7 @@ function dropOn(k,id,tid){if(k==='items'){dropItem(id,tid);return}
  var it=a.splice(i,1)[0];a.splice(j,0,it);S[k]=a;save();render();
 }
 function effTheme(){return S.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function applyTheme(){var t=effTheme();document.documentElement.setAttribute('data-theme',t);$('tb').textContent=t==='dark'?'☀️':'🌙';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1c1418':'#c2185b'}
+function applyTheme(){var t=effTheme(),sp=S.style==='space';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-style',S.style||'classic');$('tb').textContent=t==='dark'?'☀️':'🌙';$('tb').style.display=sp?'none':'';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=sp?'#0a0f2c':(t==='dark'?'#1c1418':'#c2185b')}
 function toggleTheme(){S.theme=effTheme()==='dark'?'light':'dark';save();applyTheme()}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function achTotal(l){return l.rows.reduce(function(a,r){return a+(+r.a||0)},0)}
@@ -416,6 +425,13 @@ document.addEventListener('pointermove',function(e){if(CC&&(Math.abs(e.clientX-C
 var rpT=0;
 function editRow(id){if(Date.now()-rpT<700)return;var l=curAch(),r=l&&l.rows.filter(function(x){return x.id===id})[0];if(!r)return;var p=$('pop');p.className='show';p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:12px"><b style="text-align:center">تعديل اسم البند</b><input id="rnm" value="'+esc(r.t)+'" onkeydown="if(event.key===\'Enter\')saveRow(\''+id+'\')"><div class="row"><button class="btn" onclick="saveRow(\''+id+'\')">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div></div>';var i=$('rnm');if(i){i.focus();i.select()}}
 function saveRow(id){var v=$('rnm').value.trim();if(!v)return;var l=curAch();if(l)l.rows.forEach(function(x){if(x.id===id)x.t=v});save();closePop()}
+function openSettings(){
+ var p=$('pop');p.className='show';
+ var cur=S.style||'classic';
+ function opt(id,ic,name,desc){return '<button class="opt'+(cur===id?' on':'')+'" onclick="setStyle(\''+id+'\')"><span style="font-size:26px">'+ic+'</span><span><b>'+name+'</b><small style="display:block;color:var(--mut)">'+desc+'</small></span></button>'}
+ p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">⚙️ الإعدادات</b><b>الثيم</b>'+opt('classic','🌸','التقليدي','الوردي الحالي (فاتح وداكن)')+opt('space','🪐','فضاء','كواكب ونجوم')+'<button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>';
+}
+function setStyle(id){S.style=id;save();applyTheme();openSettings()}
 function addAch(){var v=$('an').value.trim();if(!v)return;S.ach.push({id:uid(),name:v,rows:[]});save();render()}
 function delAchList(id){S.ach=S.ach.filter(function(x){return x.id!==id});delAch=null;save();render()}
 function addRow(){var t=$('at').value.trim();if(!t){achMsg='أدخلي اسم البند.';render();return}curAch().rows.push({id:uid(),t:t,d:$('ad').value,a:parseFloat($('aa').value)||0});achMsg='';save();render()}
@@ -514,7 +530,7 @@ function showReport(id){
  var l=S.tx.filter(function(t){return t.cid===id}),m=sumTx(l);
  var rows=l.map(function(t,n){var s=S.safes.filter(function(x){return x.id===t.safe})[0];return '<tr><td>'+(n+1)+'</td><td>'+new Date(t.date).toLocaleDateString('ar-EG')+'</td><td>'+(t.tr?'تحويل':(t.type==='in'?'إيراد':'مصروف'))+'</td><td>'+esc(t.note)+'</td><td>'+esc(s?s.name:'—')+'</td><td>'+fmt(t.amt)+'</td></tr>'}).join('');
  var RR=rbals();var vs=S.safes.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+fmtI(RR[s.id])+'</td></tr>'}).join('');
- $('report').innerHTML='<div class="bar"><button class="btn" onclick="$(\'report\').className=\'\'">إغلاق</button></div><h2>حسابات نونا — تقرير '+esc(k.label)+'</h2>'+
+ $('report').innerHTML='<div class="bar"><button class="btn" onclick="$(\'report\').className=\'\'">إغلاق</button></div><h2>الزهرة — تقرير '+esc(k.label)+'</h2>'+
  '<p>إيرادات: <b>'+fmt(m.i)+'</b> &nbsp; مصروفات: <b>'+fmt(m.o)+'</b> &nbsp; الإجمالي: <b>'+fmt(m.n)+'</b></p>'+
  '<table><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>البيان</th><th>الخزنة</th><th>المبلغ</th></tr>'+rows+'</table>'+
  '<h3>أرصدة الخزن وقت الإقفال</h3><table><tr><th>الخزنة</th><th>الرصيد</th></tr>'+vs+'<tr><th>الإجمالي</th><th>'+fmtI(Math.round(total()))+'</th></tr></table>'+
@@ -550,10 +566,10 @@ function authMsg(c){
 }
 function renderGate(){
  var g=$('gate');
- if(GL){g.className='show';g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 حسابات نونا</h2><p style="color:var(--mut)">جارٍ التحميل...</p></div>';return}
+ if(GL){g.className='show';g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="color:var(--mut)">جارٍ التحميل...</p></div>';return}
  if(!FBon||FBU||skipLogin){g.className='';g.innerHTML='';return}
  g.className='show';
- g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 حسابات نونا</h2><p style="margin:0;color:var(--mut)">سجّلي الدخول لتُحفظ بياناتك وتفتحيها من أي جهاز.</p><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="gp" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" style="direction:ltr"><button class="btn" onclick="doAuth(false)">دخول</button><button class="btn ghost" onclick="doAuth(true)">إنشاء حساب جديد</button><button class="x" style="color:var(--mut);font-size:14px" onclick="doReset()">نسيتُ كلمة السر</button><span id="gm" style="font-size:13px"></span><button class="x" style="color:var(--mut);font-size:13px" onclick="skipLogin=true;renderGate()">متابعة بدون حساب</button></div>';
+ g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="margin:0;color:var(--mut)">سجّلي الدخول لتُحفظ بياناتك وتفتحيها من أي جهاز.</p><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="gp" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" style="direction:ltr"><button class="btn" onclick="doAuth(false)">دخول</button><button class="btn ghost" onclick="doAuth(true)">إنشاء حساب جديد</button><button class="x" style="color:var(--mut);font-size:14px" onclick="doReset()">نسيتُ كلمة السر</button><span id="gm" style="font-size:13px"></span><button class="x" style="color:var(--mut);font-size:13px" onclick="skipLogin=true;renderGate()">متابعة بدون حساب</button></div>';
 }
 function doAuth(create){
  var e=$('ge').value.trim(),p=$('gp').value,m=$('gm');m.className='';m.textContent='';
@@ -579,7 +595,7 @@ function normalize(){
  ['notes','lists','safes','tx','closed','ach','cats','lcats'].forEach(function(k){if(!S[k])S[k]=[]});
 }
 function emptyLocal(){return !S.notes.length&&!S.lists.length&&!S.tx.length&&!S.ach.length&&!S.closed.length&&S.safes.length<=1&&!(S.safes[0]&&+S.safes[0].open)}
-function adopt(o,ru){var th=S.theme;S=o;normalize();if(th)S.theme=th;S.upd=ru;save(true);applyTheme();render()}
+function adopt(o,ru){var th=S.theme,sty=S.style;S=o;normalize();if(th)S.theme=th;if(sty)S.style=sty;S.upd=ru;save(true);applyTheme();render()}
 function pullNow(){
  if(!FBon||!FBU)return;
  docRef().get().then(function(d){
