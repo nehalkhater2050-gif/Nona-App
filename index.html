@@ -99,7 +99,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v2.5</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 حسابات نونا</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v2.6</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -199,7 +199,7 @@ function vAch(){
   return h}
  h='<button class="btn ghost" onclick="openAch=null;render()">→ كل القوائم</button><div class="card row"><h2 style="margin:0">'+esc(l.name)+'</h2><button class="x fit" onclick="renameDlg(\'ach\',\''+l.id+'\')">✏️</button><button class="btn fit" onclick="achForm=!achForm;achMsg=\'\';render()">'+(achForm?'✕ إخفاء':'+ إضافة')+'</button></div><div class="card" style="display:'+(achForm?'block':'none')+'"><input id="at" placeholder="البند"><div style="height:8px"></div><div class="row"><input id="ad" type="month" value="'+today().slice(0,7)+'"><input id="aa" type="number" inputmode="decimal" placeholder="المبلغ"></div><div style="height:8px"></div><button class="btn" style="width:100%" onclick="addRow()">إضافة بند</button>'+(achMsg?'<p class="out" style="margin:8px 0 0">'+achMsg+'</p>':'')+'</div>';
  h+='<div class="card" style="padding:6px;overflow-x:auto"><table class="gt"><tr><th>#</th><th>البند</th><th>التاريخ</th><th>المبلغ</th><th></th></tr>';
- l.rows.slice().sort(function(a,b){return (a.d||'9999').localeCompare(b.d||'9999')}).forEach(function(r,i){h+='<tr data-rid="'+r.id+'" oncontextmenu="return false" style="'+(r.c?'background:'+r.c+';color:#1a0f14':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.t)+'</td><td>'+(r.d?new Date(r.d.slice(0,7)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}):'—')+'</td><td>'+fmt(+r.a||0)+'</td><td style="white-space:nowrap">'+(delRowId===r.id?'<button class="btn red" style="padding:4px 8px;font-size:12px" onclick="delRow(\''+r.id+'\')">تأكيد</button> <button class="x" onclick="delRowId=null;render()">↩</button>':'<button class="x" onclick="delRowId=\''+r.id+'\';render()">✕</button>')+'</td></tr>'});
+ l.rows.slice().sort(function(a,b){return (a.d||'9999').localeCompare(b.d||'9999')}).forEach(function(r,i){h+='<tr data-rid="'+r.id+'" oncontextmenu="return false" style="'+(r.c?'background:'+r.c+';color:#1a0f14':'')+'"><td>'+(i+1)+'</td><td style="cursor:pointer" onclick="editRow(\''+r.id+'\')">'+esc(r.t)+'</td><td>'+(r.d?new Date(r.d.slice(0,7)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}):'—')+'</td><td>'+fmt(+r.a||0)+'</td><td style="white-space:nowrap">'+(delRowId===r.id?'<button class="btn red" style="padding:4px 8px;font-size:12px" onclick="delRow(\''+r.id+'\')">تأكيد</button> <button class="x" onclick="delRowId=null;render()">↩</button>':'<button class="x" onclick="delRowId=\''+r.id+'\';render()">✕</button>')+'</td></tr>'});
  if(!l.rows.length)h+='<tr><td colspan="5" class="empty">لا توجد بنود بعد</td></tr>';
  h+='<tr class="tt"><td colspan="3">الإجمالي</td><td colspan="2">'+fmt(achTotal(l))+'</td></tr></table></div><p style="text-align:center;color:var(--mut);font-size:12px">اضغطي مطوّلاً على أي سطر لتغيير لونه.</p>';
  return h}
@@ -207,7 +207,7 @@ var LP=null;
 document.addEventListener('pointerdown',function(e){
  var tr=e.target.closest&&e.target.closest('tr[data-rid]');if(!tr||e.target.closest('button'))return;
  if(LP)clearTimeout(LP.t);
- LP={x:e.clientX,y:e.clientY,t:setTimeout(function(){var id=tr.dataset.rid;LP=null;try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}rowColor(id)},500)};
+ LP={x:e.clientX,y:e.clientY,t:setTimeout(function(){var id=tr.dataset.rid;LP=null;rpT=Date.now();try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}rowColor(id)},500)};
 });
 document.addEventListener('pointermove',function(e){if(LP&&(Math.abs(e.clientX-LP.x)>10||Math.abs(e.clientY-LP.y)>10)){clearTimeout(LP.t);LP=null}});
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(LP){clearTimeout(LP.t);LP=null}})});
@@ -413,6 +413,9 @@ document.addEventListener('pointerdown',function(e){
 });
 document.addEventListener('pointermove',function(e){if(CC&&(Math.abs(e.clientX-CC.x)>10||Math.abs(e.clientY-CC.y)>10)){clearTimeout(CC.t);CC=null}});
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(CC){clearTimeout(CC.t);CC=null}})});
+var rpT=0;
+function editRow(id){if(Date.now()-rpT<700)return;var l=curAch(),r=l&&l.rows.filter(function(x){return x.id===id})[0];if(!r)return;var p=$('pop');p.className='show';p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:12px"><b style="text-align:center">تعديل اسم البند</b><input id="rnm" value="'+esc(r.t)+'" onkeydown="if(event.key===\'Enter\')saveRow(\''+id+'\')"><div class="row"><button class="btn" onclick="saveRow(\''+id+'\')">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div></div>';var i=$('rnm');if(i){i.focus();i.select()}}
+function saveRow(id){var v=$('rnm').value.trim();if(!v)return;var l=curAch();if(l)l.rows.forEach(function(x){if(x.id===id)x.t=v});save();closePop()}
 function addAch(){var v=$('an').value.trim();if(!v)return;S.ach.push({id:uid(),name:v,rows:[]});save();render()}
 function delAchList(id){S.ach=S.ach.filter(function(x){return x.id!==id});delAch=null;save();render()}
 function addRow(){var t=$('at').value.trim();if(!t){achMsg='أدخلي اسم البند.';render();return}curAch().rows.push({id:uid(),t:t,d:$('ad').value,a:parseFloat($('aa').value)||0});achMsg='';save();render()}
