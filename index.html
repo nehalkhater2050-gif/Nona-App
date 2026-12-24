@@ -108,7 +108,7 @@ html:root[data-style="space"] .card,html:root[data-style="space"] nav{box-shadow
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v3</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v3.1</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -335,10 +335,10 @@ function isBl(b){var n=norm(b),t=careTabObj();return !!n&&!!t&&t.bl.some(functio
 function visProds(t){
  var q=norm(cfQ),a=t.prods.filter(function(p){return (cfStat==='all'||String(p.s||0)===cfStat)&&(!q||norm(p.n).indexOf(q)>=0||norm(p.b||'').indexOf(q)>=0)});
  var rk=cfSort==='green'?{1:0,0:1,2:2}:cfSort==='red'?{2:0,0:1,1:2}:null;
- function cmp(x,y){return String(x).localeCompare(String(y),'ar')}
- if(cfSort==='name')a.sort(function(x,y){return cmp(x.n,y.n)});
+ function cmp(x,y){return String(x).trim().localeCompare(String(y).trim(),'ar',{sensitivity:'base'})}
+ if(cfSort==='name')a.sort(function(x,y){return cmp(x.n,y.n)||cmp(x.b||'',y.b||'')});
  else if(cfSort==='brand')a.sort(function(x,y){return cmp(x.b||'',y.b||'')||cmp(x.n,y.n)});
- else if(rk)a.sort(function(x,y){return rk[x.s||0]-rk[y.s||0]||cmp(x.n,y.n)});
+ else if(rk)a.sort(function(x,y){return rk[x.s||0]-rk[y.s||0]||cmp(x.n,y.n)||cmp(x.b||'',y.b||'')});
  return a;
 }
 function sqHtml(t){
