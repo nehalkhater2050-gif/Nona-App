@@ -96,19 +96,34 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);bo
 .sq.s1 small,.sq.s2 small{opacity:.9}
 .opt{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:14px;padding:10px 12px;text-align:start}
 .opt.on{border-color:var(--pri)}
-html:root[data-style="space"]{--bg:#0a0f2c;--card:#151b3f;--tx:#eef0ff;--mut:#9aa3d6;--pri:#7a5af8;--bd:#2a3366;--ok:#5be3a1;--no:#ff7a8a}
-html:root[data-style="space"] body{background-color:#0a0f2c;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#ffd479,transparent),radial-gradient(1px 1px at 210px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 260px 90px,#cfd6ff,transparent),radial-gradient(circle at 85% 12%,rgba(123,92,255,.35),transparent 28%),radial-gradient(circle at 10% 85%,rgba(255,120,180,.22),transparent 30%);background-size:300px 220px,300px 220px,300px 220px,300px 220px,300px 220px,100% 100%,100% 100%;background-attachment:fixed}
-html:root[data-style="space"] body::before{content:"🪐";position:fixed;top:120px;inset-inline-end:-6px;font-size:64px;opacity:.5;z-index:-1;pointer-events:none}
-html:root[data-style="space"] body::after{content:"🌕";position:fixed;bottom:110px;inset-inline-start:8px;font-size:40px;opacity:.4;z-index:-1;pointer-events:none}
-html:root[data-style="space"] h1{color:#ffd479}
-html:root[data-style="space"] .total{background:linear-gradient(135deg,#4b3bd6,#7a2fbf 55%,#c2417a)}
-html:root[data-style="space"] .card,html:root[data-style="space"] nav{box-shadow:0 0 0 1px rgba(122,90,248,.15)}
+html:root[data-style="space"]{--bg:#1a1654;--card:rgba(56,42,120,.72);--tx:#f6f3ff;--mut:#d3c9ff;--pri:#8a5cf6;--bd:rgba(214,200,255,.30);--ok:#6ff0b0;--no:#ff8a9a}
+html:root[data-style="space"] body{background-color:#1a1654;background-image:radial-gradient(4px 4px at 60px 90px,#fff,rgba(255,255,255,.55) 45%,transparent),radial-gradient(3.5px 3.5px at 300px 40px,#fff,rgba(255,255,255,.55) 45%,transparent),radial-gradient(4px 4px at 220px 260px,#fff,rgba(255,255,255,.55) 45%,transparent),radial-gradient(3.5px 3.5px at 380px 200px,#fff,rgba(255,255,255,.55) 45%,transparent),radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1.2px 1.2px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#ffe9a8,transparent),radial-gradient(1.2px 1.2px at 210px 170px,#fff,transparent),radial-gradient(1.6px 1.6px at 240px 90px,#e6ddff,transparent),radial-gradient(1.4px 1.4px at 120px 180px,#fff,transparent),radial-gradient(1.2px 1.2px at 190px 20px,#cdbfff,transparent),radial-gradient(1.6px 1.6px at 50px 160px,#fff,transparent),radial-gradient(1.2px 1.2px at 40px 70px,#fff,transparent),radial-gradient(2px 2px at 110px 20px,#fff,transparent),radial-gradient(1.6px 1.6px at 190px 140px,#ffe9a8,transparent),radial-gradient(1.2px 1.2px at 270px 60px,#fff,transparent),radial-gradient(2px 2px at 300px 210px,#e6ddff,transparent),radial-gradient(1.4px 1.4px at 80px 230px,#fff,transparent),radial-gradient(1.2px 1.2px at 160px 250px,#fff,transparent),radial-gradient(1.2px 1.2px at 240px 170px,#cdbfff,transparent),radial-gradient(1.6px 1.6px at 10px 200px,#fff,transparent),radial-gradient(circle at 88% 17%,#ffe2bd 0,#f0a064 18px,#b85a2c 32px,#7a3318 34px,transparent 35px),radial-gradient(circle at 7% 40%,#d7f0ff 0,#6bb4ff 14px,#2f6fd0 24px,#1d3f8f 26px,transparent 27px),radial-gradient(circle at 72% 63%,#ffe0f0 0,#ff8fc3 10px,#c24d8f 16px,transparent 17px),radial-gradient(circle at 20% 80%,#e0ffe0 0,#7fe3a1 8px,#3aa968 12px,transparent 13px),radial-gradient(circle at 104% 100%,#c9a8ff 0,#8f63f0 60px,#4b2fb0 120px,transparent 122px),radial-gradient(circle at 15% 15%,rgba(170,120,255,.50),transparent 42%),radial-gradient(circle at 92% 58%,rgba(255,120,210,.30),transparent 40%),radial-gradient(circle at 40% 98%,rgba(100,150,255,.32),transparent 42%),linear-gradient(180deg,#2a227b 0%,#191658 55%,#0b0c3e 100%);background-size:420px 360px,420px 360px,420px 360px,420px 360px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed}
+html:root[data-style="space"] body::before{content:"🪐";position:fixed;top:52%;inset-inline-end:2px;font-size:60px;opacity:.85;z-index:-1;pointer-events:none}
+html:root[data-style="space"] body::after{content:"🌕";position:fixed;bottom:130px;inset-inline-start:10px;font-size:44px;opacity:.6;z-index:-1;pointer-events:none}
+html:root[data-style="space"] h1{color:#ffe08a}
+html:root[data-style="space"] .total{background:linear-gradient(135deg,#5a37c8,#7e34b0 55%,#b83e78)}
+html:root[data-style="space"] nav{background:rgba(28,20,70,.93)}
+html:root[data-style="space"] .pbox{background:#231b65!important}
+html:root[data-style="space"] .sq.s0{background:rgba(255,255,255,.10)}
+html:root[data-style="space"] .card input,html:root[data-style="space"] .card select,html:root[data-style="space"] .card textarea,html:root[data-style="space"] .pbox input{background:rgba(255,255,255,.12)}
+html:root[data-style="ramadan"]{--bg:#081a1e;--card:rgba(13,48,52,.62);--tx:#fff6dc;--mut:#cfe6dc;--pri:#115f49;--bd:rgba(242,193,78,.38);--ok:#7ef0b8;--no:#ff8f8f}
+html:root[data-style="ramadan"] body{background-color:#081a1e;background-image:radial-gradient(4px 4px at 70px 80px,#fff4cf,rgba(255,225,140,.55) 45%,transparent),radial-gradient(3.5px 3.5px at 310px 50px,#fff4cf,rgba(255,225,140,.55) 45%,transparent),radial-gradient(4px 4px at 210px 250px,#fff4cf,rgba(255,225,140,.55) 45%,transparent),radial-gradient(3.5px 3.5px at 370px 190px,#fff4cf,rgba(255,225,140,.55) 45%,transparent),radial-gradient(1.6px 1.6px at 20px 30px,#fff4cf,transparent),radial-gradient(1.2px 1.2px at 90px 120px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#ffd978,transparent),radial-gradient(1.2px 1.2px at 210px 170px,#fff4cf,transparent),radial-gradient(1.6px 1.6px at 240px 90px,#ffe9a8,transparent),radial-gradient(1.4px 1.4px at 120px 180px,#fff,transparent),radial-gradient(1.2px 1.2px at 190px 20px,#ffd978,transparent),radial-gradient(1.6px 1.6px at 50px 160px,#fff4cf,transparent),radial-gradient(1.2px 1.2px at 40px 70px,#fff,transparent),radial-gradient(2px 2px at 110px 20px,#ffe9a8,transparent),radial-gradient(1.6px 1.6px at 190px 140px,#ffd978,transparent),radial-gradient(1.2px 1.2px at 270px 60px,#fff,transparent),radial-gradient(2px 2px at 300px 210px,#fff4cf,transparent),radial-gradient(1.4px 1.4px at 80px 230px,#fff,transparent),radial-gradient(1.2px 1.2px at 160px 250px,#ffd978,transparent),radial-gradient(1.6px 1.6px at 10px 200px,#fff4cf,transparent),radial-gradient(circle at 12% 10%,rgba(255,210,100,.38),transparent 38%),radial-gradient(circle at 92% 55%,rgba(30,150,120,.24),transparent 40%),radial-gradient(circle at 45% 100%,rgba(255,190,80,.28),transparent 40%),linear-gradient(180deg,#0d2d32 0%,#081a1e 55%,#051013 100%);background-size:420px 360px,420px 360px,420px 360px,420px 360px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,260px 200px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,330px 270px,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed}
+html:root[data-style="ramadan"] body::before{content:"🌙";position:fixed;top:78px;inset-inline-start:8px;font-size:62px;opacity:.9;z-index:-1;pointer-events:none}
+html:root[data-style="ramadan"] body::after{content:"🏮";position:fixed;bottom:118px;inset-inline-end:8px;font-size:48px;opacity:.85;z-index:-1;pointer-events:none}
+html:root[data-style="ramadan"]::before{content:"🕌";position:fixed;bottom:82px;inset-inline-start:36%;font-size:58px;opacity:.38;z-index:-1;pointer-events:none}
+html:root[data-style="ramadan"]::after{content:"🏮";position:fixed;top:84px;inset-inline-end:14px;font-size:36px;opacity:.7;z-index:-1;pointer-events:none}
+html:root[data-style="ramadan"] h1{color:#ffd166}
+html:root[data-style="ramadan"] .total{background:linear-gradient(135deg,#115f49,#0a4437 55%,#a97b16)}
+html:root[data-style="ramadan"] nav{background:rgba(5,21,25,.93)}
+html:root[data-style="ramadan"] .pbox{background:#0b282c!important}
+html:root[data-style="ramadan"] .sq.s0{background:rgba(255,255,255,.10)}
+html:root[data-style="ramadan"] .card input,html:root[data-style="ramadan"] .card select,html:root[data-style="ramadan"] .card textarea,html:root[data-style="ramadan"] .pbox input{background:rgba(255,255,255,.12)}
 @media print{body>*:not(#report){display:none!important}#report{position:static;display:block!important;padding:0}#report .bar{display:none}}
 </style>
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v3.1</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v4.1</span></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -193,7 +208,7 @@ function dropOn(k,id,tid){if(k==='items'){dropItem(id,tid);return}
  var it=a.splice(i,1)[0];a.splice(j,0,it);S[k]=a;save();render();
 }
 function effTheme(){return S.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function applyTheme(){var t=effTheme(),sp=S.style==='space';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-style',S.style||'classic');$('tb').textContent=t==='dark'?'☀️':'🌙';$('tb').style.display=sp?'none':'';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=sp?'#0a0f2c':(t==='dark'?'#1c1418':'#c2185b')}
+function applyTheme(){var t=effTheme(),sp=S.style==='space'||S.style==='ramadan';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-style',S.style||'classic');$('tb').textContent=t==='dark'?'☀️':'🌙';$('tb').style.display=sp?'none':'';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=sp?(S.style==='ramadan'?'#081a1e':'#1a1654'):(t==='dark'?'#1c1418':'#c2185b')}
 function toggleTheme(){S.theme=effTheme()==='dark'?'light':'dark';save();applyTheme()}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function achTotal(l){return l.rows.reduce(function(a,r){return a+(+r.a||0)},0)}
@@ -389,7 +404,7 @@ function prodDlg(pid){
  var t=careTabObj();if(!t)return;
  var p=pid?t.prods.filter(function(x){return x.id===pid})[0]:null;
  if(pid&&!p)return;
- cpWarn='';
+ cpWarn='';cpDup='';
  var po=$('pop');po.className='show';
  po.innerHTML='<div class="pbox ex" style="height:auto;max-height:85vh;overflow-y:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">'+(p?'تعديل المنتج':'إضافة منتج')+'</b><input id="pn" placeholder="اسم المنتج" value="'+esc(p?p.n:'')+'"><input id="pb" placeholder="اسم البراند" value="'+esc(p?p.b||'':'')+'" onkeydown="if(event.key===\'Enter\')saveProd(\''+(pid||'')+'\')"><textarea id="pe" placeholder="تجربتي مع المنتج (تظهر هنا فقط)...">'+esc(p?p.e||'':'')+'</textarea><span id="pm" style="font-size:13px;text-align:center"></span><div class="row"><button class="btn" onclick="saveProd(\''+(pid||'')+'\')">'+(p?'حفظ':'إضافة')+'</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>'+(p?'<button class="btn red" onclick="delProdBtn(this,\''+pid+'\')">🗑 حذف المنتج</button>':'')+'</div>';
  var i=$('pn');if(i)i.focus();
@@ -398,6 +413,10 @@ function saveProd(pid){
  var t=careTabObj(),n=$('pn').value.trim(),b=$('pb').value.trim(),e=$('pe').value.trim(),m=$('pm');
  if(!t)return;
  if(!n){m.className='out';m.textContent='أدخلي اسم المنتج.';return}
+ var dk=pkey(n)+'|'+pkey(b);
+ if(t.prods.some(function(p){return p.id!==pid&&pkey(p.n)+'|'+pkey(p.b||'')===dk})){m.className='out';m.textContent='هذا المنتج بنفس البراند موجود بالفعل في هذا التبويب.';return}
+ var oth=CR().tabs.filter(function(x){return x.id!==t.id&&x.prods.some(function(p){return pkey(p.n)+'|'+pkey(p.b||'')===dk})})[0];
+ if(oth&&cpDup!==dk){cpDup=dk;m.className='out';m.textContent='⚠️ تنبيه: نفس المنتج والبراند موجودان في تبويب «'+oth.name+'». اضغطي مرة أخرى إن أردتِ الإضافة رغم ذلك.';return}
  var key=norm(b);
  if(b&&isBl(b)&&cpWarn!==key){cpWarn=key;m.className='out';m.textContent='⚠️ تنبيه: البراند «'+b+'» في القائمة السوداء! اضغطي مرة أخرى إن أردتِ الإضافة رغم ذلك.';return}
  if(pid){t.prods.forEach(function(p){if(p.id===pid){p.n=n;p.b=b;p.e=e}})}else t.prods.push({id:uid(),n:n,b:b,e:e,s:0});
@@ -429,9 +448,11 @@ function openSettings(){
  var p=$('pop');p.className='show';
  var cur=S.style||'classic';
  function opt(id,ic,name,desc){return '<button class="opt'+(cur===id?' on':'')+'" onclick="setStyle(\''+id+'\')"><span style="font-size:26px">'+ic+'</span><span><b>'+name+'</b><small style="display:block;color:var(--mut)">'+desc+'</small></span></button>'}
- p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">⚙️ الإعدادات</b><b>الثيم</b>'+opt('classic','🌸','التقليدي','الوردي الحالي (فاتح وداكن)')+opt('space','🪐','فضاء','كواكب ونجوم')+'<button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>';
+ p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:10px"><b style="text-align:center">⚙️ الإعدادات</b><b>الثيم</b>'+opt('classic','🌸','التقليدي','الوردي الحالي (فاتح وداكن)')+opt('space','🪐','فضاء','كواكب ونجوم')+opt('ramadan','🌙','رمضان','هلال وفوانيس ونجوم')+'<button class="x" style="color:var(--tx)" onclick="closePop()">إغلاق ✕</button></div>';
 }
 function setStyle(id){S.style=id;save();applyTheme();openSettings()}
+var cpDup='';
+function pkey(s){return norm(s).replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
 function addAch(){var v=$('an').value.trim();if(!v)return;S.ach.push({id:uid(),name:v,rows:[]});save();render()}
 function delAchList(id){S.ach=S.ach.filter(function(x){return x.id!==id});delAch=null;save();render()}
 function addRow(){var t=$('at').value.trim();if(!t){achMsg='أدخلي اسم البند.';render();return}curAch().rows.push({id:uid(),t:t,d:$('ad').value,a:parseFloat($('aa').value)||0});achMsg='';save();render()}
