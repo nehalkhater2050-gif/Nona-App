@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>الزهرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8c1c46">
+<meta name="theme-color" content="#35204f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -24,22 +24,20 @@ transition:--field .7s var(--out),--p1 .7s,--p2 .7s,--pri .5s,--bg .6s}
 :root[data-tab=lists]{--field:#0f5a63;--p1:#ffdcae;--p2:#ee8a62;--pri:#0d626c;--bg:#f1f9f8}
 :root[data-tab=notes]{--field:#f7b267;--fink:#3b1608;--p1:#fff3d6;--p2:#ee6f52;--pri:#a63f1b;--bg:#fff7ee}
 :root[data-tab=acc]{--field:#8c1c46;--p1:#ffd9a8;--p2:#f0707a;--pri:#a01c50;--bg:#fff5f5}
-:root[data-tab=vault]{--field:#35204f;--p1:#ffd3a6;--p2:#d8637c;--pri:#573682;--bg:#f8f5fb}
+:root[data-tab=home]{--field:#35204f;--p1:#ffd3a6;--p2:#d8637c;--pri:#573682;--bg:#f8f5fb}
 :root[data-tab=ach]{--field:#bf3a25;--p1:#ffe7ad;--p2:#ff9d5c;--pri:#af331d;--bg:#fff6f2}
 :root[data-tab=care]{--field:#f3a0ad;--fink:#45101f;--p1:#fff3df;--p2:#e4607b;--pri:#a92a50;--bg:#fff5f7}
 :root[data-m=dark]{color-scheme:dark;--card:#2a1b24;--tx:#fbeef2;--mut:#c3a5b1;--fill:#38262f;--bd:#4a3440;--on:#260d18;--ok:#62d79f;--no:#ff8a8a;--fink:#fff}
 :root[data-m=dark][data-tab=lists]{--field:#0a3d44;--pri:#76d3d8;--bg:#131a1c}
 :root[data-m=dark][data-tab=notes]{--field:#7a3d16;--pri:#ffb680;--bg:#1d140f}
 :root[data-m=dark][data-tab=acc]{--field:#5d1230;--pri:#ff94b1;--bg:#1c1016}
-:root[data-m=dark][data-tab=vault]{--field:#271639;--pri:#c9acf2;--bg:#17111d}
+:root[data-m=dark][data-tab=home]{--field:#271639;--pri:#c9acf2;--bg:#17111d}
 :root[data-m=dark][data-tab=ach]{--field:#7d2415;--pri:#ff9e85;--bg:#1d110e}
 :root[data-m=dark][data-tab=care]{--field:#7c2f46;--pri:#ffa6b8;--bg:#1d1116}
-:root[data-tab=home]{--p1:#ffdcae;--p2:#f0707a;--pri:#97324f;--bg:#fff6f3}
-:root[data-tab=home][data-sky=dawn]{--field:#f8bd94;--fink:#3d1420}
-:root[data-tab=home][data-sky=day]{--field:#2f7c8f}
-:root[data-tab=home][data-sky=dusk]{--field:#a33a5a}
-:root[data-tab=home][data-sky=night]{--field:#2a1c4d}
-:root[data-m=dark][data-tab=home]{--field:#1f1438;--fink:#fff;--pri:#ff9db4;--bg:#17101b}
+/* الخزنة بلون السما حسب الوقت؛ --vf لونها في دايرة الاختصار كمان */
+:root{--vf:#a33a5a;--vk:#fff}:root[data-sky=dawn]{--vf:#f8bd94;--vk:#3d1420}:root[data-sky=day]{--vf:#2f7c8f}
+:root[data-tab=vault]{--field:var(--vf);--fink:var(--vk);--p1:#ffdcae;--p2:#f0707a;--pri:#97324f;--bg:#fff6f3}
+:root[data-m=dark][data-tab=vault]{--field:#1f1438;--fink:#fff;--pri:#ff9db4;--bg:#17101b}
 /* رمضان: كحلي وأحمر الخيامية ودهبي الفوانيس */
 :root[data-look=ramadan]{--pt:58px;--p1:#ffe9a8;--p2:#e8a531}
 :root[data-look=ramadan][data-m=dark]{--bg:#0c1233;--field:#15215c;--card:#18214f;--fill:#232d66;--bd:#3a4688;--tx:#fbf4e2;--mut:#bfc5e6;--pri:#f0c15c;--on:#1c1233;--fink:#fff6dd}
@@ -784,7 +782,7 @@ function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).lengt
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.2</p>');
+ sheet('','<b>الإعدادات</b>'+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.3</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -1028,7 +1026,7 @@ function bit(k,i,z){
 }
 /* ---- الرئيسية ---- */
 /* ألوان كل قسم على كوكبه الصغير: السما، ولون الأيقونة */
-var HP=[['lists','#0f5a63','#fff'],['notes','#f7b267','#3b1608'],['acc','#a3214f','#fff'],['vault','#4a2d70','#fff'],['ach','#c8432c','#fff'],['care','#f3a0ad','#45101f']];
+var HP=[['lists','#0f5a63','#fff'],['notes','#f7b267','#3b1608'],['acc','#a3214f','#fff'],['vault','var(--vf)','var(--vk)'],['ach','#c8432c','#fff'],['care','#f3a0ad','#45101f']];
 /* السما في الرئيسية بتتبع الساعة: الزهرة نجمة الصبح والمسا */
 function sky(){var h=new Date().getHours();document.documentElement.dataset.sky=h>=5&&h<11?'dawn':h>=11&&h<16?'day':h>=16&&h<20?'dusk':'night'}
 var NONA=' يا نونا';
