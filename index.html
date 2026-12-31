@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>الزهرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#35204f">
+<meta name="theme-color" content="#8c1c46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -24,20 +24,22 @@ transition:--field .7s var(--out),--p1 .7s,--p2 .7s,--pri .5s,--bg .6s}
 :root[data-tab=lists]{--field:#0f5a63;--p1:#ffdcae;--p2:#ee8a62;--pri:#0d626c;--bg:#f1f9f8}
 :root[data-tab=notes]{--field:#f7b267;--fink:#3b1608;--p1:#fff3d6;--p2:#ee6f52;--pri:#a63f1b;--bg:#fff7ee}
 :root[data-tab=acc]{--field:#8c1c46;--p1:#ffd9a8;--p2:#f0707a;--pri:#a01c50;--bg:#fff5f5}
-:root[data-tab=home]{--field:#35204f;--p1:#ffd3a6;--p2:#d8637c;--pri:#573682;--bg:#f8f5fb}
+:root[data-tab=vault]{--field:#2f7c8f;--p1:#ffd3a6;--p2:#e8707f;--pri:#22647a;--bg:#f2f9fb}
 :root[data-tab=ach]{--field:#bf3a25;--p1:#ffe7ad;--p2:#ff9d5c;--pri:#af331d;--bg:#fff6f2}
 :root[data-tab=care]{--field:#f3a0ad;--fink:#45101f;--p1:#fff3df;--p2:#e4607b;--pri:#a92a50;--bg:#fff5f7}
 :root[data-m=dark]{color-scheme:dark;--card:#2a1b24;--tx:#fbeef2;--mut:#c3a5b1;--fill:#38262f;--bd:#4a3440;--on:#260d18;--ok:#62d79f;--no:#ff8a8a;--fink:#fff}
 :root[data-m=dark][data-tab=lists]{--field:#0a3d44;--pri:#76d3d8;--bg:#131a1c}
 :root[data-m=dark][data-tab=notes]{--field:#7a3d16;--pri:#ffb680;--bg:#1d140f}
 :root[data-m=dark][data-tab=acc]{--field:#5d1230;--pri:#ff94b1;--bg:#1c1016}
-:root[data-m=dark][data-tab=home]{--field:#271639;--pri:#c9acf2;--bg:#17111d}
+:root[data-m=dark][data-tab=vault]{--field:#1a4a59;--pri:#8fd0e6;--bg:#11191d}
 :root[data-m=dark][data-tab=ach]{--field:#7d2415;--pri:#ff9e85;--bg:#1d110e}
 :root[data-m=dark][data-tab=care]{--field:#7c2f46;--pri:#ffa6b8;--bg:#1d1116}
-/* الخزنة بلون السما حسب الوقت؛ --vf لونها في دايرة الاختصار كمان */
-:root{--vf:#a33a5a;--vk:#fff}:root[data-sky=dawn]{--vf:#f8bd94;--vk:#3d1420}:root[data-sky=day]{--vf:#2f7c8f}
-:root[data-tab=vault]{--field:var(--vf);--fink:var(--vk);--p1:#ffdcae;--p2:#f0707a;--pri:#97324f;--bg:#fff6f3}
-:root[data-m=dark][data-tab=vault]{--field:#1f1438;--fink:#fff;--pri:#ff9db4;--bg:#17101b}
+:root[data-tab=home]{--p1:#ffdcae;--p2:#f0707a;--pri:#97324f;--bg:#fff6f3}
+:root[data-tab=home][data-sky=dawn]{--field:#f8bd94;--fink:#3d1420}
+:root[data-tab=home][data-sky=day]{--field:#35204f}
+:root[data-tab=home][data-sky=dusk]{--field:#a33a5a}
+:root[data-tab=home][data-sky=night]{--field:#2a1c4d}
+:root[data-m=dark][data-tab=home]{--field:#1f1438;--fink:#fff;--pri:#ff9db4;--bg:#17101b}
 /* رمضان: كحلي وأحمر الخيامية ودهبي الفوانيس */
 :root[data-look=ramadan]{--pt:58px;--p1:#ffe9a8;--p2:#e8a531}
 :root[data-look=ramadan][data-m=dark]{--bg:#0c1233;--field:#15215c;--card:#18214f;--fill:#232d66;--bd:#3a4688;--tx:#fbf4e2;--mut:#bfc5e6;--pri:#f0c15c;--on:#1c1233;--fink:#fff6dd}
@@ -1026,7 +1028,7 @@ function bit(k,i,z){
 }
 /* ---- الرئيسية ---- */
 /* ألوان كل قسم على كوكبه الصغير: السما، ولون الأيقونة */
-var HP=[['lists','#0f5a63','#fff'],['notes','#f7b267','#3b1608'],['acc','#a3214f','#fff'],['vault','var(--vf)','var(--vk)'],['ach','#c8432c','#fff'],['care','#f3a0ad','#45101f']];
+var HP=[['lists','#0f5a63','#fff'],['notes','#f7b267','#3b1608'],['acc','#a3214f','#fff'],['vault','#2f7c8f','#fff'],['ach','#c8432c','#fff'],['care','#f3a0ad','#45101f']];
 /* السما في الرئيسية بتتبع الساعة: الزهرة نجمة الصبح والمسا */
 function sky(){var h=new Date().getHours();document.documentElement.dataset.sky=h>=5&&h<11?'dawn':h>=11&&h<16?'day':h>=16&&h<20?'dusk':'night'}
 var NONA=' يا نونا';
