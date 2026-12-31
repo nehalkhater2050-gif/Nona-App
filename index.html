@@ -428,7 +428,7 @@ function netVis(l){
 /* نفس الإجمالي في «حساباتي» و«الخزنة»: مجموع أرصدة الخزن الظاهرة */
 function totBox(){
  var H=S.safes.filter(function(s){return s.hide}).map(function(s){return '«'+esc(s.name)+'»'});
- return '<p>إجمالي الخزن</p><div class="big">'+num('tot',Math.round(total()),'fmtI')+'</div>'+(H.length?'<p>من غير الخزن المخفية: '+H.join('، ')+'</p>':'');
+ return '<p>الإجمالي</p><div class="big">'+num('tot',Math.round(total()),'fmtI')+'</div>'+(H.length?'<p>من غير الخزن المخفية: '+H.join('، ')+'</p>':'');
 }
 function $(id){return document.getElementById(id)}
 var askD=null,pendR=false;
