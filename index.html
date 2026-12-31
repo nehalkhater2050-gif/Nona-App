@@ -151,7 +151,7 @@ nav button.on::before{content:"";position:absolute;top:-18px;width:52px;height:5
 .met{position:absolute;left:0;width:90px;height:2.5px;border-radius:3px;background:linear-gradient(90deg,var(--p1),transparent)}
 .rip{width:80px;height:80px;border:3px solid var(--p2)}
 /* ---- الرئيسية ---- */
-[data-tab=home] #ht{padding-left:0;padding-top:12px}
+[data-tab=home] #ht{padding-left:0;padding-top:12px}[data-tab=home] #ht h2{font-size:clamp(25px,7.8vw,34px)}
 #orb{position:relative;height:326px;--rx:min(41%,210px);--ry:128px;z-index:1}
 #orb .ring0{position:absolute;left:calc(50% - var(--rx));width:calc(2*var(--rx));top:35px;height:256px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--fink) 38%,transparent)}
 .hp{position:absolute;width:76px;margin-left:-38px;margin-top:-32px;left:calc(50% + var(--x)*var(--rx));top:calc(50% + var(--y)*var(--ry));border:0;background:none;padding:0;color:var(--fink);font-size:15px;font-weight:600}
@@ -784,7 +784,7 @@ function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).lengt
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.0</p>');
+ sheet('','<b>الإعدادات</b>'+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.1</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -972,7 +972,7 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if($(
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){$('pop').style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'});
 if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').addEventListener)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(document.documentElement.dataset.m!==mode())applyTheme()});
 /* ---- المواسم ---- */
-var FEST={ramadan:'رمضان كريم',fitr:'عيد فطر مبارك',adha:'عيد أضحى مبارك'};
+var FEST={ramadan:'رمضان مبارك',fitr:'عيد فطر مبارك',adha:'عيد أضحى مبارك'};
 var PAL={ramadan:['#e23b46','#f7c843','#2fa572','#3b86e0','#ff8a3c'],fitr:['#ff5c93','#ffc531','#ffffff','#ff8a3c','#8b6cf0'],adha:['#fff4cf','#efbe57','#ffffff','#a7d88a','#efbe57']};
 function uri(w,h,b){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+b+'</svg>')+'")'}
 /* حبل زينة: ورق ملون متعلق على حبل نازل في النص */
@@ -1011,7 +1011,7 @@ function foot(){
  if(k==='ramadan')h=[[4,34,6],[20,44,20],[40,60,2],[61,44,20],[79,34,6]].map(function(l,i){return at('lan','left:'+l[0]+'%;top:34px;animation-delay:-'+i*.9+'s',lantern(l[1],l[2],P[i%5],P[(i+3)%5]))}).join('');
  if(k==='fitr')h=[[4,42,30,0],[17,34,52,1],[72,34,48,4],[84,42,28,3]].map(function(l,i){return at('bal','left:'+l[0]+'%;top:'+l[2]+'px;animation-delay:-'+i+'s',balloon(l[1],P[l[3]]))}).join('')+at('','left:50%;top:44px;margin-left:-82px','<svg width="164" height="100" viewBox="0 0 164 100" aria-hidden="true">'+[[20,38],[62,42],[104,38],[42,10],[84,10]].map(function(p){return '<g transform="translate('+p[0]+' '+p[1]+') scale(.2)">'+kahka().replace('class="kah"','')+'</g>'}).join('')+'<path d="M4 74h156c-8 16-34 22-78 22S12 90 4 74z" fill="#c42465"/><path d="M4 74h156l-3 6H7z" fill="#ff94bd"/></svg>');
  if(k==='adha')h=hill(92)+at('','left:50%;margin-left:-40px;bottom:36px',kaaba(80))+[[1,56],[19,66],[65,62,1],[83,52,1]].map(function(l,i){return at('sh','left:'+l[0]+'%;bottom:'+(26+i%2*8)+'px',sheep(l[1],l[2]))}).join('');
- return '<div class="foot" aria-hidden="true"><p>'+{ramadan:'رمضان جانا',fitr:'كل عام وأنتِ بخير',adha:'كل عام وأنتِ بخير'}[k]+'</p>'+h+'</div>';
+ return '<div class="foot" aria-hidden="true"><p>'+{ramadan:'رمضان جانا',fitr:'كل عام وأنتِ بخير',adha:'كل عام وأنتِ بخير'}[k]+NONA+'</p>'+h+'</div>';
 }
 /* مطر زينة لما الثيم يتلبس */
 function rain(){
@@ -1031,11 +1031,14 @@ function bit(k,i,z){
 var HP=[['lists','#0f5a63','#fff'],['notes','#f7b267','#3b1608'],['acc','#a3214f','#fff'],['vault','#4a2d70','#fff'],['ach','#c8432c','#fff'],['care','#f3a0ad','#45101f']];
 /* السما في الرئيسية بتتبع الساعة: الزهرة نجمة الصبح والمسا */
 function sky(){var h=new Date().getHours();document.documentElement.dataset.sky=h>=5&&h<11?'dawn':h>=11&&h<16?'day':h>=16&&h<20?'dusk':'night'}
+var NONA=' يا نونا';
+/* التاريخ الهجري بتقويم أم القرى؛ لو المتصفح لا يدعمه لا يظهر */
+function hijri(){try{var f=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});if(f.resolvedOptions().calendar.indexOf('islamic')!==0)return '';return '<br>'+f.format(new Date()).replace(/\s*هـ\s*$/,'')+' هـ'}catch(e){return ''}}
 function heroHome(){
  var h=new Date().getHours(),o='';
  HP.forEach(function(p,i){var a=(-60+i*60)*Math.PI/180,t=TABS.filter(function(x){return x[0]===p[0]})[0];
   o+='<button class="hp" style="--x:'+Math.cos(a).toFixed(3)+';--y:'+Math.sin(a).toFixed(3)+';--k:'+i+';--f:'+p[1]+';--k2:'+p[2]+'" onclick="dive(\''+p[0]+'\',this)"><span>'+ic(p[0])+'</span>'+t[1]+'</button>'});
- return '<h2>'+(FEST[S.style]||(h>=5&&h<12?'صباح الخير':'مساء الخير'))+'</h2><p>'+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</p><div id="orb"><div class="ring0"></div><div class="mx"><i class="my"></i></div>'+o+'</div>';
+ return '<h2>'+(FEST[S.style]||(h>=5&&h<12?'صباح الخير':'مساء الخير'))+NONA+'</h2><p>'+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+hijri()+'</p><div id="orb"><div class="ring0"></div><div class="mx"><i class="my"></i></div>'+o+'</div>';
 }
 /* مكان الكوكب الكبير: في نص المدار في الرئيسية، وعلى الجنب في باقي الأقسام */
 var PO={lists:[0,0,1],notes:[14,-10,.94],acc:[0,0,1],vault:[-8,14,1.14],ach:[10,-6,1.04],care:[4,8,.97]};
