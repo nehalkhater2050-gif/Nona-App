@@ -571,7 +571,13 @@ function delList(id){S.lists=S.lists.filter(function(x){return x.id!==id});save(
 function addItem(){var v=$('ti').value.trim();if(!v)return;if(!curList()){openList=null;render();return}var its=curList().items,fd=its.findIndex(function(x){return x.d}),nw={id:uid(),t:v,d:false};if(fd<0)its.push(nw);else its.splice(fd,0,nw);save();render();$('ti').focus()}
 function delItem(id){var l=curList();if(l)l.items=l.items.filter(function(x){return x.id!==id});save();render(true)}
 function pctSum(){return Math.round(S.safes.reduce(function(a,s){return a+(+s.pct||0)},0)*100)/100}
-function splits(){var rem=S.salary,act=S.safes.filter(function(s){return s.pct>0}),o=[];act.forEach(function(s,i){var a=i===act.length-1?rem:Math.round(S.salary*s.pct)/100;rem=Math.round((rem-a)*100)/100;o.push({s:s,a:a})});return o}
+function r2(n){return Math.round(n*100)/100}
+/* amt: مبلغ الخزنة من الراتب، ومنه تُحسب النسبة. البيانات القديمة فيها نسب فقط فنحسب منها المبالغ */
+function amtOk(){return S.salary>0&&r2(S.safes.reduce(function(a,s){return a+(+s.amt||0)},0))===r2(S.salary)}
+function salReady(){return S.salary>0&&(amtOk()||pctSum()===100)}
+function splits(){
+ if(amtOk())return S.safes.filter(function(s){return s.amt>0}).map(function(s){return{s:s,a:+s.amt}});
+ var rem=S.salary,act=S.safes.filter(function(s){return s.pct>0}),o=[];act.forEach(function(s,i){var a=i===act.length-1?rem:Math.round(S.salary*s.pct)/100;rem=r2(rem-a);o.push({s:s,a:a})});return o}
 function toggleHide(id){S.safes.forEach(function(s){if(s.id===id)s.hide=!s.hide});save();render()}
 function addSafe(){var n=$('sn').value.trim();if(!n)return;S.safes.push({id:uid(),name:n,open:parseFloat($('so').value)||0});save();render()}
 function delSafe(id){var d=S.safes.filter(function(s){return s.id===id})[0];S.safes=S.safes.filter(function(s){return s.id!==id});S.tx=S.tx.filter(function(t){return t.safe!==id||t.cid});S.tx.forEach(function(t){if(t.safe===id&&d)t.sn=d.name});askDel=null;save();render()}
@@ -877,33 +883,38 @@ function salSetBtn(){return '<button class="btn ghost w" data-f="ss" onclick="sa
 var SD=null;
 function salDlg(){
  var o='<option value="">بدون موعد</option>';for(var i=1;i<=31;i++)o+='<option value="'+i+'"'+(+S.salDay===i?' selected':'')+'>'+(i===31?'آخر يوم في الشهر':'يوم '+i+' من كل شهر')+'</option>';
- SD={sal:+S.salary||0,day:+S.salDay||0,pct:{}};
- var h='<b>إعدادات الراتب</b><label for="sv">الراتب الشهري</label><input id="sv" type="number" inputmode="decimal" min="0" placeholder="الراتب الشهري" value="'+(S.salary||'')+'" oninput="salCalc()"><label for="sday">موعد استحقاق الراتب</label><select id="sday">'+o+'</select><b style="font-size:17px">نسب التوزيع</b>';
- S.safes.forEach(function(s){SD.pct[s.id]=+s.pct||0;h+='<div class="row"><span>'+esc(s.name)+'<small class="s" data-sa="'+s.id+'"></small></span><span class="fit" style="display:flex;align-items:center;gap:6px;width:112px"><input type="number" inputmode="decimal" min="0" max="100" data-sp="'+s.id+'" aria-label="نسبة '+esc(s.name)+'" value="'+(s.pct||'')+'" placeholder="0" oninput="salCalc()">%</span></div>'});
+ SD={sal:+S.salary||0,day:+S.salDay||0,amt:{}};
+ if(salReady())splits().forEach(function(x){SD.amt[x.s.id]=x.a});
+ else S.safes.forEach(function(s){SD.amt[s.id]=s.amt!=null?+s.amt:r2(SD.sal*(+s.pct||0)/100)});
+ var h='<b>إعدادات الراتب</b><label for="sv">الراتب الشهري</label><input id="sv" type="number" inputmode="decimal" min="0" placeholder="الراتب الشهري" value="'+(S.salary||'')+'" oninput="salCalc()"><label for="sday">موعد استحقاق الراتب</label><select id="sday">'+o+'</select><b style="font-size:17px">مبلغ كل خزنة من الراتب</b>';
+ S.safes.forEach(function(s){var a=SD.amt[s.id]=SD.amt[s.id]||0;h+='<div class="row"><span>'+esc(s.name)+'<small class="s" data-sp="'+s.id+'"></small></span><input class="fit" style="width:150px" type="number" inputmode="decimal" min="0" data-sa="'+s.id+'" aria-label="مبلغ '+esc(s.name)+'" value="'+(a||'')+'" placeholder="0" oninput="salCalc()"></div>'});
  sheet('',h+'<span id="pctm" role="status" style="font-weight:600"></span><div class="row"><button class="btn" onclick="saveSal()">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div><p style="margin:0;font-size:13px">التغيير يسري على التوزيع القادم فقط، والأرصدة والحركات السابقة تبقى كما هي.</p>');salCalc();
 }
 function salRead(){
- var o={sal:Math.max(0,parseFloat($('sv').value)||0),day:+$('sday').value||0,pct:{},sum:0,ch:false};
- [].forEach.call(document.querySelectorAll('[data-sp]'),function(e){var v=Math.max(0,parseFloat(e.value)||0),k=e.dataset.sp;o.pct[k]=v;o.sum+=v;if(v!==SD.pct[k])o.ch=true});
- o.sum=Math.round(o.sum*100)/100;return o;
+ var o={sal:r2(Math.max(0,parseFloat($('sv').value)||0)),day:+$('sday').value||0,amt:{},sum:0};o.ch=o.sal!==SD.sal;
+ [].forEach.call(document.querySelectorAll('[data-sa]'),function(e){var v=r2(Math.max(0,parseFloat(e.value)||0)),k=e.dataset.sa;o.amt[k]=v;o.sum+=v;if(v!==SD.amt[k])o.ch=true});
+ o.sum=r2(o.sum);return o;
 }
 function salCalc(){
- var o=salRead(),m=$('pctm'),ok=o.sum===100,df=Math.round(Math.abs(100-o.sum)*100)/100;
- [].forEach.call(document.querySelectorAll('[data-sa]'),function(e){var p=o.pct[e.dataset.sa];e.textContent=p&&o.sal?fmt(o.sal*p/100):''});
- m.className=ok?'in':'out';m.textContent='مجموع النسب: '+o.sum+'%'+(ok?' ✓':o.sum<100?' (باقي '+df+'%)':' (زيادة '+df+'%)');
+ var o=salRead(),m=$('pctm'),ok=o.sum===o.sal,df=fmt(Math.abs(o.sal-o.sum));
+ [].forEach.call(document.querySelectorAll('[data-sp]'),function(e){e.textContent=o.sal?r2(o.amt[e.dataset.sp]/o.sal*100)+'%':''});
+ m.className=ok?'in':'out';m.textContent=!o.sal?(o.sum?'اكتبي الراتب الشهري أولاً':''):ok?'الراتب موزَّع بالكامل ✓':o.sum<o.sal?'باقي من الراتب '+df:'المبالغ أكثر من الراتب بمقدار '+df;
 }
-/* نكتب ما تغيّر فقط، حتى لا نمسح تعديلاً وصل من جهاز آخر والنافذة مفتوحة */
+/* الراتب والمبالغ والنسب تُكتب معاً، وفقط لو تغيّرت، حتى لا نمسح تعديلاً وصل من جهاز آخر والنافذة مفتوحة */
 function saveSal(){
  var o=salRead();
- if(o.ch&&o.sum!==100){var m=$('pctm');m.textContent='لم يُحفظ: مجموع النسب '+o.sum+'% ويجب أن يكون 100%';return}
- if(o.sal!==SD.sal)S.salary=o.sal;
+ if(o.ch&&o.sum!==o.sal){salCalc();var m=$('pctm');m.textContent='لم يُحفظ. '+m.textContent;return}
+ if(o.ch){
+  S.salary=o.sal;var on=S.safes.filter(function(s){return o.amt[s.id]>0}),rem=100;
+  S.safes.forEach(function(s){s.amt=o.amt[s.id]||0;s.pct=0});
+  on.forEach(function(s,i){s.pct=i===on.length-1?rem:r2(s.amt/o.sal*100);rem=r2(rem-s.pct)});
+ }
  if(o.day!==SD.day){S.salDay=o.day;S.salFrom=new Date().setHours(0,0,0,0)}
- S.safes.forEach(function(s){if(has(o.pct,s.id)&&o.pct[s.id]!==SD.pct[s.id])s.pct=o.pct[s.id]});
  askSal=false;save();closePop();toast('حُفظت إعدادات الراتب');
 }
 function salBox(){
  var u=salDue(),w=u?'<p class="hint" data-f="sd" style="margin:0 0 10px;text-align:center'+(u.n<=0?';color:var(--pri);font-weight:700':'')+'">'+dueTxt(u)+'</p>':'';
- if(!S.salary||pctSum()!==100)return '<div class="card" data-f="sb"><p style="margin:0 0 10px;color:var(--mut)">لتوزيع الراتب: حدّدي الراتب والنسب (مجموعها 100%).</p><button class="btn w" style="margin:0" onclick="salDlg()">'+ic('gear')+'إعدادات الراتب</button></div>'+w;
+ if(!salReady())return '<div class="card" data-f="sb"><p style="margin:0 0 10px;color:var(--mut)">لتوزيع الراتب: حدّدي الراتب ومبلغ كل خزنة منه.</p><button class="btn w" style="margin:0" onclick="salDlg()">'+ic('gear')+'إعدادات الراتب</button></div>'+w;
  if(!askSal)return '<button class="btn w" onclick="askSal=true;render()">'+ic('cash')+'توزيع الراتب ('+fmt(S.salary)+')</button>'+w+salSetBtn();
  var done=cur().some(function(t){return t.sal});
  return '<div class="card" data-f="sb2"><p style="margin:0 0 6px">سيُضاف راتب '+fmt(S.salary)+' موزعاً كما يلي:</p>'+splits().map(function(x){return '<div class="tx"><span>'+esc(x.s.name)+' ('+x.s.pct+'%)</span><span class="fig in">'+fmt(x.a)+'</span></div>'}).join('')+(done?'<p class="out" style="margin:8px 0">تنبيه: أُضيف الراتب من قبل في هذا الشهر.</p>':'')+'<div class="row" style="margin-top:10px"><button class="btn" onclick="addSalary(event)">تأكيد</button><button class="btn ghost" onclick="askSal=false;render()">إلغاء</button></div></div>';
@@ -1116,7 +1127,7 @@ function vHome(){
  h+='<button class="card ls nw" onclick="newHome()">'+ic('plus')+'قائمة جديدة</button></div>';
  h+='<div class="qs">'+[['out','up','مصروف'],['in','down','إيراد'],['note','notes','ملاحظة'],['prod','care','منتج']].map(function(q){return '<button class="q" onclick="quick(\''+q[0]+'\')"><span>'+ic(q[1])+'</span>'+q[2]+'</button>'}).join('')+'</div>';
  h+='<div class="card go" role="button" tabindex="0" onclick="go(\'acc\')" onkeydown="if(event.key===\'Enter\')go(\'acc\')"><b>'+mname()+'</b><div class="tx"><span class="t">إيرادات</span>'+num('in',m.i,'fmt','fig in')+'</div><div class="tx"><span class="t">مصروفات</span>'+num('out',m.o,'fmt','fig out')+'</div></div>';
- var u=S.salary&&pctSum()===100?salDue():null;
+ var u=salReady()?salDue():null;
  if(u&&u.n<=0)h='<button class="btn w" data-f="hs" onclick="go(\'vault\')">'+ic('cash')+(u.n?'الراتب لم يُوزَّع بعد':'موعد الراتب اليوم')+'</button>'+h;
  var n=ordered(S.notes)[0];
  if(n)h+='<button class="note hn" style="background:'+n.c+'" onclick="openNote(\''+n.id+'\')">'+ic(n.pin?'pin':'notes')+'<span>'+(esc(n.t)||'ملاحظة فارغة')+'</span></button>';
