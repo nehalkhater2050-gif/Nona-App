@@ -146,7 +146,7 @@ html:root[data-style="ramadan"][data-mode="light"] .card input,html:root[data-st
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v5.6</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v5.7</span></header>
 <button id="cs" onclick="cloudTap()" aria-live="polite" style="display:none"></button>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -427,7 +427,7 @@ function vCare(){
  }
  h+='<button class="btn" style="width:100%;margin-bottom:10px" onclick="prodDlg(\'\')">+ إضافة منتج</button>';
  h+=dupBox(t);h+=filtBox();
- h+='<div class="card"><div class="sqg" id="sqg">'+sqHtml(t)+'</div><p style="margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center">ضغطة: أحمر (غير مناسب) · ضغطتان: أخضر (تمام) · ثلاث: أصفر (موجود عندك) · أربع: يرجع طبيعي. ضغطة مطولة للتعديل أو الحذف.</p></div>';
+ h+='<div class="card"><div class="sqg" id="sqg">'+sqHtml(t)+'</div><p style="margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center">ضغطة: أصفر (موجود عندك) · ضغطتان: أخضر (تمام) · ثلاث: أحمر (غير مناسب) · أربع: يرجع طبيعي. ضغطة مطولة للتعديل أو الحذف.</p></div>';
  h+='<div class="card"><b>📝 ملاحظات</b><div style="height:8px"></div><textarea placeholder="اكتبي ملاحظاتك عن هذا التبويب..." style="min-height:110px;resize:vertical" oninput="saveCareNote(this.value)">'+esc(t.notes||'')+'</textarea></div>';
  h+='<div class="card"><b>🚫 القائمة السوداء</b><div style="height:8px"></div><div class="row"><input id="bln" placeholder="اسم البراند" onkeydown="if(event.key===\'Enter\')addBl()"><button class="btn fit" onclick="addBl()">إضافة</button></div>'+(blMsg?'<p class="out" style="margin:8px 0 0">'+esc(blMsg)+'</p>':'');
  t.bl.slice().sort(function(x,y){return String(x.name).localeCompare(String(y.name),'ar')}).forEach(function(b){h+='<div class="tx"><span>'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red fit" style="padding:6px 10px" onclick="doDelBl(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x" onclick="delBl=\''+b.id+'\';render()">✕</button>')+'</div>'});
@@ -439,8 +439,8 @@ function addCareTab(){var v=$('ctn').value.trim();if(!v)return;var id=uid();CR()
 function doDelCareTab(){var c=CR();c.tabs=c.tabs.filter(function(x){return x.id!==careTab});careTab=null;careMgr=false;careDel=false;save();render()}
 function careRenDlg(){var t=careTabObj();if(!t)return;var p=$('pop');p.className='show';p.innerHTML='<div class="pbox" style="height:auto;background:var(--card);color:var(--tx);gap:12px"><b style="text-align:center">تعديل اسم التبويب</b><input id="rnm" value="'+esc(t.name)+'" onkeydown="if(event.key===\'Enter\')saveCareRen()"><div class="row"><button class="btn" onclick="saveCareRen()">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div></div>';var i=$('rnm');if(i){i.focus();i.select()}}
 function saveCareRen(){var v=$('rnm').value.trim(),t=careTabObj();if(!v||!t)return;t.name=v;careMgr=false;save();closePop()}
-/* s: 0 طبيعي، 1 أخضر، 2 أحمر، 3 أصفر (موجود عندها). ترتيب الضغط: أحمر ← أخضر ← أصفر ← طبيعي */
-var NEXTS={0:2,2:1,1:3,3:0};
+/* s: 0 طبيعي، 1 أخضر، 2 أحمر، 3 أصفر (موجود عندها). ترتيب الضغط: أصفر ← أخضر ← أحمر ← طبيعي */
+var NEXTS={0:3,3:1,1:2,2:0};
 function cycleProd(id){if(Date.now()-cpT<700)return;var t=careTabObj();if(!t)return;t.prods.forEach(function(p){if(p.id===id)p.s=NEXTS[p.s||0]||0});save();render()}
 function prodDlg(pid){
  var t=careTabObj();if(!t)return;
