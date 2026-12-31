@@ -25,6 +25,8 @@ main{padding:8px 14px;width:100%;max-width:640px;margin:auto}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+#cs{margin:4px auto 0;border:0;background:none;color:var(--mut);font-size:13px;padding:4px 14px}
+#cs.warn{color:var(--no);font-weight:700;border:1px solid var(--no);border-radius:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
 button,input,select,textarea{font:inherit;color:var(--tx)}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
@@ -143,7 +145,8 @@ html:root[data-style="ramadan"][data-mode="light"] .card input,html:root[data-st
 <script src="firebase-config.js"></script>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v5.4</span></header>
+<header><div style="display:flex;align-items:center;gap:10px"><h1>🌸 الزهرة</h1><button id="tb" onclick="toggleTheme()" aria-label="تبديل الثيم" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)"></button><button onclick="openSettings()" aria-label="الإعدادات" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">⚙️</button><button onclick="openBackup()" aria-label="نسخة احتياطية" style="border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;font-size:18px;padding:0;background:var(--card)">💾</button></div><span class="ver">v5.5</span></header>
+<button id="cs" onclick="cloudTap()" aria-live="polite" style="display:none"></button>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="pop" onclick="if(event.target===this)closePop()"></div>
@@ -630,7 +633,7 @@ applyTheme();
 render();
 
 /* ---- Firebase login + cloud sync ---- */
-var FBU=null,FBdb=null,FBauth=null,FBon=false,GL=false,skipLogin=false,pushT=null,SYNC='';
+var FBU=null,FBdb=null,FBauth=null,FBon=false,GL=false,pushT=null,SYNC='';
 function fbEnabled(){var c=window.FB_CONFIG;return !!(c&&c.apiKey&&String(c.apiKey).indexOf('PASTE')<0)}
 function fbFail(){GL=false;FBon=false;renderGate()}
 function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=fbFail;document.head.appendChild(s)}
@@ -642,7 +645,7 @@ function fbInit(){
     try{
      firebase.initializeApp(window.FB_CONFIG);
      FBauth=firebase.auth();FBdb=firebase.firestore();FBon=true;
-     FBauth.onAuthStateChanged(function(u){GL=false;FBU=u;if(u)syncNow();renderGate()});
+     FBauth.onAuthStateChanged(function(u){GL=false;FBU=u;if(u){cloudBar('wait');syncNow()}renderGate()});
     }catch(e){fbFail()}
    });
   });
@@ -652,12 +655,15 @@ function authMsg(c){
  var m={'auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/user-not-found':'البريد أو كلمة السر غير صحيحة.','auth/wrong-password':'البريد أو كلمة السر غير صحيحة.','auth/invalid-credential':'البريد أو كلمة السر غير صحيحة.','auth/email-already-in-use':'هذا البريد مسجّل من قبل، استخدمي «دخول».','auth/weak-password':'كلمة السر ضعيفة (6 أحرف على الأقل).','auth/network-request-failed':'تعذّر الاتصال بالإنترنت.','auth/too-many-requests':'محاولات كثيرة، حاولي لاحقاً.'};
  return m[c]||'حدث خطأ، حاولي مرة أخرى.';
 }
+function wasIn(){try{return !!localStorage.getItem('nona_base')}catch(e){return false}}
 function renderGate(){
- var g=$('gate');
+ var g=$('gate');if(!FBU)cloudBar();
  if(GL){g.className='show';g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="color:var(--mut)">جارٍ التحميل...</p></div>';return}
- if(!FBon||FBU||skipLogin){g.className='';g.innerHTML='';return}
+ /* بدون اتصال: الجهاز الذي سبق له الدخول يعمل من نسخته المؤقتة، وغيره ينتظر الاتصال */
+ if(FBU||(!FBon&&wasIn())){g.className='';g.innerHTML='';return}
  g.className='show';
- g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="margin:0;color:var(--mut)">سجّلي الدخول لتُحفظ بياناتك وتفتحيها من أي جهاز.</p><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="gp" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" style="direction:ltr"><button class="btn" onclick="doAuth(false)">دخول</button><button class="btn ghost" onclick="doAuth(true)">إنشاء حساب جديد</button><button class="x" style="color:var(--mut);font-size:14px" onclick="doReset()">نسيتُ كلمة السر</button><span id="gm" style="font-size:13px"></span><button class="x" style="color:var(--mut);font-size:13px" onclick="skipLogin=true;renderGate()">متابعة بدون حساب</button></div>';
+ if(!FBon){g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="margin:0;color:var(--mut)">تعذّر الاتصال بالحساب. تأكدي من الإنترنت ثم حاولي مرة أخرى.</p><button class="btn" onclick="location.reload()">إعادة المحاولة</button></div>';return}
+ g.innerHTML='<div class="gbox"><h2 style="margin:0;color:var(--pri)">🌸 الزهرة</h2><p style="margin:0;color:var(--mut)">سجّلي الدخول لتُحفظ بياناتك في حسابك وتفتحيها من أي جهاز. ما سجّلتِه على هذا الجهاز سيُضاف إلى حسابك.</p><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="gp" type="password" autocomplete="current-password" placeholder="كلمة السر (6 أحرف على الأقل)" style="direction:ltr"><button class="btn" onclick="doAuth(false)">دخول</button><button class="btn ghost" onclick="doAuth(true)">إنشاء حساب جديد</button><button class="x" style="color:var(--mut);font-size:14px" onclick="doReset()">نسيتُ كلمة السر</button><span id="gm" style="font-size:13px"></span></div>';
 }
 function doAuth(create){
  var e=$('ge').value.trim(),p=$('gp').value,m=$('gm');m.className='';m.textContent='';
@@ -673,9 +679,16 @@ function doReset(){
  FBauth.sendPasswordResetEmail(e).then(function(){m.className='in';m.textContent='أُرسل رابط إعادة التعيين إلى بريدك.'},function(er){m.className='out';m.textContent=authMsg(er&&er.code)});
 }
 function docRef(){return FBdb.collection('users').doc(FBU.uid)}
-function setSync(ok){SYNC=ok?'✓ تمت':'⚠ تعذّرت، ستُعاد المحاولة'}
+function setSync(ok){SYNC=ok?'✓ تمت':'⚠ تعذّرت، ستُعاد المحاولة';cloudBar(ok?'ok':'bad')}
+/* سطر حالة الحفظ في الحساب */
+function cloudBar(st){
+ var e=$('cs'),w=!FBU||st==='bad';e.className=w?'warn':'';
+ e.textContent=!FBU?'⚠️ لا يوجد اتصال بالحساب. تعديلاتك محفوظة على الجهاز مؤقتاً':st==='bad'?'⚠️ لم تُحفظ آخر التعديلات في الحساب بعد. اضغطي للمحاولة':st==='ok'?'☁️ كل البيانات محفوظة في حسابك':'⏳ جارٍ الحفظ في حسابك...';
+ e.style.display=GL?'none':'block';
+}
+function cloudTap(){if(FBU){cloudBar('wait');syncNow()}else location.reload()}
 /* المزامنة: دمج ثلاثي بين آخر نسخة متزامنة (BASE) وهذا الجهاز والسحابة، حتى لا يمسح جهاز تعديلات جهاز آخر */
-var BASE=null,BUID=null,OUT=false,syncP=null,syncAgain=false,retryT=null,DEVK=['theme','style','spaceLight','rLight','upd'];
+var DIRTY=false,BASE=null,BUID=null,OUT=false,syncP=null,syncAgain=false,retryT=null,DEVK=['theme','style','spaceLight','rLight','upd'];
 try{var bz=JSON.parse(localStorage.getItem('nona_base')||'null');if(bz&&bz.su===S.upd){BASE=bz.data;BUID=bz.uid}}catch(e){}
 /* البيانات أولاً ثم الأساس: لو فشل الحفظ لا يبقى أساس أحدث من البيانات */
 function store(){if(OUT)return;try{localStorage.setItem('nona_v1',JSON.stringify(S));if(BASE)localStorage.setItem('nona_base',JSON.stringify({uid:BUID,su:S.upd,data:BASE}))}catch(e){}}
@@ -738,12 +751,13 @@ function dropBlankSafe(l,r){
  if(l.safes.length===1&&s.id==='s1'&&!+s.open&&!s.pct&&!l.tx.some(function(t){return t.safe==='s1'})&&!r.safes.some(function(x){return x.id==='s1'}))l.safes=[];
 }
 function keepOld(){try{localStorage.setItem('nona_before',JSON.stringify(S))}catch(e){}}
-function fbPush(){if(!FBon||!FBU)return;clearTimeout(pushT);pushT=setTimeout(syncNow,1500)}
+function fbPush(){if(!FBon||!FBU)return;cloudBar('wait');clearTimeout(pushT);pushT=setTimeout(syncNow,1500)}
 function syncNow(){
  if(!FBon||!FBU||OUT)return Promise.resolve(false);
+ if(navigator.onLine===false){setSync(false);return Promise.resolve(false)}
  if(syncP){syncAgain=true;return syncP}
  clearTimeout(pushT);clearTimeout(retryT);
- syncP=syncOnce().then(function(){syncP=null;setSync(true);if(syncAgain){syncAgain=false;return syncNow()}return true},function(){
+ syncP=syncOnce().then(function(){syncP=null;if(syncAgain){syncAgain=false;return syncNow()}if(DIRTY)cloudBar('wait');else setSync(true);return true},function(){
   syncP=null;syncAgain=false;setSync(false);retryT=setTimeout(syncNow,30000);return false});
  return syncP;
 }
@@ -777,12 +791,12 @@ function syncOnce(){
   BASE=x.data;BUID=u;S.upd=x.all.upd;store();
   try{localStorage.removeItem('nona_guest')}catch(e){}
   if(ch){applyTheme();softRender()}
-  if(!same(n,x.m))fbPush();
+  DIRTY=!same(n,x.m);if(DIRTY)fbPush();
  });
 }
 function acctRow(){
  if(!FBon)return '';
- if(!FBU)return '<div style="text-align:center;font-size:13px;color:var(--mut)">غير مسجّلة الدخول <button class="x" style="color:var(--pri);font-size:13px" onclick="skipLogin=false;closePop();renderGate()">تسجيل الدخول</button></div>';
+ if(!FBU)return '';
  return '<div style="text-align:center;font-size:13px;direction:ltr">'+esc(FBU.email)+'</div><div style="text-align:center;font-size:13px;color:var(--mut)">المزامنة: '+(SYNC||'—')+'</div><button class="btn ghost" onclick="doOut()">تسجيل الخروج (يمسح بيانات هذا الجهاز فقط)</button>';
 }
 function doOut(){

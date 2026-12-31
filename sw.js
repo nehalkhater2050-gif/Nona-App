@@ -1,4 +1,4 @@
-const C='nona-v18';
+const C='nona-v19';
 const A=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./icon-192.png','./icon-512.png'];
 // ملفات خارجية ثابتة يحتاجها الموقع بدون إنترنت. طلبات البيانات لا تُخزَّن.
 const X=/^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.gstatic\.com\/|fonts\.googleapis\.com\/)/;
