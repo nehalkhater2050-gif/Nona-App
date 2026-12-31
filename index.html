@@ -425,7 +425,11 @@ function netVis(l){
   n+=t.type==='in'?t.amt:-t.amt});
  return Math.round(n*100)/100;
 }
-function anyHid(){return S.safes.some(function(s){return s.hide})}
+/* نفس الإجمالي في «حساباتي» و«الخزنة»: مجموع أرصدة الخزن الظاهرة */
+function totBox(){
+ var H=S.safes.filter(function(s){return s.hide}).map(function(s){return '«'+esc(s.name)+'»'});
+ return '<p>الإجمالي</p><div class="big">'+num('tot',Math.round(total()),'fmtI')+'</div>'+(H.length?'<p>من غير الخزن المخفية: '+H.join('، ')+'</p>':'');
+}
 function $(id){return document.getElementById(id)}
 var askD=null,pendR=false;
 document.addEventListener('focusout',function(){setTimeout(function(){if(pendR)softRender()},400)});
@@ -826,8 +830,8 @@ var HK='';
 function hero(ch,dir){
  var h='',m;function met(p){return '<div class="meter">'+p.map(function(x){return '<i style="width:'+x[0]+'%'+(x[1]?';background:'+x[1]:'')+'"></i>'}).join('')+'</div>'}
  if(tab==='home')h=heroHome();
- else if(tab==='acc'){h='<h2>حساباتي</h2><p>'+mname()+'، الإجمالي</p><div class="big">'+num('net',netVis(cur()))+'</div>'+(anyHid()?'<p>لا يشمل الخزن غير المحسوبة</p>':'')}
- else if(tab==='vault')h='<h2>الخزنة</h2><p>الإجمالي</p><div class="big">'+num('tot',Math.round(total()),'fmtI')+'</div>'+(anyHid()?'<p>لا يشمل الخزن غير المحسوبة</p>':'');
+ else if(tab==='acc')h='<h2>حساباتي</h2>'+totBox();
+ else if(tab==='vault')h='<h2>الخزنة</h2>'+totBox();
  else if(tab==='notes'){h='<h2>ملاحظات</h2><p>'+cnt(S.notes.length,'ملاحظة واحدة','ملاحظتان','ملاحظات','ملاحظة')+'</p>'}
  else if(tab==='lists'){var l=openList&&findList(openList),a=[];(function w(x){x.forEach(function(k){a=a.concat(k.items||[]);w(k.kids||[])})})(l?[l]:S.lists);var dn=a.filter(function(x){return x.d}).length;h='<h2>'+(l?esc(l.name):'قوائم')+'</h2><p>تم '+dn+' من '+a.length+'</p>'+met([[a.length?dn/a.length*100:0]])}
  else if(tab==='ach'){var c=curAch();h='<h2>'+(c?esc(c.name):'إنجازاتي')+'</h2><p>الإجمالي</p><div class="big">'+num('ach'+(c?c.id:''),c?achTotal(c):S.ach.reduce(function(s,x){return s+achTotal(x)},0))+'</div>'}
@@ -855,7 +859,7 @@ function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).lengt
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.8</p>');
+ sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.9</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -921,7 +925,7 @@ function vVault(){
  var RB=rbals(),T=Math.max(1,S.safes.reduce(function(a,s){return a+(s.hide?0:Math.max(0,RB[s.id]))},0));
  var h=salBox()+trBox()+'<div class="card" data-f="sf"><div class="row"><span class="hdg">الخزن</span><button class="btn ghost s fit" onclick="showSet=!showSet;askDel=null;render()">'+ic(showSet?'x':'gear')+(showSet?'إخفاء':'الإعدادات')+'</button></div>';
  S.safes.forEach(function(s){
-  h+='<div class="safe'+(s.hide?' hid':'')+'" data-k="safes" data-id="'+s.id+'" data-sid="'+s.id+'" oncontextmenu="return false"><span class="nm">'+esc(s.name)+(s.hide?'<small class="s">غير محسوبة في الإجمالي</small>':'')+'</span>'+num('s'+s.id,RB[s.id],'fmtI','fig')+'<span class="acts">'+(askDel===s.id?'':grip()+'<button class="x"'+lab(s.hide?'احتسابها في الإجمالي':'إخفاء من الإجمالي')+' onclick="toggleHide(\''+s.id+'\')">'+ic(s.hide?'noeye':'eye')+'</button>');
+  h+='<div class="safe'+(s.hide?' hid':'')+'" data-k="safes" data-id="'+s.id+'" data-sid="'+s.id+'" oncontextmenu="return false"><span class="nm">'+esc(s.name)+(s.hide?'<small class="s">مخفية من الإجمالي</small>':'')+'</span>'+num('s'+s.id,RB[s.id],'fmtI','fig')+'<span class="acts">'+(askDel===s.id?'':grip()+'<button class="x"'+lab(s.hide?'إظهار في الإجمالي':'إخفاء من الإجمالي')+' onclick="toggleHide(\''+s.id+'\')">'+ic(s.hide?'noeye':'eye')+'</button>');
   if(showSet)h+=askDel===s.id?'<button class="btn red s fit" onclick="delSafe(\''+s.id+'\')">تأكيد الحذف</button><button class="x"'+lab('رجوع')+' onclick="askDel=null;render()">'+ic('undo')+'</button>':'<button class="x"'+lab('تعديل الاسم')+' onclick="safeDlg(\''+s.id+'\')">'+ic('pen')+'</button><button class="x"'+lab('حذف')+' onclick="askDel=\''+s.id+'\';render()">'+ic('trash')+'</button>';
   h+='</span>'+(s.hide?'':'<span class="pr"><i style="width:'+Math.max(0,RB[s.id])/T*100+'%"></i></span>')+'</div>'});
  h+=S.safes.length?'<p class="hint" style="margin:10px 0 0">اضغطي مطوّلاً على أي خزنة لعرض كشف حسابها.</p>':'<div class="empty">لا توجد خزن</div>';
@@ -1024,7 +1028,7 @@ function trBox(){
 /* ---- حساباتي ---- */
 function vAcc(){
  var RB=rbals(),c=cur(),m=sumTx(c),io=txType==='in';
- var h='<div class="two"><div class="card"><span>'+ic('down','in')+'إيرادات</span>'+num('in',m.i,'fmt','fig in')+'</div><div class="card"><span>'+ic('up','out')+'مصروفات</span>'+num('out',m.o,'fmt','fig out')+'</div></div>';
+ var h='<div class="two"><div class="card"><span>'+ic('down','in')+'إيرادات الشهر</span>'+num('in',m.i,'fmt','fig in')+'</div><div class="card"><span>'+ic('up','out')+'مصروفات الشهر</span>'+num('out',m.o,'fmt','fig out')+'</div></div>';
  if(!S.safes.length)return h+'<div class="card empty">أضيفي خزنة أولاً من تبويب الخزنة</div>';
  h+='<div class="card" data-f="form"><div class="seg"><u class="'+(io?'':'o')+'" data-f="th"></u><button class="'+(io?'on':'')+'" aria-pressed="'+io+'" onclick="txType=\'in\';render(true)">إيراد</button><button class="'+(io?'':'on')+'" aria-pressed="'+!io+'" onclick="txType=\'out\';render(true)">مصروف</button></div><div class="gap"></div><input id="ta" type="number" inputmode="decimal" aria-label="المبلغ" placeholder="المبلغ"><div class="gap"></div><select id="ts" aria-label="الخزنة">'+S.safes.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' ('+fmtI(RB[s.id])+')</option>'}).join('')+'</select><div class="gap"></div><input id="tn" aria-label="بيان" placeholder="بيان (اختياري)"><div class="gap"></div><button class="btn" style="width:100%" onclick="addTx(event)">حفظ</button>'+(msg?'<p class="msg out">'+msg+'</p>':'')+'</div>';
  h+='<div class="card" data-f="mv"><b>حركات الشهر</b>';
@@ -1046,7 +1050,7 @@ function showReport(id){
  var l=S.tx.filter(function(t){return t.cid===id}),m=sumTx(l),B=k.bal||balsAt(k.at);
  var rows=l.map(function(t,n){var s=S.safes.filter(function(x){return x.id===t.safe})[0];return '<tr><td>'+new Date(t.date).toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'})+'</td><td>'+esc(t.note)+'<br><small>'+(t.tr?'تحويل':(t.type==='in'?'إيراد':'مصروف'))+'</small></td><td>'+esc(s?s.name:(t.sn||'—'))+'</td><td style="white-space:nowrap">'+fmt(t.amt)+'</td></tr>'}).join('');
  $('report').innerHTML='<div><div class="bar row"><button class="btn" onclick="window.print()">'+ic('print')+'حفظ PDF</button><button class="btn ghost" onclick="$(\'report\').className=\'\'">إغلاق</button></div><h2>تقرير '+esc(k.label)+'</h2>'+
- '<table><tr><td>إيرادات</td><td><b>'+fmt(m.i)+'</b></td></tr><tr><td>مصروفات</td><td><b>'+fmt(m.o)+'</b></td></tr><tr><td>الإجمالي</td><td><b>'+fmt(m.n)+'</b></td></tr>'+(k.net!=null&&k.net!==r2(m.n)?'<tr><td>الإجمالي بدون الخزن غير المحسوبة</td><td><b>'+fmt(k.net)+'</b></td></tr>':'')+'</table><h3>الحركات</h3><table><tr><th>التاريخ</th><th>البيان</th><th>الخزنة</th><th>المبلغ</th></tr>'+rows+'</table><h3>أرصدة الخزن وقت الإقفال</h3><table>'+B.rows.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+fmtI(x.v)+'</td></tr>'}).join('')+'<tr><td><b>الإجمالي</b></td><td><b>'+fmtI(B.tot)+'</b></td></tr></table><p class="bar"><small>لحفظ ملف PDF: اضغطي «حفظ PDF» ثم اختاري الحفظ كملف PDF.</small></p></div>';
+ '<table><tr><td>إيرادات</td><td><b>'+fmt(m.i)+'</b></td></tr><tr><td>مصروفات</td><td><b>'+fmt(m.o)+'</b></td></tr><tr><td>صافي الشهر</td><td><b>'+fmt(m.n)+'</b></td></tr>'+(k.net!=null&&k.net!==r2(m.n)?'<tr><td>صافي الشهر من غير الخزن المخفية</td><td><b>'+fmt(k.net)+'</b></td></tr>':'')+'</table><h3>الحركات</h3><table><tr><th>التاريخ</th><th>البيان</th><th>الخزنة</th><th>المبلغ</th></tr>'+rows+'</table><h3>أرصدة الخزن وقت الإقفال</h3><table>'+B.rows.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+fmtI(x.v)+'</td></tr>'}).join('')+'<tr><td><b>إجمالي الخزن</b></td><td><b>'+fmtI(B.tot)+'</b></td></tr></table><p class="bar"><small>لحفظ ملف PDF: اضغطي «حفظ PDF» ثم اختاري الحفظ كملف PDF.</small></p></div>';
  $('report').className='show';$('report').scrollTop=0;
 }
 /* ---- إنجازاتي ---- */
