@@ -337,7 +337,8 @@ textarea{line-height:1.7}
 .sq.s1{background:#b7e4c7;color:#12301c}.sq.s2{background:#f4b4b4;color:#3b1212}.sq.s3{background:#faeeb8;color:#3a2f0c}
 .sq.s1 small,.sq.s2 small,.sq.s3 small{color:inherit}
 .sq.dup{outline:2px dashed var(--no);outline-offset:-4px}
-.sq svg{position:absolute;top:7px;width:16px;height:16px}.sq .wb{inset-inline-start:7px;color:#b3261e}.sq .cm{inset-inline-end:7px}
+.sq svg{position:absolute;top:7px;width:16px;height:16px}.sq .wb{inset-inline-start:7px;color:#b3261e}.sq .cm{inset-inline-end:7px}.sq .wm{inset-inline-start:6px;width:19px;height:19px;color:#7a2fa8;fill:currentColor}.sq .wb~.wm{inset-inline-start:26px}
+[data-m=dark] .sq.s0 .wm{color:#d9a8ff}
 [data-m=dark] .sq.s0 .wb{color:var(--no)}
 
 /* ---- الشاشات المنبثقة ---- */
@@ -654,7 +655,7 @@ function saveProd(pid){
  
  var key=norm(b);
  if(b&&isBl(b)&&cpWarn!==key){cpWarn=key;m.className='out';m.textContent='تنبيه: البراند «'+b+'» في القائمة السوداء! اضغطي مرة أخرى إن أردتِ الإضافة رغم ذلك.';return}
- if(pid){t.prods.forEach(function(p){if(p.id===pid){p.n=n;p.b=b;p.e=e}})}else t.prods.push({id:uid(),n:n,b:b,e:e,s:0});
+ if(pid){t.prods.forEach(function(p){if(p.id===pid){p.n=n;p.b=b;p.e=e}})}else{t.prods.push({id:uid(),n:n,b:b,e:e,s:0});if(isWish({n:n,b:b}))toast('هذا من قائمة «أود تجربتها»')}
  save();closePop();
 }
 function delProdBtn(btn,id){if(btn.dataset.c){var t=careTabObj();if(t)t.prods=t.prods.filter(function(p){return p.id!==id});save();closePop()}else{btn.dataset.c='1';btn.textContent='اضغطي مرة أخرى لتأكيد الحذف'}}
@@ -671,9 +672,14 @@ function addWish(){
  (t.want=t.want||[]).push({id:uid(),name:v});wsMsg='';$('wsn').value='';save();render(true);
 }
 function doDelWish(id){var t=careTabObj();if(!t)return;t.want=(t.want||[]).filter(function(x){return x.id!==id});delBl=null;save();render(true)}
+/* اسم المنتج أو البراند أو الاتنين مع بعض مكتوب في «أود تجربتها» */
+function isWish(p){
+ var t=careTabObj(),n=pkey(p.n),b=pkey(p.b||'');
+ return !!t&&(t.want||[]).some(function(x){var k=pkey(x.name);return k===n||(!!b&&(k===b||k===n+' '+b||k===b+' '+n))});
+}
 function wishCard(t){
  var h='<div class="card dc" data-f="ws"><b>'+ic('wish')+'أود تجربتها</b><div class="gap"></div><div class="row"><input id="wsn" aria-label="شيء أود تجربته" placeholder="منتج أو براند للتجربة" onkeydown="if(event.key===\'Enter\')addWish()"><button class="btn fit"'+lab('إضافة')+' onclick="addWish()">'+ic('plus')+'</button></div>'+(wsMsg?'<p class="msg out">'+esc(wsMsg)+'</p>':''),w=t.want||[];
- w.slice().reverse().forEach(function(b){h+='<div class="tx" data-f="b'+b.id+'"><span class="t">'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red s fit" onclick="doDelWish(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x"'+lab('حذف')+' onclick="delBl=\''+b.id+'\';render(true)">'+ic('x')+'</button>')+'</div>'});
+ w.slice().sort(function(x,y){return String(x.name).localeCompare(String(y.name),'ar')}).forEach(function(b){h+='<div class="tx" data-f="b'+b.id+'"><span class="t">'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red s fit" onclick="doDelWish(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x"'+lab('حذف')+' onclick="delBl=\''+b.id+'\';render(true)">'+ic('x')+'</button>')+'</div>'});
  return h+(w.length?'':'<div class="empty">اكتبي هنا ما تودين تجربته</div>')+'</div>';
 }
 function duoDots(){return '<div class="dts">'+['القائمة السوداء','أود تجربتها'].map(function(n,i){return '<button class="'+(duoI===i?'on':'')+'" aria-pressed="'+(duoI===i)+'"'+lab(n)+' onclick="duoGo('+i+')"><i></i></button>'}).join('')+'</div>'}
@@ -1382,7 +1388,7 @@ function vAch(){
 function sqHtml(t){
  var a=visProds(t),dm=dupMap(t);
  if(!a.length)return '<div class="empty" style="grid-column:1/-1">'+(t.prods.length?'لا توجد منتجات مطابقة':'لا توجد منتجات بعد')+'</div>';
- return a.map(function(p){return '<div class="sq s'+(p.s||0)+(dm[pkey(p.n)+'|'+pkey(p.b||'')]>1?' dup':'')+'" data-pid="'+p.id+'" oncontextmenu="return false" onclick="cycleProd(\''+p.id+'\')"><b>'+esc(p.n)+'</b><small>'+esc(p.b||'')+'</small>'+(p.b&&isBl(p.b)?ic('warn','wb'):'')+(p.e?ic('say','cm'):'')+'</div>'}).join('');
+ return a.map(function(p){return '<div class="sq s'+(p.s||0)+(dm[pkey(p.n)+'|'+pkey(p.b||'')]>1?' dup':'')+'" data-pid="'+p.id+'" oncontextmenu="return false" onclick="cycleProd(\''+p.id+'\')"><b>'+esc(p.n)+'</b><small>'+esc(p.b||'')+'</small>'+(p.b&&isBl(p.b)?ic('warn','wb'):'')+(isWish(p)?ic('wish','wm'):'')+(p.e?ic('say','cm'):'')+'</div>'}).join('');
 }
 function cycleProd(id){
  if(Date.now()-cpT<700)return;var t=careTabObj();if(!t)return;
@@ -1410,7 +1416,7 @@ function vCare(){
  if(!careMgr&&!careAdd)h+='<p class="hint">اضغطي مطوّلاً على تبويب لتعديل اسمه أو حذفه.</p>';
  if(careMgr)h+=careDel?'<div class="card" data-f="cd"><p style="margin:0 0 10px">حذف تبويب «'+esc(t.name)+'»؟ سيُحذف معه كل ما فيه من منتجات وملاحظات وقائمة براندات سوداء وأشياء تودين تجربتها.</p><div class="row"><button class="btn red" onclick="doDelCareTab()">تأكيد الحذف</button><button class="btn ghost" onclick="careDel=false;render()">إلغاء</button></div></div>':'<div class="row" data-f="cg" style="margin-bottom:12px"><button class="btn ghost" onclick="careRenDlg()">'+ic('pen')+'تعديل الاسم</button><button class="btn ghost" onclick="careDel=true;render()">'+ic('trash')+'حذف التبويب</button></div>';
  h+='<button class="btn w" onclick="prodDlg(\'\')">'+ic('plus')+'إضافة منتج</button>'+dupBox(t)+filtBox();
- h+='<div class="card" data-f="pg"><div class="sqg" id="sqg">'+sqHtml(t)+'</div><p class="hint" style="margin:12px 0 0">ضغطة: أصفر (موجود عندك). ضغطتان: أخضر (تمام). ثلاث: أحمر (غير مناسب). أربع: يرجع طبيعي. ضغطة مطوّلة للتعديل أو الحذف.</p></div>';
+ h+='<div class="card" data-f="pg"><div class="sqg" id="sqg">'+sqHtml(t)+'</div><p class="hint" style="margin:12px 0 0">ضغطة: أصفر (موجود عندك). ضغطتان: أخضر (تمام). ثلاث: أحمر (غير مناسب). أربع: يرجع طبيعي. ضغطة مطوّلة للتعديل أو الحذف. علامة النجمة: موجود في «أود تجربتها».</p></div>';
  h+='<div class="card" data-f="cn"><b>ملاحظات</b><div class="gap"></div><textarea aria-label="ملاحظات التبويب" placeholder="اكتبي ملاحظاتك عن هذا التبويب..." style="min-height:110px;resize:vertical" oninput="saveCareNote(this.value)">'+esc(t.notes||'')+'</textarea></div>';
  h+='<div class="duw" data-f="duo"><div id="duo"><div class="card dc" data-f="bl"><b>'+ic('ban')+'القائمة السوداء</b><div class="gap"></div><div class="row"><input id="bln" aria-label="اسم البراند" placeholder="اسم البراند" onkeydown="if(event.key===\'Enter\')addBl()"><button class="btn fit"'+lab('إضافة')+' onclick="addBl()">'+ic('plus')+'</button></div>'+(blMsg?'<p class="msg out">'+esc(blMsg)+'</p>':'');
  t.bl.slice().sort(function(x,y){return String(x.name).localeCompare(String(y.name),'ar')}).forEach(function(b){h+='<div class="tx" data-f="b'+b.id+'"><span>'+esc(b.name)+'</span>'+(delBl===b.id?'<button class="btn red s fit" onclick="doDelBl(\''+b.id+'\')">تأكيد الحذف</button>':'<button class="x"'+lab('حذف')+' onclick="delBl=\''+b.id+'\';render()">'+ic('x')+'</button>')+'</div>'});
