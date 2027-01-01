@@ -228,6 +228,13 @@ nav .on .jump{animation:jump .6s .1s var(--spring)}
 .jw{overflow:visible}.sold .jw{opacity:.3;filter:grayscale(.55)}
 .twk{transform-box:fill-box;transform-origin:50% 50%;animation:twk 3.8s ease-in-out infinite}@keyframes twk{0%,55%,100%{transform:scale(0)}75%{transform:scale(1) rotate(45deg)}}
 .aush{animation:aush 5.5s ease-in-out infinite}@keyframes aush{0%,62%{transform:translateX(-70px) skewX(-20deg)}90%,100%{transform:translateX(200px) skewX(-20deg)}}
+.pbox.au{align-self:center;width:min(100% - 28px,520px);border-radius:30px;padding-bottom:18px;animation:auin .38s var(--spring)}.pbox.au::before{display:none}
+@keyframes auin{from{transform:scale(.8);opacity:0}}#pop.out .pbox.au{animation:auot .2s ease-in forwards}@keyframes auot{to{transform:scale(.85);opacity:0}}
+.auc .bt{display:flex;gap:6px;margin-top:7px}.auc.buy .bt .btn{margin:0;flex:1;width:auto;padding:4px 8px}.auc.buy .bt .mvb{flex:0 0 44px;padding:0;background:#ffe7a526;color:#ffe7a5}
+.avto{display:flex;flex-wrap:wrap;gap:8px}.avto .chip{min-height:46px;border-radius:16px;background:var(--fill)}.avto .chip.on{background:linear-gradient(160deg,#ffe48c,#e9b02f);color:#3a2400}
+.avls{display:grid;gap:6px;max-height:38vh;overflow-y:auto;overscroll-behavior:contain}.pbox.au .avls label{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;margin:0;border-radius:16px;background:var(--fill);font-size:16px;cursor:pointer}
+.avls svg{width:48px;height:32px;flex:none;overflow:visible}.avls span{flex:1;overflow-wrap:anywhere}.avls small{display:block;color:var(--mut);font-size:13px}
+.auvs>span{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pbox.au label{display:block;margin-bottom:5px;font-size:14px}.pbox.au .two{margin:0}.pbox.au .msg{margin:0;color:var(--no)}.pbox.au .msg:empty{display:none}
 .aup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aup button{border:0;border-radius:16px;min-height:56px;color:#3d2600;font-weight:600;position:relative;opacity:.55;transition:opacity .2s,transform .25s var(--spring)}
 .aup button.on{opacity:1;box-shadow:0 0 0 2.5px var(--card),0 0 0 5px var(--pri)}.aup button b{font:700 20px/1 'Baloo Bhaijaan 2',sans-serif;display:block}
@@ -1138,18 +1145,42 @@ function auVof(x){var a=auVs();return a.some(function(v){return v.id===x.v})?x.v
 function auIn(id){return auG().filter(function(x){return auVof(x)===id})}
 function auMine(){return auIn(auV().id)}
 function auGoV(id){if(id===auV().id)return;auC=id;auF='all';render();enter()}
-function auVbar(){var c=auV().id;return '<div class="auvs" role="group" aria-label="خزن الذهب">'+auVs().map(function(v){var on=v.id===c;return '<span class="'+(on?'on':'')+'" data-f="gv'+v.id+'"><button aria-pressed="'+on+'" onclick="auGoV(\''+v.id+'\')">'+esc(v.name)+'</button>'+(on?'<button class="pn"'+lab('تعديل '+esc(v.name))+' onclick="auVdlg(\''+v.id+'\')">'+ic('pen')+'</button>':'')+'</span>'}).join('')+'<button class="ad"'+lab('إضافة خزنة ذهب')+' onclick="auVnew()">'+ic('plus')+'</button></div>'}
-function auVnew(){nameDlg('خزنة ذهب جديدة','','auVadd()')}
+function auVbar(){var c=auV().id;return '<div class="auvs" role="group" aria-label="خزن الذهب">'+auVs().map(function(v){var on=v.id===c;return '<span class="'+(on?'on':'')+'" data-f="gv'+v.id+'" data-gv="'+v.id+'" oncontextmenu="return false"><button aria-pressed="'+on+'" onclick="auGoV(\''+v.id+'\')">'+esc(v.name)+'</button>'+(on?'<button class="pn"'+lab('تعديل '+esc(v.name))+' onclick="auVdlg(\''+v.id+'\')">'+ic('pen')+'</button>':'')+'</span>'}).join('')+'<button class="ad"'+lab('إضافة خزنة ذهب')+' onclick="auVnew()">'+ic('plus')+'</button></div>'}
+/* ضغطة مطوّلة على خزنة تفتح تعديلها؛ spHeld يمنع ضغطة رفع الإصبع */
+var GVP=null;
+function gvOff(){if(GVP){clearTimeout(GVP.t);GVP=null}}
+document.addEventListener('pointerdown',function(e){
+ gvOff();var el=e.target.closest&&e.target.closest('[data-gv]');if(!el||e.button)return;
+ GVP={x:e.clientX,y:e.clientY,t:setTimeout(function(){GVP=null;spHeld=true;try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}auVdlg(el.dataset.gv)},500)};
+});
+document.addEventListener('pointermove',function(e){if(GVP&&(Math.abs(e.clientX-GVP.x)>10||Math.abs(e.clientY-GVP.y)>10))gvOff()});
+['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,gvOff)});
+/* نقل قطع من الخزنة المفتوحة لخزنة تانية. id: قطعة تكون متعلّمة من البداية */
+var AUM=null;
+function auMv(id){
+ var o=auVs().filter(function(v){return v.id!==auV().id}),l=auSort(auMine().filter(function(x){return !x.sale}),function(x){return x.d});if(!o.length)return;
+ if(id)l=l.filter(function(x){return x.id===id}).concat(l.filter(function(x){return x.id!==id}));
+ AUM=o.length===1?o[0].id:null;
+ sheet('au','<b>نقل من «'+esc(auV().name)+'»</b><div><label>إلى خزنة</label><div class="avto" role="group" aria-label="إلى خزنة">'+o.map(function(v){return '<button class="chip'+(AUM===v.id?' on':'')+'" aria-pressed="'+(AUM===v.id)+'" data-to="'+v.id+'" onclick="auMvTo(this)">'+esc(v.name)+'</button>'}).join('')+'</div></div><div><label>القطع</label><div class="avls">'+l.map(function(x){return '<label><input class="ck" type="checkbox" value="'+x.id+'"'+(x.id===id?' checked':'')+' onchange="auMvN()"><span>'+esc(auNm(x))+'<small>عيار '+x.k+'، '+fmtG(x.g)+'</small></span><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(auT(x),x.k)+'</svg></label>'}).join('')+'</div></div><div class="row"><button class="btn" id="avgo" onclick="auMvGo()"></button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>');auMvN();
+}
+function auMvIds(){return [].map.call(document.querySelectorAll('.avls input:checked'),function(e){return e.value})}
+function auMvTo(b){AUM=b.dataset.to;[].forEach.call(document.querySelectorAll('.avto .chip'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});auMvN()}
+function auMvN(){var n=auMvIds().length,b=$('avgo');b.disabled=!n||!AUM;b.textContent=!n?'اختاري القطع':!AUM?'اختاري الخزنة':'نقل '+cnt(n,'قطعة واحدة','قطعتين','قطع','قطعة')}
+function auMvGo(){
+ var v=auVs().filter(function(x){return x.id===AUM})[0],a=auMvIds().map(auOf).filter(Boolean);if(!v){closePop();toast('هذه الخزنة لم تعد موجودة');return}
+ a.forEach(function(x){x.v=v.id});save();closePop();toast(a.length===1?'نُقلت إلى «'+esc(v.name)+'»':'نُقلت القطع إلى «'+esc(v.name)+'»');
+}
+function auVnew(){nameDlg('خزنة ذهب جديدة','','auVadd()');$('pbox').classList.add('au')}
 function auVadd(){var n=$('rnm').value.trim();if(!n)return;var id=uid();auVs().push({id:id,name:n});save();auC=id;auF='all';closePop();enter()}
 function auVdlg(id){
  var v=auVs().filter(function(x){return x.id===id})[0];if(!v)return;
- nameDlg('تعديل الخزنة',v.name,'auVsave(\''+id+'\')');
+ nameDlg('تعديل الخزنة',v.name,'auVsave(\''+id+'\')');$('pbox').classList.add('au');
  if(auVs().length>1){var b=document.createElement('button');b.className='btn ghost';b.innerHTML=ic('trash')+'حذف الخزنة';b.onclick=function(){auVask(id)};$('pbox').appendChild(b)}
 }
 function auVsave(id){var n=$('rnm').value.trim();if(!n)return;auVs().forEach(function(v){if(v.id===id)v.name=n});save();closePop()}
 function auVask(id){
  var v=auVs().filter(function(x){return x.id===id})[0],n=auIn(id).length,o=auVs().filter(function(x){return x.id!==id});if(!v||!o.length){closePop();return}
- sheet('','<b>حذف «'+esc(v.name)+'»؟</b><p style="text-align:center">'+(n?'فيها '+cnt(n,'قطعة واحدة','قطعتان','قطع','قطعة')+'، بالمباع. اختاري مصيرها:':'الخزنة فارغة.')+'</p>'+(n?'<label for="avt">نقل القطع إلى</label><select id="avt">'+o.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</select><button class="btn" onclick="auVdel(\''+id+'\',$(\'avt\').value)">نقل القطع وحذف الخزنة</button><button class="btn red" onclick="auVdel(\''+id+'\')">حذف الخزنة وكل قطعها</button>':'<button class="btn red" onclick="auVdel(\''+id+'\')">تأكيد الحذف</button>')+'<button class="btn ghost" onclick="closePop()">إلغاء</button>');
+ sheet('au','<b>حذف «'+esc(v.name)+'»؟</b><p style="text-align:center">'+(n?'فيها '+cnt(n,'قطعة واحدة','قطعتان','قطع','قطعة')+'، بالمباع. اختاري مصيرها:':'الخزنة فارغة.')+'</p>'+(n?'<label for="avt">نقل القطع إلى</label><select id="avt">'+o.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</select><button class="btn" onclick="auVdel(\''+id+'\',$(\'avt\').value)">نقل القطع وحذف الخزنة</button><button class="btn red" onclick="auVdel(\''+id+'\')">حذف الخزنة وكل قطعها</button>':'<button class="btn red" onclick="auVdel(\''+id+'\')">تأكيد الحذف</button>')+'<button class="btn ghost" onclick="closePop()">إلغاء</button>');
 }
 function auVdel(id,to){
  var m=auIn(id);if(to)m.forEach(function(x){x.v=to});else S.gold=auG().filter(function(x){return m.indexOf(x)<0});
@@ -1208,14 +1239,14 @@ function auShelf(x){
  var s=x.sale,w=s?auWin(x):0,nm=esc(auNm(x));
  return '<div class="aus" data-f="au'+x.id+'"><button class="aub'+(s?' sold':'')+'" aria-label="تعديل '+nm+'، عيار '+x.k+'، '+fmtG(x.g)+'" onclick="auDlg(\''+x.id+'\')">'+piece(x)+'</button>'+
  (s?'<button class="auc won" aria-label="تعديل بيع '+nm+'" onclick="auSell(\''+x.id+'\')"><small><span>الشراء</span><span>'+fmt(x.p)+'</span></small><small><span>البيع</span><span>'+fmt(s.p)+'</span></small><hr>'+(w<0?'الخسارة':'الربح')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span><small><span>فرق الجرام</span><span>'+auSg(r2(s.u-x.u))+'</span></small></button>':
- '<div class="auc buy"><small>إجمالي الشراء</small><span class="fig">'+fmt(x.p)+'</span><small>الجرام '+fmt(x.u)+'</small><button class="btn" onclick="auSell(\''+x.id+'\')">بيع</button></div>')+
+ '<div class="auc buy"><small>إجمالي الشراء</small><span class="fig">'+fmt(x.p)+'</span><small>الجرام '+fmt(x.u)+'</small><div class="bt"><button class="btn" onclick="auSell(\''+x.id+'\')">بيع</button>'+(auVs().length>1?'<button class="btn mvb"'+lab('نقل '+nm+' لخزنة أخرى')+' onclick="auMv(\''+x.id+'\')">'+ic('swap')+'</button>':'')+'</div></div>')+
  '<div class="aul"><b>'+nm+'</b><span>'+(s?'بيعت ':'')+auDay(s?s.d:x.d)+'</span></div></div>';
 }
 /* الموجود بتاريخ الشراء، والمباع ينزل تحته بتاريخ البيع. الأحدث فوق، ولو نفس اليوم فآخر ما اتسجل فوق */
 function auSort(a,f){return a.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return f(b.x).localeCompare(f(a.x))||b.i-a.i}).map(function(o){return o.x})}
 function vGold(){
  var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
- return auDefs()+auVbar()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button><div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
+ return auDefs()+auVbar()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button>'+(auVs().length>1&&A.some(function(x){return !x.sale})?'<button class="btn ghost w" onclick="auMv()">'+ic('swap')+'نقل قطع لخزنة أخرى</button>':'')+'<div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
  '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aupl"><b>'+esc(auV().name)+'</b></div><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
  (O.length?'<div class="auh" data-f="auh"><span>ذهب تم بيعه</span><span>'+(w<0?'الخسارة ':'الربح ')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span></span></div>'+O.map(auShelf).join(''):'')+
  '</div><div class="aud" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#3b3735"/><g stroke="#e9b93f" stroke-width="7" stroke-linecap="round"><path d="M50 10V90M15 30L85 70M85 30L15 70"/><circle cx="50" cy="50" r="29" fill="none" stroke-width="6"/><circle cx="50" cy="50" r="10" fill="#fff0b0" stroke-width="4"/></g></svg></div></div>'+
