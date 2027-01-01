@@ -128,14 +128,13 @@ main #app{padding-top:10px}
 [data-look=fitr] .hp span{margin-bottom:5px}
 .opt>em{width:60px;height:60px;border-radius:18px;flex:none;display:grid;place-items:center;overflow:hidden}
 /* ---- شريط التنقل ---- */
-nav{position:fixed;z-index:20;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:var(--field);color:var(--fink);border-radius:28px;display:flex;padding:0 6px;box-shadow:0 10px 28px rgb(30 5 20/.28)}
-nav button{flex:1;border:0;background:none;padding:12px 0 9px;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1;letter-spacing:-.2px}
-nav button svg{width:24px;height:24px;transition:transform .5s var(--spring),color .3s}
-nav button.on svg{transform:translateY(-15px) scale(1.1);color:#3b1020}
-nav button.on{font-weight:700}
-#ind{position:absolute;top:0;inset-inline:6px;pointer-events:none}
-#ind div{width:16.6667%;transform:translateX(calc(var(--i)*-100%));transition:transform .55s var(--spring)}
-#ind i{display:block;width:54px;height:54px;margin:-19px auto 0;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 0 0 6px var(--bg)}
+/* كبسولة: أيقونات، والقسم المفتوح بس هو اللي بيتفرد باسمه */
+nav{position:fixed;z-index:20;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:470px;margin:auto;background:var(--field);color:var(--fink);border-radius:34px;display:flex;align-items:center;padding:6px;box-shadow:0 10px 28px rgb(30 5 20/.28)}
+nav button{flex:1 1 0;height:48px;border:0;background:none;padding:0;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:26px;letter-spacing:-.2px;white-space:nowrap}
+nav button svg{width:24px;height:24px}
+nav button span{max-width:0;opacity:0;overflow:hidden;transition:max-width .45s var(--out),opacity .3s}
+nav button.on{flex:0 0 auto;padding:0 13px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#3b1020}
+nav button.on span{max-width:90px;opacity:1;margin-inline-start:6px}
 nav .on .d{stroke-dasharray:1;animation:draw .65s .12s var(--out) backwards}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 nav .on .spin{transform-origin:12px 12px;animation:spin .8s .1s var(--out)}
@@ -145,10 +144,7 @@ nav .on .pump{animation:pump .5s .15s var(--spring) 2}
 nav .on .jump{animation:jump .6s .1s var(--spring)}
 @keyframes jump{40%{transform:translateY(-3px)}}
 
-@media(max-width:410px){nav{inset-inline:6px;padding:0 3px}nav button{font-size:12px}#ind{inset-inline:3px}}
-nav button.on::before{content:"";position:absolute;top:-18px;width:52px;height:52px;border-radius:50%;border:2px solid var(--p2);animation:pulse .8s .3s ease-out both}
-@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.9);opacity:0}}
-#ind i{animation:float 3.2s ease-in-out infinite}
+@media(max-width:410px){nav{inset-inline:6px}nav button.on{padding:0 11px}}
 @keyframes float{50%{transform:translateY(-3px)}}
 .met{position:absolute;left:0;width:90px;height:2.5px;border-radius:3px;background:linear-gradient(90deg,var(--p1),transparent)}
 .rip{width:80px;height:80px;border:3px solid var(--p2)}
@@ -188,10 +184,6 @@ nav button.on::before{content:"";position:absolute;top:-18px;width:52px;height:5
 .en .grid .note{animation:swing .9s .1s var(--spring) backwards;transform-origin:50% 0}@keyframes swing{from{transform:rotate(7deg) scale(.8)}45%{transform:rotate(-3deg)}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#app .card:not(.ls),#app .lg,#app .hn{animation:sv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}@keyframes sv{from{scale:.9;translate:0 34px}}}}
 .btn.red{animation:shk .4s}@keyframes shk{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
-/* تبويبات «فلوسي» الداخلية */
-.sub{display:flex;gap:4px;background:var(--card);border-radius:20px;padding:4px;margin-bottom:14px}
-.sub button{flex:1;border:0;background:none;min-height:46px;border-radius:16px;font-weight:600;font-size:15px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .25s var(--spring)}
-.sub button.on{background:var(--pri);color:var(--on)}.sub button:active{transform:scale(.94)}.sub svg.i{width:20px;height:20px}
 /* ---- ذهباتي: خزنة حديد والسبايك على الرفوف ---- */
 .auk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}
 .auk div{border-radius:18px;padding:9px 4px 7px;color:#3d2600;font-size:13px;font-weight:600;box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -3px 0 rgb(90 50 0/.22)}
@@ -390,7 +382,7 @@ textarea{line-height:1.7}
 .ghost0{position:absolute!important;inset-inline:0;top:0;pointer-events:none;overflow:clip}
 @media print{body>*:not(#report){display:none!important}#report{position:static;display:block!important}#report .bar{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mx,nav button.on::before{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mx{display:none}}
 [data-look=ramadan] :is(#venus,#iplanet) .ph{fill:var(--field);fill-opacity:.88}
 /* ---- رقية وعائشة ---- */
 #girls{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden;direction:ltr;transition:opacity .25s}
@@ -755,12 +747,7 @@ var ICO={
 };
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>'}
 function lab(t){return ' aria-label="'+t+'" title="'+t+'"'}
-var TABS=[['lists','قوائم'],['notes','ملاحظات'],['care','عناية'],['home','الرئيسية'],['acc','حساباتي'],['vault','الخزنة'],['gold','ذهباتي'],['ach','إنجازاتي']];
-/* الشريط اللي تحت: أقسام الفلوس التلاتة ورا زرار واحد، وبينهم تبويبات داخلية فوق */
-var MONEY=['acc','vault','gold'],lastM='acc',NAV=[['lists','قوائم'],['notes','ملاحظات'],['care','عناية'],['home','الرئيسية'],['money','فلوسي'],['ach','إنجازاتي']];
-function navOf(t){return MONEY.indexOf(t)<0?t:'money'}
-function navGo(n){go(n==='money'?(navOf(tab)==='money'?tab:lastM):n)}
-function subTabs(){return navOf(tab)!=='money'?'':'<div class="sub" role="group" aria-label="أقسام فلوسي">'+MONEY.map(function(k){var t=TABS.filter(function(x){return x[0]===k})[0];return '<button class="'+(k===tab?'on':'')+'" aria-pressed="'+(k===tab)+'" onclick="go(\''+k+'\')">'+ic(k)+t[1]+'</button>'}).join('')+'</div>'}
+var TABS=[['home','الرئيسية'],['lists','قوائم'],['notes','ملاحظات'],['care','عناية'],['acc','حساباتي'],['vault','الخزنة'],['gold','ذهباتي'],['ach','إنجازاتي']];
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- الكوكب: طور الزهرة بيتغير مع كل قسم (زي أطوار القمر) ---- */
@@ -894,10 +881,8 @@ function render(keep){
  VK=vk;VI=i;VD=d;runNums();
 }
 function draw(){
- [].forEach.call($('nav').querySelectorAll('button'),function(b){var on=b.dataset.t===navOf(tab);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(navOf(tab)==='money')lastM=tab;
- $('ind').style.setProperty('--i',NAV.findIndex(function(t){return t[0]===navOf(tab)}));
- $('app').innerHTML=(look()==='classic'?'':'<div class="gar"></div>')+subTabs()+(pmsg&&(tab==='notes'||tab==='lists')?'<div class="card out" data-f="pm">'+pmsg+'</div>':'')+({home:vHome,notes:vNotes,lists:vLists,vault:vVault,gold:vGold,acc:vAcc,ach:vAch,care:vCare})[tab]()+foot();
+ [].forEach.call($('nav').querySelectorAll('button'),function(b){var on=b.dataset.t===tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('app').innerHTML=(look()==='classic'?'':'<div class="gar"></div>')+(pmsg&&(tab==='notes'||tab==='lists')?'<div class="card out" data-f="pm">'+pmsg+'</div>':'')+({home:vHome,notes:vNotes,lists:vLists,vault:vVault,gold:vGold,acc:vAcc,ach:vAch,care:vCare})[tab]()+foot();
 }
 var HK='';
 function hero(ch,dir){
@@ -1487,7 +1472,7 @@ function endIntro(){
  inR=setTimeout(stopIntro,660);
 }
 /* ---- بناء الثابت في الصفحة ---- */
-$('nav').innerHTML='<div id="ind"><div><i></i></div></div>'+NAV.map(function(t){return '<button data-t="'+t[0]+'" onclick="navGo(\''+t[0]+'\')">'+ic(t[0]==='money'?'acc':t[0])+t[1]+'</button>'}).join('');
+$('nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'"'+lab(t[1])+' onclick="go(\''+t[0]+'\')">'+ic(t[0])+'<span>'+t[1]+'</span></button>'}).join('');
 buildSky();$('bset').innerHTML=ic('gear');$('bbk').innerHTML=ic('cloud');
 
 /* ---- Firebase login + cloud sync ---- */
