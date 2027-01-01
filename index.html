@@ -390,12 +390,30 @@ textarea{line-height:1.7}
 #intro h1 span{display:inline-block;animation:nm .8s 1s var(--out) backwards}@keyframes nm{from{transform:translateY(170%)}}
 #intro.end h1,#intro.end .iw>:not(.ipl){transition:opacity .25s;opacity:0}
 #intro.end .ibg{transition:opacity .45s .12s;opacity:0}#intro.end .ipl>div{animation-play-state:running}
-/* ٢ المدار */
-.v2 .orb2{width:460px;height:460px;left:-230px;top:-230px}
-.v2 .orb2>g>circle{stroke-dasharray:1;animation:draw 1.1s var(--out) backwards;opacity:.6}.v2 .orb2>g>circle:nth-child(2){animation-delay:.15s}.v2 .orb2>g>circle:nth-child(3){animation-delay:.3s}
-.o1,.o2,.o3{animation:od 2.2s cubic-bezier(.3,.1,.3,1) both}.o2{animation-duration:2.6s;animation-direction:reverse}.o3{animation-duration:3s}@keyframes od{from{transform:rotate(-500deg)}}
-.v2 .ipl>div{animation:gw2 .9s .35s var(--spring) backwards}@keyframes gw2{from{transform:scale(0) rotate(-120deg)}}
-.v2 h1{top:calc(40% + 236px)!important}
+#intro .ix{transition:opacity .25s}#intro.end .ix{opacity:0}
+@keyframes gw2{from{transform:scale(0) rotate(-120deg)}}
+/* شروق */
+.v3 .sk{position:absolute;inset:0;background:linear-gradient(transparent 12%,color-mix(in srgb,var(--p2) 75%,var(--field)) calc(40% + 130px));animation:fdi 1.5s ease-out backwards}@keyframes fdi{from{opacity:0}}
+.v3 .gl0{width:560px;height:560px;left:-280px;top:-280px;border-radius:50%;background:radial-gradient(circle closest-side,var(--p1),transparent);opacity:.6;animation:glo 1.8s .2s var(--out) backwards}@keyframes glo{from{opacity:0;transform:translateY(200px) scale(.3)}}
+.v3 .ipl>div{animation:ris 1.5s .1s cubic-bezier(.2,.75,.25,1) backwards}@keyframes ris{from{transform:translateY(250px)}}
+.sea{position:absolute;inset:calc(40% + 130px) 0 0;background:linear-gradient(color-mix(in srgb,var(--field) 62%,var(--p2)),var(--field));overflow:hidden}
+.sea i{position:absolute;left:50%;height:7px;border-radius:7px;background:var(--p1);animation:rfa .5s backwards,rfl 1.5s ease-in-out infinite alternate}@keyframes rfa{from{opacity:0}}@keyframes rfl{from{transform:translateX(-50%) scaleX(.72)}to{transform:translateX(-50%) scaleX(1.06)}}
+#intro.v3 h1{top:calc(40% + 246px)}
+/* الاسم بالنجوم */
+.v4 canvas{position:absolute;inset:0;width:100%;height:100%}
+.v4 .ipl{width:64px;height:64px;left:-32px;top:-32px}.v4 .ipl>div{transform:scale(0)}.v4 .ipl>div.go{transform:none;animation:gw2 .7s var(--spring)}
+/* أطوار القمر */
+.v5 .mn{width:42px;height:42px;margin:-21px;animation:mnp .55s var(--spring) backwards}@keyframes mnp{from{opacity:0;transform:scale(.2)}}.mn svg{display:block;width:100%;height:100%}
+.v5 .hal{width:200px;height:200px;left:-100px;top:-100px;border-radius:50%;border:3px solid var(--p1);opacity:0;animation:hal 1s 1.5s ease-out}.v5 .hal+.hal{animation-delay:1.72s}@keyframes hal{from{opacity:.9}to{opacity:0;transform:scale(2.3)}}
+.v5 .ipl>div{animation:mnp .5s backwards}
+#intro.v5 h1 span{animation-delay:1.35s}
+/* باب */
+.iw svg.a{overflow:visible;display:block}.iw .a{position:absolute;left:0;top:0;width:1px;height:1px}
+.v8 .gl0{width:620px;height:620px;left:-310px;top:-310px;border-radius:50%;background:radial-gradient(circle closest-side,var(--p1),transparent);opacity:.55}
+.v8 .ipl{width:180px;height:180px;left:-90px;top:-90px}.v8 .ipl>div{animation:din 1.5s .9s var(--out) backwards}@keyframes din{from{transform:scale(.5)}}
+.v8 .dor{width:0;height:0;animation:dth 1.25s 1.45s cubic-bezier(.6,0,.7,.6) forwards;perspective:900px;transform-origin:0 0}@keyframes dth{60%{opacity:1}100%{transform:scale(4.6);opacity:0;visibility:hidden}}
+.dor>*{position:absolute}.v8 .lf{width:116px;height:402px;top:-190px;left:-116px;transform-origin:0 50%;animation:lfo 1.15s .55s cubic-bezier(.5,0,.3,1) forwards}.v8 .lf.r{left:0;transform-origin:100% 50%;animation-name:rto}.lf svg{display:block;overflow:visible}@keyframes lfo{to{transform:rotateY(-98deg)}}@keyframes rto{to{transform:rotateY(98deg)}}
+#intro.v8 h1 span{animation-delay:2.1s}
 #toast{position:fixed;z-index:70;inset-inline:16px;bottom:120px;display:grid;place-items:center;pointer-events:none}
 #toast div{background:#2c1420;color:#fff;border-radius:18px;padding:12px 18px;font-size:15px;max-width:420px;animation:rise .45s var(--out)}
 .bit{position:fixed;z-index:80;pointer-events:none;border-radius:50%}
@@ -982,7 +1000,7 @@ function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).lengt
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.12</p>');
+ sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.15</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -1177,7 +1195,7 @@ function showReport(id){
  $('report').className='show';$('report').scrollTop=0;
 }
 /* ---- ذهباتي ----
-   القطعة: v خزنتها، t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
+   القطعة: v خزنتها، t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d شهر الشراء (سنة-شهر)
    والبيع داخلها: sale:{u,p,d} بنفس المعنى، والوزن هو وزن القطعة */
 /* خزن الذهب المنفصلة: S.goldv، وكل قطعة v = خزنتها. أرقام ثابتة للبداية حتى لا تتكرر بين الأجهزة */
 function auV0(){return [{id:'gv1',name:'دهبي'},{id:'gv2',name:'دهب البنات'},{id:'gv3',name:'دهب أحمد'}]}
@@ -1202,7 +1220,7 @@ document.addEventListener('pointermove',function(e){if(GVP&&(Math.abs(e.clientX-
 /* نقل قطع من الخزنة المفتوحة لخزنة تانية. id: قطعة تكون متعلّمة من البداية */
 var AUM=null;
 function auMv(id){
- var o=auVs().filter(function(v){return v.id!==auV().id}),l=auSort(auMine().filter(function(x){return !x.sale}),function(x){return x.d});if(!o.length)return;
+ var o=auVs().filter(function(v){return v.id!==auV().id}),l=auSort(auMine().filter(function(x){return !x.sale}),function(x){return auMon(x.d)});if(!o.length)return;
  if(id)l=l.filter(function(x){return x.id===id}).concat(l.filter(function(x){return x.id!==id}));
  AUM=o.length===1?o[0].id:null;
  sheet('au','<b>نقل من «'+esc(auV().name)+'»</b><div><label>إلى خزنة</label><div class="avto" role="group" aria-label="إلى خزنة">'+o.map(function(v){return '<button class="chip'+(AUM===v.id?' on':'')+'" aria-pressed="'+(AUM===v.id)+'" data-to="'+v.id+'" onclick="auMvTo(this)">'+esc(v.name)+'</button>'}).join('')+'</div></div><div><label>القطع</label><div class="avls">'+l.map(function(x){return '<label><input class="ck" type="checkbox" value="'+x.id+'"'+(x.id===id?' checked':'')+' onchange="auMvN()"><span>'+esc(auNm(x))+'<small>عيار '+x.k+'، '+fmtG(x.g)+'</small></span><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(auT(x),x.k)+'</svg></label>'}).join('')+'</div></div><div class="row"><button class="btn" id="avgo" onclick="auMvGo()"></button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>');auMvN();
@@ -1236,7 +1254,9 @@ function auOf(id){return auG().filter(function(x){return x.id===id})[0]}
 function auSum(a,f){return r2(a.reduce(function(s,x){return s+(+f(x)||0)},0))}
 function auWin(x){return r2(x.sale.p-x.p)}
 function auSg(n){return '<span dir="ltr">'+(n>0?'+':n<0?'-':'')+Math.abs(n).toLocaleString('en-US')+'</span> ج.م'}
-function auDay(d){return new Date(d+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}
+/* تواريخ الذهب شهر وسنة؛ قطع قديمة محفوظة بتاريخ كامل يُهمَل يومها */
+function auMon(d){return String(d||'').slice(0,7)}
+function auDay(d){return new Date(auMon(d)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}
 function auDefs(){
  function gr(id,a,b,c,v){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="1"><stop stop-color="'+a+'"/><stop offset=".5" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>'}
  return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+gr('auf24','#ffe06a','#f2b91f','#c98706',1)+gr('aut24','#fffbe0','#ffe887','#f6cb45')+gr('auf21','#f9cc60','#dd9c26','#a9690c',1)+gr('aut21','#fff3cc','#f8d47a','#e0a73a')+gr('auf18','#f3c48d','#d19351','#9a5f29',1)+gr('aut18','#fff0de','#f3cfa4','#d9a56a')+'<clipPath id="auc0"><path d="M17 33H143L157 79H3z"/></clipPath></defs></svg>';
@@ -1289,7 +1309,7 @@ function auShelf(x){
 /* الموجود بتاريخ الشراء، والمباع ينزل تحته بتاريخ البيع. الأحدث فوق، ولو نفس اليوم فآخر ما اتسجل فوق */
 function auSort(a,f){return a.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return f(b.x).localeCompare(f(a.x))||b.i-a.i}).map(function(o){return o.x})}
 function vGold(){
- var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
+ var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return auMon(x.d)}),O=auSort(G.filter(function(x){return x.sale}),function(x){return auMon(x.sale.d)}),w=auSum(O,auWin);
  return auDefs()+auVbar()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button>'+(auVs().length>1&&A.some(function(x){return !x.sale})?'<button class="btn ghost w" onclick="auMv()">'+ic('swap')+'نقل قطع لخزنة أخرى</button>':'')+'<div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
  '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aupl"><b>'+esc(auV().name)+'</b></div><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
  (O.length?'<div class="auh" data-f="auh"><span>ذهب تم بيعه</span><span>'+(w<0?'الخسارة ':'الربح ')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span></span></div>'+O.map(auShelf).join(''):'')+
@@ -1313,23 +1333,23 @@ function auTp(t){AU.t=t;[].forEach.call(document.querySelectorAll('.autp button'
 function auBtns(save,l,del,dl){return '<p class="msg out" id="aum" role="alert"></p><div class="row"><button class="btn" onclick="'+save+'">'+l+'</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>'+(del?'<button class="btn ghost" onclick="auAsk(this,\''+dl[1]+'\',function(){'+del+'})">'+ic(dl[2])+dl[0]+'</button>':'')}
 function auAsk(b,t,fn){if(b.dataset.c){fn();return}b.dataset.c='1';b.className='btn red';b.textContent=t}
 function auDlg(id){
- var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:today()};if(!x)return;
- AU={by:'',k:+x.k,o:{v:id?auVof(x):'',t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
+ var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:auMon(today())};if(!x)return;
+ AU={by:'',k:+x.k,o:{v:id?auVof(x):'',t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:auMon(x.d)}};
  sheet('au','<b>'+(id?'تعديل القطعة':'إضافة إلى '+esc(auV().name))+'</b><div class="autp" role="group" aria-label="نوع القطعة">'+AUT.map(function(a){return '<button data-ty="'+a[0]+'" onclick="auTp(\''+a[0]+'\')"><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21)+'</svg>'+a[1]+'</button>'}).join('')+'</div><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
- auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+(id&&auVs().length>1?'<div><label for="auvs">الخزنة</label><select id="auvs">'+auVs().map(function(v){return '<option value="'+v.id+'"'+(v.id===auVof(x)?' selected':'')+'>'+esc(v.name)+'</option>'}).join('')+'</select></div>':'')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
+ auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+(id&&auVs().length>1?'<div><label for="auvs">الخزنة</label><select id="auvs">'+auVs().map(function(v){return '<option value="'+v.id+'"'+(v.id===auVof(x)?' selected':'')+'>'+esc(v.name)+'</option>'}).join('')+'</select></div>':'')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','شهر الشراء',auMon(x.d),'type="month" placeholder="2026-09" max="'+auMon(today())+'"')+'</div>'+auPrices(x)+
  auBtns('auSave(\''+id+'\',event)',id?'حفظ':'ضعيها في الخزنة',id?'auDel(\''+id+'\')':'',['حذف القطعة','تأكيد الحذف','trash']));
  auK(AU.k);auTp(auT(x));if(id)AU.by='p';
 }
 /* يُرجع القيم أو يعرض سبب الرفض */
 function auRead(g){
- var m=$('aum'),o={u:r2(auVal('auu')),p:r2(auVal('aup')),d:$('aud').value};
- m.textContent=!(g>0)?'أدخلي الوزن بالجرام.':!(o.p>0&&o.u>0)?'أدخلي سعر الجرام أو السعر الإجمالي.':!/^\d{4}-\d\d-\d\d$/.test(o.d)?'اختاري التاريخ.':o.d>today()?'التاريخ لم يأتِ بعد.':'';
+ var m=$('aum'),o={u:r2(auVal('auu')),p:r2(auVal('aup')),d:$('aud').value.trim()};
+ m.textContent=!(g>0)?'أدخلي الوزن بالجرام.':!(o.p>0&&o.u>0)?'أدخلي سعر الجرام أو السعر الإجمالي.':!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.d)?'اختاري الشهر والسنة، مثل 2026-09.':o.d>auMon(today())?'هذا الشهر لم يأتِ بعد.':'';
  return m.textContent?null:o;
 }
 function auSave(id,e){
  var g=Math.round(auVal('aug')*1000)/1000,o=auRead(g),x=id&&auOf(id);if(!o)return;
  if(id&&!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
- if(x&&x.sale&&o.d>x.sale.d){$('aum').textContent='تاريخ الشراء بعد تاريخ البيع ('+auDay(x.sale.d)+').';return}
+ if(x&&x.sale&&o.d>auMon(x.sale.d)){$('aum').textContent='شهر الشراء بعد شهر البيع ('+auDay(x.sale.d)+').';return}
  o.n=$('aun').value.trim();o.k=AU.k;o.t=AU.t;o.v=$('auvs')?$('auvs').value:x?AU.o.v:auV().id;o.g=g;if(o.v!==auV().id){auC=o.v;auF='all'}if(auF!=='all'&&auF!==o.t)auF='all';
  if(!x){o.id=uid();auG().push(o);save();closePop();toast('دخلت الخزنة');if(e)burst(e.clientX,e.clientY,18);return}
  var ch=false;Object.keys(o).forEach(function(k){if(o[k]!==AU.o[k]){x[k]=o[k];ch=true}});
@@ -1337,14 +1357,14 @@ function auSave(id,e){
 }
 function auDel(id){S.gold=auG().filter(function(x){return x.id!==id});save();closePop();toast('حُذفت القطعة')}
 function auSell(id){
- var x=auOf(id);if(!x)return;var s=x.sale;AU={sell:1,by:'',g:x.g,cost:x.p,o:s?{u:s.u,p:s.p,d:s.d}:{}};
- sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(auNm(x))+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','تاريخ البيع',s?s.d:today(),'type="date" min="'+x.d+'" max="'+today()+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
+ var x=auOf(id);if(!x)return;var s=x.sale;AU={sell:1,by:'',g:x.g,cost:x.p,o:s?{u:s.u,p:s.p,d:auMon(s.d)}:{}};
+ sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(auNm(x))+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','شهر البيع',auMon(s?s.d:today()),'type="month" placeholder="2026-09" min="'+auMon(x.d)+'" max="'+auMon(today())+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
  auBtns('auSold(\''+id+'\',event)',s?'حفظ':'تأكيد البيع',s?'auBack(\''+id+'\')':'',['إلغاء البيع وإرجاعها للخزنة','تأكيد الإرجاع','undo']));auCalc();
 }
 function auSold(id,e){
  var x=auOf(id);if(!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
  var o=auRead(x.g),was=!!x.sale;if(!o)return;
- if(o.d<x.d){$('aum').textContent='تاريخ البيع قبل تاريخ الشراء ('+auDay(x.d)+').';return}
+ if(o.d<auMon(x.d)){$('aum').textContent='شهر البيع قبل شهر الشراء ('+auDay(x.d)+').';return}
  if(!same(o,AU.o)){x.sale=o;save();toast(was?'تم تعديل البيع':'تم تسجيل البيع')}
  closePop();if(!was&&e&&auWin(x)>=0)burst(e.clientX,e.clientY,18);
 }
@@ -1561,15 +1581,78 @@ document.addEventListener('pointerdown',function(e){
 var pxR=0;
 addEventListener('scroll',function(){if(calm||pxR)return;pxR=requestAnimationFrame(function(){pxR=0;var y=Math.min(420,Math.max(0,scrollY));$('venus').style.translate='0 '+y*.35+'px';$('rose').style.translate='0 '+y*.55+'px';$('ht').style.translate='0 '+y*.18+'px'})},{passive:true});
 /* ---- الدخلة: بتنتهي والكوكب نازل مكانه في الرئيسية، وأي لمسة بتعدّيها ---- */
-var inT=0,inR=0;
-function stopIntro(){clearTimeout(inT);clearTimeout(inR);inT=inR=0;$('intro').className='';$('intro').innerHTML='';document.documentElement.classList.remove('pre','pre2')}
+var inT=0,inR=0,inQ=0,inK=null;
+var IPL='<div class="ipl"><div>{p}</div></div>',INM='<h1><span>لونا</span></h1>';
+function inStars(n){var st='';for(var i=0;i<n;i++)st+='<i class="st" style="left:'+(i*37%100)+'%;top:'+(i*53%96)+'%;width:'+(2+i%3)+'px;height:'+(2+i%3)+'px;animation-delay:-'+i*.4+'s"></i>';return st}
+/* كل يوم واحدة بالدور: باب، أطوار القمر، شروق، الاسم بالنجوم */
+var IDAY=['door','moon','rise','stars'];
+function introToday(){var d=new Date();return IDAY[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%IDAY.length]}
+var IN={
+ door:{c:'v8',ms:3200,h:function(){
+ var W='color-mix(in srgb,var(--field) 72%,#12040c)',T='var(--p1)',k='',i;
+ /* نجمة تمانية زي الخشب العربي */
+ function star(x,y,r){return '<g transform="translate('+x+' '+y+')" fill="none" stroke="'+T+'" stroke-width="2.200" stroke-linejoin="round"><rect x="'+-r+'" y="'+-r+'" width="'+2*r+'" height="'+2*r+'"/><rect x="'+-r+'" y="'+-r+'" width="'+2*r+'" height="'+2*r+'" transform="rotate(45)"/><circle r="'+r*.42+'" fill="'+T+'" stroke="none"/></g>'}
+ function leaf(f){return '<svg width="116" height="402" viewBox="0 0 116 402"><g'+(f?' transform="matrix(-1 0 0 1 116 0)"':'')+'><path d="M116 0C62 26 0 66 0 142V402H116z" fill="color-mix(in srgb,var(--p2) 46%,#3b1020)"/><path d="M106 20C62 44 11 78 11 144V391H106z" fill="none" stroke="'+T+'" stroke-width="2.500"/>'+star(62,128,25)+star(62,216,25)+star(62,304,25)+'<path d="M22 260H102M22 172H102M22 348H102" stroke="'+T+'" stroke-width="1.600" opacity=".7"/><circle cx="100" cy="238" r="7" fill="none" stroke="'+T+'" stroke-width="3.500"/></g></svg>'}
+ for(i=0;i<2;i++){var s=i?1:-1;k+='<g transform="translate('+s*156+' -60)"><path d="M0-64V-22" stroke="'+T+'" stroke-width="2"/><path d="M-9-22H9L14-8V22L7 34H-7L-14 22V-8z" fill="'+T+'"/><path d="M-7-6H7V20H-7z" fill="#fff" opacity=".75"/></g>'}
+ return '<div class="ibg">'+inStars(22)+'</div><div class="iw"><div class="gl0"></div>'+IPL+'<div class="dor"><svg class="a"><path fill-rule="evenodd" d="M-1500-1500H1500V1500H-1500zM0-190C-54-164-116-124-116-48V212H116V-48C116-124 54-164 0-190z" fill="'+W+'"/><path d="M-128 212V-50C-128-132-62-176 0-205C62-176 128-132 128-50V212" fill="none" stroke="'+T+'" stroke-width="5" stroke-linejoin="round"/><path d="M-1500 232H1500V1500H-1500z" fill="color-mix(in srgb,var(--field) 52%,#12040c)"/><path d="M-150 212H150V232H-150zM-176 232H176V254H-176z" fill="color-mix(in srgb,var(--p2) 55%,#3b1020)"/><circle cy="-226" r="7" fill="'+T+'"/>'+k+'</svg><div class="lf">'+leaf(0)+'</div><div class="lf r">'+leaf(1)+'</div></div></div>'+INM}},
+ rise:{c:'v3',ms:2700,h:function(){
+  var r='';[150,118,132,86,98,54].forEach(function(w,i){r+='<i style="width:'+w+'px;top:'+(16+i*17)+'px;opacity:'+(.85-i*.11)+';animation-delay:'+(.75+i*.09)+'s,-'+i*.37+'s"></i>'});
+  return '<div class="ibg">'+inStars(22)+'<div class="sk"></div></div><div class="iw"><div class="gl0"></div>'+IPL+'</div><div class="sea ix">'+r+'</div>'+INM}},
+ stars:{c:'v4',ms:3100,h:function(){return '<div class="ibg"></div><canvas class="ix"></canvas><div class="iw">'+IPL+'</div><h1 class="sr" style="opacity:0">لونا</h1>'},run:inName},
+ moon:{c:'v5',ms:2700,h:function(){
+  var m='';[.06,.27,.5,.75,1].forEach(function(f,i){var a=(-90+(2-i)*33)*Math.PI/180;
+   m+='<div class="mn" style="left:'+(Math.cos(a)*158).toFixed(1)+'px;top:'+(Math.sin(a)*158).toFixed(1)+'px;animation-delay:'+(.25+i*.27)+'s"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--p1)"/><path transform="matrix(-1 0 0 1 200 0)" d="'+phasePath(f)+'" fill="#1c0a22" fill-opacity=".62"/></svg></div>'});
+  return '<div class="ibg">'+inStars(22)+'</div><div class="iw"><div class="hal"></div><div class="hal"></div>'+m+IPL+'</div>'+INM},run:inMoon}
+};
+function inFrame(fn){var t0=performance.now();(function f(t){if($('intro').className){fn(Math.max(0,t-t0));inQ=requestAnimationFrame(f)}})(t0)}
+/* القمر بيكمل من هلال لبدر، وبعدين يستقر على طور اليوم */
+function inMoon(o){
+ var p=o.querySelector('.ph'),e=phase();
+ inFrame(function(t){var k=Math.min(1,Math.max(0,(t-250)/1250)),b=Math.min(1,Math.max(0,(t-1900)/500));b=b*b*(3-2*b);var f=.04+.96*k;p.setAttribute('d',phasePath(f+(e-f)*b))});
+}
+/* النجوم بتتجمع وتكتب الاسم، والكوكب هو نقطة النون */
+function inName(o){
+ var c=o.querySelector('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,D=Math.min(2,devicePixelRatio||1),cs=getComputedStyle(document.documentElement),cl=[cs.getPropertyValue('--p1'),cs.getPropertyValue('--fink'),cs.getPropertyValue('--p1'),cs.getPropertyValue('--p2')],dk=cs.getPropertyValue('--fink').trim()[1]!=='f',P=[],N=1300,t1=0,pl=o.querySelector('.ipl>div');
+ if(dk)cl[0]=cl[2]=cs.getPropertyValue('--pri');/* سما الفجر فاتحة، فالنجوم تغمق */
+ c.width=W*D;c.height=H*D;x.scale(D,D);
+ for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.5,c:cl[i%4],d:Math.random()*420,w:Math.random()*6.3});
+ function aim(){
+  if($('intro').className!=='show v4')return;
+  /* الاسم على لوحة مخفية: كل جزء متصل لوحده، وأصغرهم هو نقطة النون */
+  var w=Math.min(W,460),h=300,q=document.createElement('canvas'),g=q.getContext('2d',{willReadFrequently:true}),z=w*.46,A,L,big=[],n=0;q.width=w=Math.round(w);q.height=h;
+  g.font='700 '+z+"px "+(look()==='ramadan'?"'Aref Ruqaa'":"'Baloo Bhaijaan 2'")+',Tahoma,sans-serif';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText('لونا',w/2,h/2);
+  A=g.getImageData(0,0,w,h).data;L=new Uint8Array(w*h);
+  for(var i=0;i<w*h;i++)if(A[i*4+3]>120&&!L[i]){
+   n++;var s=[i],m=[];L[i]=n;
+   while(s.length){var k=s.pop();m.push(k);[k-1,k+1,k-w,k+w].forEach(function(j){if(j>=0&&j<w*h&&!L[j]&&A[j*4+3]>120){L[j]=n;s.push(j)}})}
+   if(m.length>20)big.push(m);
+  }
+  big.sort(function(a,b){return a.length-b.length});
+  var dot=big.length>2?big.shift():null,all=[].concat.apply([],big),ox=(W-w)/2,oy=H*.42-h/2,iw=o.querySelector('.iw'),dx=w/2,dy=h*.2;
+  if(dot){dx=dy=0;dot.forEach(function(k){dx+=k%w;dy+=Math.floor(k/w)});dx/=dot.length;dy/=dot.length}
+  iw.style.left=ox+dx+6+'px';iw.style.top=oy+dy-22+'px';
+  P.forEach(function(p,i){if(i>N-70)return;var k=all[Math.floor(Math.random()*all.length)];p.tx=ox+k%w;p.ty=oy+Math.floor(k/w)});
+  t1=performance.now();setTimeout(function(){pl.classList.add('go')},1250);
+ }
+ var ok=0;function once(){if(!ok){ok=1;aim()}}
+ setTimeout(once,600);if(document.fonts&&document.fonts.load)document.fonts.load("700 100px "+(look()==='ramadan'?"'Aref Ruqaa'":"'Baloo Bhaijaan 2'"),'لونا').then(function(){setTimeout(once,250)},once);
+ inFrame(function(t){
+  x.clearRect(0,0,W,H);var T=performance.now();
+  P.forEach(function(p){
+   var k=t1&&p.tx!=null?Math.min(1,Math.max(0,(T-t1-p.d)/850)):0,e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2,s=Math.sin(e*Math.PI)*50,a=p.tx==null?p.x:p.x+(p.tx-p.x)*e+Math.cos(p.w)*s,b=p.tx==null?p.y:p.y+(p.ty-p.y)*e+Math.sin(p.w)*s;
+   x.globalAlpha=Math.min(1,t/300)*(.62+.38*Math.sin(T/260+p.w));x.fillStyle=p.c;x.beginPath();x.arc(a,b,p.r+e*.5,0,7);x.fill();
+  });
+ });
+}
+function stopIntro(){clearTimeout(inT);clearTimeout(inR);cancelAnimationFrame(inQ);inT=inR=0;$('intro').className='';$('intro').innerHTML='';document.documentElement.classList.remove('pre','pre2')}
 function intro(){
  stopIntro();if(calm)return;scrollTo(0,0);
- var o=$('intro'),st='';for(var i=0;i<22;i++)st+='<i class="st" style="left:'+(i*37%100)+'%;top:'+(i*53%96)+'%;width:'+(2+i%3)+'px;height:'+(2+i%3)+'px;animation-delay:-'+i*.4+'s"></i>';
- document.documentElement.classList.add('pre','pre2');
- o.innerHTML='<div class="ibg">'+st+'</div><div class="iw">'+'<svg class="orb2" viewBox="-200 -200 400 400"><g fill="none" stroke="var(--fink)" stroke-width="2.500"><circle r="120" pathLength="1"/><circle r="156" pathLength="1"/><circle r="192" pathLength="1"/></g><g class="o1"><circle cy="-120" r="8" fill="var(--fink)"/></g><g class="o2"><circle cy="-156" r="11" fill="var(--p2)"/></g><g class="o3"><circle cy="-192" r="7" fill="var(--fink)"/></g></svg><div class="ipl"><div>'+planet('iplanet')+'</div></div></div><h1><span>لونا</span></h1>';
- o.querySelector('.ph').setAttribute('d',phasePath(phase()));o.className='show v2';o.onclick=endIntro;
- inT=setTimeout(endIntro,2000);
+ inK=IN[introToday()];
+ var o=$('intro');document.documentElement.classList.add('pre','pre2');
+ o.innerHTML=inK.h().replace('{p}',planet('iplanet'));
+ o.querySelector('.ph').setAttribute('d',phasePath(phase()));o.className='show '+inK.c;o.onclick=endIntro;
+ if(inK.run)inK.run(o);
+ inT=setTimeout(endIntro,inK.ms);
 }
 function endIntro(){
  if(!inT)return;clearTimeout(inT);inT=0;
