@@ -213,6 +213,12 @@ nav .on .jump{animation:jump .6s .1s var(--spring)}
 .en .aud{animation:audo 1.25s both}.en .aud g{transform-origin:50px 50px;animation:auwh .55s ease-in-out both}
 @keyframes auwh{to{transform:rotate(200deg)}}
 @keyframes audo{0%,42%{visibility:visible;transform:none;opacity:1}88%{opacity:1}100%{visibility:visible;transform:rotateY(-108deg);opacity:0}}
+.auvs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.auvs>span,.auvs .ad{display:inline-flex;align-items:center;min-height:48px;border-radius:18px;background:var(--card);font-weight:600;max-width:100%}
+.auvs button{border:0;background:none;color:inherit;min-height:48px;padding:0 13px;font-weight:inherit;overflow-wrap:anywhere}
+.auvs .on{background:linear-gradient(160deg,#ffe48c,#e9b02f);color:#3a2400;font-weight:700}.auvs .on button:first-child{padding-inline-end:4px}.auvs .pn{width:40px;padding:0;display:grid;place-items:center}.auvs .pn svg{width:19px;height:19px}
+.auvs .ad{background:none;color:var(--pri);box-shadow:inset 0 0 0 2px var(--bd);gap:6px}.auvs .ad svg{width:20px;height:20px}
+.aupl{text-align:center;margin:-4px 0 9px}.aupl b{display:inline-block;max-width:80%;padding:3px 20px;border-radius:9px;font:700 17px/1.5 'Baloo Bhaijaan 2',sans-serif;color:#3a2400;background:linear-gradient(#ffeaa6,#d9a032);box-shadow:inset 0 1px 0 #fff9,0 2px 4px #0008;overflow-wrap:anywhere}
 .auf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:12px}
 .auf button{border:0;background:none;padding:6px 0 5px;border-radius:16px;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:-.2px;display:grid;justify-items:center;gap:3px;transition:transform .25s var(--spring)}.auf button:active{transform:scale(.92)}
 .auf button.on{background:var(--card);color:var(--pri);font-weight:700;box-shadow:inset 0 0 0 2px var(--pri)}
@@ -444,6 +450,7 @@ try{var raw=localStorage.getItem('nona_v1');if(raw){var p=JSON.parse(raw);if(p&&
 if(S.salary==null)S.salary=0;
 if(!S.ach)S.ach=[];
 if(!S.gold)S.gold=[];
+if(!S.goldv)S.goldv=auV0();
 if(!S.cats)S.cats=[];
 if(!S.lcats)S.lcats=JSON.parse(JSON.stringify(S.cats));
 var ROWC=['#fbe7a1','#fbc9b0','#f7bcd2','#d8c2f0','#b6dbf6','#b8e6c3'];
@@ -542,7 +549,7 @@ function doRenCat(){var v=$('cr').value.trim();if(!v)return;cats(tab).forEach(fu
 function doDelCat(){var id=cf[tab],k=tab;if(k==='lists')S.lcats=S.lcats.filter(function(c){return c.id!==id});else S.cats=S.cats.filter(function(c){return c.id!==id});S[k].forEach(function(x){if(x.cat===id)delete x.cat});cf[k]='all';delCat=false;catMgr=false;save();render()}
 function setCat(k,id,c){S[k].forEach(function(x){if(x.id===id){if(c)x.cat=c;else delete x.cat}});save();closePop()}
 function copyBk(){var t=$('bk'),m=$('bm'),ok=false;t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(e){}try{ok=document.execCommand('copy')}catch(e){}if(ok){m.className='in';m.textContent='تم النسخ ✓';return}if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){m.className='in';m.textContent='تم النسخ ✓'},function(){m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'});return}m.className='out';m.textContent='تعذّر النسخ، اضغطي مطوّلاً على النص واختاري نسخ.'}
-function doImport(){var m=$('bm');try{var o=JSON.parse($('bi').value.trim());if(!o||!o.safes||!o.notes||!o.lists)throw 0;S=o;if(S.salary==null)S.salary=0;S.tx=S.tx||[];S.closed=S.closed||[];S.ach=S.ach||[];S.gold=S.gold||[];S.cats=S.cats||[];S.lcats=S.lcats||JSON.parse(JSON.stringify(S.cats));save();applyTheme();closePop()}catch(e){m.className='out';m.textContent='النص غير صالح. تأكدي من لصق النسخة كاملة.'}}
+function doImport(){var m=$('bm');try{var o=JSON.parse($('bi').value.trim());if(!o||!o.safes||!o.notes||!o.lists)throw 0;S=o;if(S.salary==null)S.salary=0;S.tx=S.tx||[];S.closed=S.closed||[];S.ach=S.ach||[];S.gold=S.gold||[];S.goldv=S.goldv||auV0();S.cats=S.cats||[];S.lcats=S.lcats||JSON.parse(JSON.stringify(S.cats));save();applyTheme();closePop()}catch(e){m.className='out';m.textContent='النص غير صالح. تأكدي من لصق النسخة كاملة.'}}
 var showTr=false,trMsg='';
 function fmtI(n){return (Math.round(n)||0).toLocaleString('en-US')+' ج.م'}
 function rbals(at){
@@ -892,7 +899,7 @@ function hero(ch,dir){
  else if(tab==='vault')h='<h2>الخزنة</h2>'+totBox();
  else if(tab==='notes'){h='<h2>ملاحظات</h2><p>'+cnt(S.notes.length,'ملاحظة واحدة','ملاحظتان','ملاحظات','ملاحظة')+'</p>'}
  else if(tab==='lists'){var l=openList&&findList(openList),a=[];(function w(x){x.forEach(function(k){a=a.concat(k.items||[]);w(k.kids||[])})})(l?[l]:S.lists);var dn=a.filter(function(x){return x.d}).length;h='<h2>'+(l?esc(l.name):'قوائم')+'</h2><p>تم '+dn+' من '+a.length+'</p>'+met([[a.length?dn/a.length*100:0]])}
- else if(tab==='gold'){var gh=auG().filter(function(x){return !x.sale});h='<h2>ذهباتي</h2><p>في الخزنة</p><div class="big">'+num('aug',auSum(gh,function(x){return x.g*100})/100,'fmtG')+'</div><p>بسعر شراء '+fmt(auSum(gh,function(x){return x.p}))+'</p>'}
+ else if(tab==='gold'){var gh=auMine().filter(function(x){return !x.sale});h='<h2>'+esc(auV().name)+'</h2><p>في الخزنة</p><div class="big">'+num('aug',auSum(gh,function(x){return x.g*100})/100,'fmtG')+'</div><p>بسعر شراء '+fmt(auSum(gh,function(x){return x.p}))+'</p>'}
  else if(tab==='ach'){var c=curAch();h='<h2>'+(c?esc(c.name):'إنجازاتي')+'</h2><p>الإجمالي</p><div class="big">'+num('ach'+(c?c.id:''),c?achTotal(c):S.ach.reduce(function(s,x){return s+achTotal(x)},0))+'</div>'}
  else{var t=careTabObj(),p=t?t.prods:[],q=function(s){return p.filter(function(x){return (x.s||0)===s}).length},n=p.length||1;h='<h2>عناية</h2><p>'+(t?esc(t.name)+'، '+cnt(p.length,'منتج واحد','منتجان','منتجات','منتج'):'لا توجد تبويبات بعد')+'</p>'+(t?met([[q(3)/n*100,'#faeeb8'],[q(1)/n*100,'#5fae7c'],[q(2)/n*100,'#b8323a']]):'')}
  if(h===HK&&!ch)return;HK=h;$('ht').innerHTML=h;
@@ -1119,8 +1126,35 @@ function showReport(id){
  $('report').className='show';$('report').scrollTop=0;
 }
 /* ---- ذهباتي ----
-   القطعة: t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
+   القطعة: v خزنتها، t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
    والبيع داخلها: sale:{u,p,d} بنفس المعنى، والوزن هو وزن القطعة */
+/* خزن الذهب المنفصلة: S.goldv، وكل قطعة v = خزنتها. أرقام ثابتة للبداية حتى لا تتكرر بين الأجهزة */
+function auV0(){return [{id:'gv1',name:'دهبي'},{id:'gv2',name:'دهب البنات'},{id:'gv3',name:'دهب أحمد'}]}
+var auC=null;
+function auVs(){if(!S.goldv||!S.goldv.length)S.goldv=auV0().slice(0,1);return S.goldv}
+function auV(){var a=auVs();return a.filter(function(v){return v.id===auC})[0]||a[0]}
+/* قطعة خزنتها اتمسحت من جهاز تاني تظهر في أول خزنة بدل ما تختفي */
+function auVof(x){var a=auVs();return a.some(function(v){return v.id===x.v})?x.v:a[0].id}
+function auIn(id){return auG().filter(function(x){return auVof(x)===id})}
+function auMine(){return auIn(auV().id)}
+function auGoV(id){if(id===auV().id)return;auC=id;auF='all';render();enter()}
+function auVbar(){var c=auV().id;return '<div class="auvs" role="group" aria-label="خزن الذهب">'+auVs().map(function(v){var on=v.id===c;return '<span class="'+(on?'on':'')+'" data-f="gv'+v.id+'"><button aria-pressed="'+on+'" onclick="auGoV(\''+v.id+'\')">'+esc(v.name)+'</button>'+(on?'<button class="pn"'+lab('تعديل '+esc(v.name))+' onclick="auVdlg(\''+v.id+'\')">'+ic('pen')+'</button>':'')+'</span>'}).join('')+'<button class="ad"'+lab('إضافة خزنة ذهب')+' onclick="auVnew()">'+ic('plus')+'</button></div>'}
+function auVnew(){nameDlg('خزنة ذهب جديدة','','auVadd()')}
+function auVadd(){var n=$('rnm').value.trim();if(!n)return;var id=uid();auVs().push({id:id,name:n});save();auC=id;auF='all';closePop();enter()}
+function auVdlg(id){
+ var v=auVs().filter(function(x){return x.id===id})[0];if(!v)return;
+ nameDlg('تعديل الخزنة',v.name,'auVsave(\''+id+'\')');
+ if(auVs().length>1){var b=document.createElement('button');b.className='btn ghost';b.innerHTML=ic('trash')+'حذف الخزنة';b.onclick=function(){auVask(id)};$('pbox').appendChild(b)}
+}
+function auVsave(id){var n=$('rnm').value.trim();if(!n)return;auVs().forEach(function(v){if(v.id===id)v.name=n});save();closePop()}
+function auVask(id){
+ var v=auVs().filter(function(x){return x.id===id})[0],n=auIn(id).length,o=auVs().filter(function(x){return x.id!==id});if(!v||!o.length){closePop();return}
+ sheet('','<b>حذف «'+esc(v.name)+'»؟</b><p style="text-align:center">'+(n?'فيها '+cnt(n,'قطعة واحدة','قطعتان','قطع','قطعة')+'، بالمباع. اختاري مصيرها:':'الخزنة فارغة.')+'</p>'+(n?'<label for="avt">نقل القطع إلى</label><select id="avt">'+o.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</select><button class="btn" onclick="auVdel(\''+id+'\',$(\'avt\').value)">نقل القطع وحذف الخزنة</button><button class="btn red" onclick="auVdel(\''+id+'\')">حذف الخزنة وكل قطعها</button>':'<button class="btn red" onclick="auVdel(\''+id+'\')">تأكيد الحذف</button>')+'<button class="btn ghost" onclick="closePop()">إلغاء</button>');
+}
+function auVdel(id,to){
+ var m=auIn(id);if(to)m.forEach(function(x){x.v=to});else S.gold=auG().filter(function(x){return m.indexOf(x)<0});
+ S.goldv=auVs().filter(function(v){return v.id!==id});auC=to||null;auF='all';save();closePop();enter();toast(to?'نُقلت القطع وحُذفت الخزنة':'حُذفت الخزنة');
+}
 function auG(){return S.gold||(S.gold=[])}
 function fmtG(n){return (Math.round(n*1000)/1000).toLocaleString('en-US')+' جم'}
 function auOf(id){return auG().filter(function(x){return x.id===id})[0]}
@@ -1141,7 +1175,7 @@ function ingot(x){
  '<g text-anchor="middle" font-family="Baloo Bhaijaan 2,Tahoma,sans-serif" font-weight="700" fill="#432700" stroke="#fff3c0" stroke-opacity=".5" stroke-width="1.200" paint-order="stroke"><text x="80" y="57" font-size="18">عيار '+k+'</text><text x="80" y="72" font-size="14">'+fmtG(x.g)+'</text></g><g clip-path="url(#auc0)"><rect class="aush" x="0" y="28" width="22" height="56" fill="#fff" opacity=".38" style="animation-delay:-'+(x.id.charCodeAt(x.id.length-1)%11)*.5+'s;transform:translateX(-70px)"/></g></svg>';
 }
 /* ---- أشكال القطع: كل رسمة في مساحة 160×84 واقفة على خط 82 ---- */
-var AUT=[['bar','سبيكة'],['ban','غويشة'],['ear','حلق'],['ring','خاتم'],['chain','سلسلة'],['ans','أنسيال']],auF='all';
+var AUT=[['bar','سبيكة'],['ban','أسورة'],['ans','أنسيال'],['ring','خاتم'],['chain','سلسلة'],['ear','حلق']],auF='all';
 var AUC={24:['#f2b91f','#ffe887','#8a5a00'],21:['#dd9c26','#f8d47a','#6f4300'],18:['#d19351','#f3cfa4','#66390f']};
 function auT(x){return x.t||'bar'}
 function auTn(t){return AUT.filter(function(a){return a[0]===t})[0][1]}
@@ -1180,9 +1214,9 @@ function auShelf(x){
 /* الموجود بتاريخ الشراء، والمباع ينزل تحته بتاريخ البيع. الأحدث فوق، ولو نفس اليوم فآخر ما اتسجل فوق */
 function auSort(a,f){return a.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return f(b.x).localeCompare(f(a.x))||b.i-a.i}).map(function(o){return o.x})}
 function vGold(){
- var A=auG(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
- return auDefs()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button><div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
- '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
+ var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
+ return auDefs()+auVbar()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button><div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
+ '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aupl"><b>'+esc(auV().name)+'</b></div><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
  (O.length?'<div class="auh" data-f="auh"><span>ذهب تم بيعه</span><span>'+(w<0?'الخسارة ':'الربح ')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span></span></div>'+O.map(auShelf).join(''):'')+
  '</div><div class="aud" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#3b3735"/><g stroke="#e9b93f" stroke-width="7" stroke-linecap="round"><path d="M50 10V90M15 30L85 70M85 30L15 70"/><circle cx="50" cy="50" r="29" fill="none" stroke-width="6"/><circle cx="50" cy="50" r="10" fill="#fff0b0" stroke-width="4"/></g></svg></div></div>'+
  (G.length?'<p class="hint">اضغطي على أي قطعة لتعديل بياناتها أو حذفها'+(O.length?'، وعلى كارت الربح لتعديل البيع أو إلغائه':'')+'.</p>':'');
@@ -1205,9 +1239,9 @@ function auBtns(save,l,del,dl){return '<p class="msg out" id="aum" role="alert">
 function auAsk(b,t,fn){if(b.dataset.c){fn();return}b.dataset.c='1';b.className='btn red';b.textContent=t}
 function auDlg(id){
  var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:today()};if(!x)return;
- AU={by:'',k:+x.k,o:{t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
- sheet('au','<b>'+(id?'تعديل القطعة':'إضافة قطعة ذهب')+'</b><div class="autp" role="group" aria-label="نوع القطعة">'+AUT.map(function(a){return '<button data-ty="'+a[0]+'" onclick="auTp(\''+a[0]+'\')"><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21)+'</svg>'+a[1]+'</button>'}).join('')+'</div><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
- auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
+ AU={by:'',k:+x.k,o:{v:id?auVof(x):'',t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
+ sheet('au','<b>'+(id?'تعديل القطعة':'إضافة إلى '+esc(auV().name))+'</b><div class="autp" role="group" aria-label="نوع القطعة">'+AUT.map(function(a){return '<button data-ty="'+a[0]+'" onclick="auTp(\''+a[0]+'\')"><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21)+'</svg>'+a[1]+'</button>'}).join('')+'</div><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
+ auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+(id&&auVs().length>1?'<div><label for="auvs">الخزنة</label><select id="auvs">'+auVs().map(function(v){return '<option value="'+v.id+'"'+(v.id===auVof(x)?' selected':'')+'>'+esc(v.name)+'</option>'}).join('')+'</select></div>':'')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
  auBtns('auSave(\''+id+'\',event)',id?'حفظ':'ضعيها في الخزنة',id?'auDel(\''+id+'\')':'',['حذف القطعة','تأكيد الحذف','trash']));
  auK(AU.k);auTp(auT(x));if(id)AU.by='p';
 }
@@ -1221,7 +1255,7 @@ function auSave(id,e){
  var g=Math.round(auVal('aug')*1000)/1000,o=auRead(g),x=id&&auOf(id);if(!o)return;
  if(id&&!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
  if(x&&x.sale&&o.d>x.sale.d){$('aum').textContent='تاريخ الشراء بعد تاريخ البيع ('+auDay(x.sale.d)+').';return}
- o.n=$('aun').value.trim();o.k=AU.k;o.t=AU.t;o.g=g;if(auF!=='all'&&auF!==o.t)auF='all';
+ o.n=$('aun').value.trim();o.k=AU.k;o.t=AU.t;o.v=$('auvs')?$('auvs').value:x?AU.o.v:auV().id;o.g=g;if(o.v!==auV().id){auC=o.v;auF='all'}if(auF!=='all'&&auF!==o.t)auF='all';
  if(!x){o.id=uid();auG().push(o);save();closePop();toast('دخلت الخزنة');if(e)burst(e.clientX,e.clientY,18);return}
  var ch=false;Object.keys(o).forEach(function(k){if(o[k]!==AU.o[k]){x[k]=o[k];ch=true}});
  if(ch){if(x.sale)x.sale.u=r2(x.sale.p/x.g);save();toast('تم تعديل القطعة')}closePop();
@@ -1585,6 +1619,7 @@ function mergeArr(b,l,r,pl){
 function prep(o){
  if(o.salary==null)o.salary=0;
  ['notes','lists','safes','tx','closed','ach','gold','cats','lcats'].forEach(function(k){if(!o[k])o[k]=[]});
+ if(!o.goldv)o.goldv=auV0();
  o.lists.forEach(fixIds);return o;
 }
 function core(o){var c=JSON.parse(JSON.stringify(o));DEVK.forEach(function(k){delete c[k]});return prep(c)}
