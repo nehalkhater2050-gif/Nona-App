@@ -994,7 +994,7 @@ function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).lengt
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.12</p>');
+ sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.15</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -1189,7 +1189,7 @@ function showReport(id){
  $('report').className='show';$('report').scrollTop=0;
 }
 /* ---- ذهباتي ----
-   القطعة: v خزنتها، t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
+   القطعة: v خزنتها، t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d شهر الشراء (سنة-شهر)
    والبيع داخلها: sale:{u,p,d} بنفس المعنى، والوزن هو وزن القطعة */
 /* خزن الذهب المنفصلة: S.goldv، وكل قطعة v = خزنتها. أرقام ثابتة للبداية حتى لا تتكرر بين الأجهزة */
 function auV0(){return [{id:'gv1',name:'دهبي'},{id:'gv2',name:'دهب البنات'},{id:'gv3',name:'دهب أحمد'}]}
@@ -1214,7 +1214,7 @@ document.addEventListener('pointermove',function(e){if(GVP&&(Math.abs(e.clientX-
 /* نقل قطع من الخزنة المفتوحة لخزنة تانية. id: قطعة تكون متعلّمة من البداية */
 var AUM=null;
 function auMv(id){
- var o=auVs().filter(function(v){return v.id!==auV().id}),l=auSort(auMine().filter(function(x){return !x.sale}),function(x){return x.d});if(!o.length)return;
+ var o=auVs().filter(function(v){return v.id!==auV().id}),l=auSort(auMine().filter(function(x){return !x.sale}),function(x){return auMon(x.d)});if(!o.length)return;
  if(id)l=l.filter(function(x){return x.id===id}).concat(l.filter(function(x){return x.id!==id}));
  AUM=o.length===1?o[0].id:null;
  sheet('au','<b>نقل من «'+esc(auV().name)+'»</b><div><label>إلى خزنة</label><div class="avto" role="group" aria-label="إلى خزنة">'+o.map(function(v){return '<button class="chip'+(AUM===v.id?' on':'')+'" aria-pressed="'+(AUM===v.id)+'" data-to="'+v.id+'" onclick="auMvTo(this)">'+esc(v.name)+'</button>'}).join('')+'</div></div><div><label>القطع</label><div class="avls">'+l.map(function(x){return '<label><input class="ck" type="checkbox" value="'+x.id+'"'+(x.id===id?' checked':'')+' onchange="auMvN()"><span>'+esc(auNm(x))+'<small>عيار '+x.k+'، '+fmtG(x.g)+'</small></span><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(auT(x),x.k)+'</svg></label>'}).join('')+'</div></div><div class="row"><button class="btn" id="avgo" onclick="auMvGo()"></button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>');auMvN();
@@ -1248,7 +1248,9 @@ function auOf(id){return auG().filter(function(x){return x.id===id})[0]}
 function auSum(a,f){return r2(a.reduce(function(s,x){return s+(+f(x)||0)},0))}
 function auWin(x){return r2(x.sale.p-x.p)}
 function auSg(n){return '<span dir="ltr">'+(n>0?'+':n<0?'-':'')+Math.abs(n).toLocaleString('en-US')+'</span> ج.م'}
-function auDay(d){return new Date(d+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}
+/* تواريخ الذهب شهر وسنة؛ قطع قديمة محفوظة بتاريخ كامل يُهمَل يومها */
+function auMon(d){return String(d||'').slice(0,7)}
+function auDay(d){return new Date(auMon(d)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}
 function auDefs(){
  function gr(id,a,b,c,v){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="1"><stop stop-color="'+a+'"/><stop offset=".5" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>'}
  return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+gr('auf24','#ffe06a','#f2b91f','#c98706',1)+gr('aut24','#fffbe0','#ffe887','#f6cb45')+gr('auf21','#f9cc60','#dd9c26','#a9690c',1)+gr('aut21','#fff3cc','#f8d47a','#e0a73a')+gr('auf18','#f3c48d','#d19351','#9a5f29',1)+gr('aut18','#fff0de','#f3cfa4','#d9a56a')+'<clipPath id="auc0"><path d="M17 33H143L157 79H3z"/></clipPath></defs></svg>';
@@ -1301,7 +1303,7 @@ function auShelf(x){
 /* الموجود بتاريخ الشراء، والمباع ينزل تحته بتاريخ البيع. الأحدث فوق، ولو نفس اليوم فآخر ما اتسجل فوق */
 function auSort(a,f){return a.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return f(b.x).localeCompare(f(a.x))||b.i-a.i}).map(function(o){return o.x})}
 function vGold(){
- var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
+ var A=auMine(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return auMon(x.d)}),O=auSort(G.filter(function(x){return x.sale}),function(x){return auMon(x.sale.d)}),w=auSum(O,auWin);
  return auDefs()+auVbar()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button>'+(auVs().length>1&&A.some(function(x){return !x.sale})?'<button class="btn ghost w" onclick="auMv()">'+ic('swap')+'نقل قطع لخزنة أخرى</button>':'')+'<div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
  '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aupl"><b>'+esc(auV().name)+'</b></div><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
  (O.length?'<div class="auh" data-f="auh"><span>ذهب تم بيعه</span><span>'+(w<0?'الخسارة ':'الربح ')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span></span></div>'+O.map(auShelf).join(''):'')+
@@ -1325,23 +1327,23 @@ function auTp(t){AU.t=t;[].forEach.call(document.querySelectorAll('.autp button'
 function auBtns(save,l,del,dl){return '<p class="msg out" id="aum" role="alert"></p><div class="row"><button class="btn" onclick="'+save+'">'+l+'</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>'+(del?'<button class="btn ghost" onclick="auAsk(this,\''+dl[1]+'\',function(){'+del+'})">'+ic(dl[2])+dl[0]+'</button>':'')}
 function auAsk(b,t,fn){if(b.dataset.c){fn();return}b.dataset.c='1';b.className='btn red';b.textContent=t}
 function auDlg(id){
- var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:today()};if(!x)return;
- AU={by:'',k:+x.k,o:{v:id?auVof(x):'',t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
+ var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:auMon(today())};if(!x)return;
+ AU={by:'',k:+x.k,o:{v:id?auVof(x):'',t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:auMon(x.d)}};
  sheet('au','<b>'+(id?'تعديل القطعة':'إضافة إلى '+esc(auV().name))+'</b><div class="autp" role="group" aria-label="نوع القطعة">'+AUT.map(function(a){return '<button data-ty="'+a[0]+'" onclick="auTp(\''+a[0]+'\')"><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21)+'</svg>'+a[1]+'</button>'}).join('')+'</div><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
- auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+(id&&auVs().length>1?'<div><label for="auvs">الخزنة</label><select id="auvs">'+auVs().map(function(v){return '<option value="'+v.id+'"'+(v.id===auVof(x)?' selected':'')+'>'+esc(v.name)+'</option>'}).join('')+'</select></div>':'')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
+ auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+(id&&auVs().length>1?'<div><label for="auvs">الخزنة</label><select id="auvs">'+auVs().map(function(v){return '<option value="'+v.id+'"'+(v.id===auVof(x)?' selected':'')+'>'+esc(v.name)+'</option>'}).join('')+'</select></div>':'')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','شهر الشراء',auMon(x.d),'type="month" placeholder="2026-09" max="'+auMon(today())+'"')+'</div>'+auPrices(x)+
  auBtns('auSave(\''+id+'\',event)',id?'حفظ':'ضعيها في الخزنة',id?'auDel(\''+id+'\')':'',['حذف القطعة','تأكيد الحذف','trash']));
  auK(AU.k);auTp(auT(x));if(id)AU.by='p';
 }
 /* يُرجع القيم أو يعرض سبب الرفض */
 function auRead(g){
- var m=$('aum'),o={u:r2(auVal('auu')),p:r2(auVal('aup')),d:$('aud').value};
- m.textContent=!(g>0)?'أدخلي الوزن بالجرام.':!(o.p>0&&o.u>0)?'أدخلي سعر الجرام أو السعر الإجمالي.':!/^\d{4}-\d\d-\d\d$/.test(o.d)?'اختاري التاريخ.':o.d>today()?'التاريخ لم يأتِ بعد.':'';
+ var m=$('aum'),o={u:r2(auVal('auu')),p:r2(auVal('aup')),d:$('aud').value.trim()};
+ m.textContent=!(g>0)?'أدخلي الوزن بالجرام.':!(o.p>0&&o.u>0)?'أدخلي سعر الجرام أو السعر الإجمالي.':!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.d)?'اختاري الشهر والسنة، مثل 2026-09.':o.d>auMon(today())?'هذا الشهر لم يأتِ بعد.':'';
  return m.textContent?null:o;
 }
 function auSave(id,e){
  var g=Math.round(auVal('aug')*1000)/1000,o=auRead(g),x=id&&auOf(id);if(!o)return;
  if(id&&!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
- if(x&&x.sale&&o.d>x.sale.d){$('aum').textContent='تاريخ الشراء بعد تاريخ البيع ('+auDay(x.sale.d)+').';return}
+ if(x&&x.sale&&o.d>auMon(x.sale.d)){$('aum').textContent='شهر الشراء بعد شهر البيع ('+auDay(x.sale.d)+').';return}
  o.n=$('aun').value.trim();o.k=AU.k;o.t=AU.t;o.v=$('auvs')?$('auvs').value:x?AU.o.v:auV().id;o.g=g;if(o.v!==auV().id){auC=o.v;auF='all'}if(auF!=='all'&&auF!==o.t)auF='all';
  if(!x){o.id=uid();auG().push(o);save();closePop();toast('دخلت الخزنة');if(e)burst(e.clientX,e.clientY,18);return}
  var ch=false;Object.keys(o).forEach(function(k){if(o[k]!==AU.o[k]){x[k]=o[k];ch=true}});
@@ -1349,14 +1351,14 @@ function auSave(id,e){
 }
 function auDel(id){S.gold=auG().filter(function(x){return x.id!==id});save();closePop();toast('حُذفت القطعة')}
 function auSell(id){
- var x=auOf(id);if(!x)return;var s=x.sale;AU={sell:1,by:'',g:x.g,cost:x.p,o:s?{u:s.u,p:s.p,d:s.d}:{}};
- sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(auNm(x))+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','تاريخ البيع',s?s.d:today(),'type="date" min="'+x.d+'" max="'+today()+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
+ var x=auOf(id);if(!x)return;var s=x.sale;AU={sell:1,by:'',g:x.g,cost:x.p,o:s?{u:s.u,p:s.p,d:auMon(s.d)}:{}};
+ sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(auNm(x))+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','شهر البيع',auMon(s?s.d:today()),'type="month" placeholder="2026-09" min="'+auMon(x.d)+'" max="'+auMon(today())+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
  auBtns('auSold(\''+id+'\',event)',s?'حفظ':'تأكيد البيع',s?'auBack(\''+id+'\')':'',['إلغاء البيع وإرجاعها للخزنة','تأكيد الإرجاع','undo']));auCalc();
 }
 function auSold(id,e){
  var x=auOf(id);if(!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
  var o=auRead(x.g),was=!!x.sale;if(!o)return;
- if(o.d<x.d){$('aum').textContent='تاريخ البيع قبل تاريخ الشراء ('+auDay(x.d)+').';return}
+ if(o.d<auMon(x.d)){$('aum').textContent='شهر البيع قبل شهر الشراء ('+auDay(x.d)+').';return}
  if(!same(o,AU.o)){x.sale=o;save();toast(was?'تم تعديل البيع':'تم تسجيل البيع')}
  closePop();if(!was&&e&&auWin(x)>=0)burst(e.clientX,e.clientY,18);
 }
