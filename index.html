@@ -297,6 +297,7 @@ textarea{line-height:1.7}
 .pbox.nt .dots i{flex-basis:32px}.pbox.nt .x{color:#2b1420}
 .pbox.ex textarea{min-height:110px;resize:vertical}
 .pbox.bk textarea{font-size:13px;direction:ltr;height:92px}
+.pbox.er label{display:block;margin-bottom:6px}.pbox.er .msg:empty{display:none}.pbox.er .colors button{display:grid;place-items:center;color:var(--mut)}.pbox.er .colors .on{outline:3px solid var(--pri);outline-offset:2px}
 .pbox p{margin:0;font-size:14px;color:var(--mut)}
 .opt{display:flex;align-items:center;gap:14px;border:2px solid var(--bd);background:none;border-radius:22px;padding:10px 12px;text-align:start;transition:transform .25s var(--spring)}
 .opt.on{border-color:var(--pri);background:var(--fill)}
@@ -478,11 +479,12 @@ var LP=null;
 document.addEventListener('pointerdown',function(e){
  var tr=e.target.closest&&e.target.closest('tr[data-rid]');if(!tr||e.target.closest('button'))return;
  if(LP)clearTimeout(LP.t);
- LP={x:e.clientX,y:e.clientY,t:setTimeout(function(){var id=tr.dataset.rid;LP=null;rpT=Date.now();try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}rowColor(id)},500)};
+ LP={x:e.clientX,y:e.clientY,t:setTimeout(function(){var id=tr.dataset.rid;LP=null;rpT=Date.now();try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}rowDlg(id)},500)};
 });
 document.addEventListener('pointermove',function(e){if(LP&&(Math.abs(e.clientX-LP.x)>10||Math.abs(e.clientY-LP.y)>10)){clearTimeout(LP.t);LP=null}});
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(LP){clearTimeout(LP.t);LP=null}})});
-function setRowColor(id,c){var l=curAch();if(l)l.rows.forEach(function(r){if(r.id===id){if(c)r.c=c;else delete r.c}});save();closePop()}
+var rowC='';
+function pickRowC(b,c){rowC=c;[].forEach.call(document.querySelectorAll('#pbox [data-rc]'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 var cf={notes:'all',lists:'all'},addCat=false,renCat=false,delCat=false,catMgr=false,lpT=0,CL=null;
 function inCat(k,x){var f=cf[k];return f==='all'||x.cat===f}
 function catOf(k){return cf[k]==='all'?null:cf[k]}
@@ -595,7 +597,21 @@ document.addEventListener('pointerdown',function(e){
 document.addEventListener('pointermove',function(e){if(CC&&(Math.abs(e.clientX-CC.x)>10||Math.abs(e.clientY-CC.y)>10)){clearTimeout(CC.t);CC=null}});
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(CC){clearTimeout(CC.t);CC=null}})});
 var rpT=0;
-function saveRow(id){var v=$('rnm').value.trim();if(!v)return;var l=curAch();if(l)l.rows.forEach(function(x){if(x.id===id)x.t=v});save();closePop()}
+/* يُكتب ما تغيّر فقط، حتى لا نمسح تعديلاً وصل من جهاز آخر والنافذة مفتوحة */
+function saveRow(id){
+ var t=$('ern').value.trim(),d=$('erd').value.trim(),e=$('era'),a=parseFloat(e.value)||0,m=$('erm'),l=curAch(),r=l&&l.rows.filter(function(x){return x.id===id})[0],o=rowO;
+ if(!t){m.textContent='أدخلي اسم البند.';return}
+ if(d&&!/^\d{4}-\d{2}$/.test(d)){m.textContent='اكتبي التاريخ بالسنة ثم الشهر، مثل 2026-09.';return}
+ if(e.validity.badInput){m.textContent='أدخلي مبلغاً صحيحاً.';return}
+ if(!r){closePop();toast('هذا البند لم يعد موجوداً');return}
+ var ch=false;
+ if(t!==o.t){r.t=t;ch=true}
+ if(d!==o.d){r.d=d;ch=true}
+ if(a!==o.a){r.a=a;ch=true}
+ if(rowC!==o.c){if(rowC)r.c=rowC;else delete r.c;ch=true}
+ if(ch){save();toast('تم تعديل البند')}
+ closePop();
+}
 var cpDup='';
 function pkey(s){return norm(s).replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
 var dupAsk=false;
@@ -853,13 +869,19 @@ function nameDlg(t,v,call){sheet('','<b>'+t+'</b><input id="rnm" aria-label="'+t
 function renameDlg(kind,id){var x=kind==='ach'?S.ach.filter(function(a){return a.id===id})[0]:findList(id);if(x)nameDlg('تعديل الاسم',x.name,'saveRename(\''+kind+'\',\''+id+'\')')}
 function editItem(id){var l=curList(),it=l&&l.items.filter(function(x){return x.id===id})[0];if(it)nameDlg('تعديل المهمة',it.t,'saveItem(\''+id+'\')')}
 function careRenDlg(){var t=careTabObj();if(t)nameDlg('تعديل اسم التبويب',t.name,'saveCareRen()')}
-function editRow(id){if(Date.now()-rpT<700)return;var l=curAch(),r=l&&l.rows.filter(function(x){return x.id===id})[0];if(r)nameDlg('تعديل اسم البند',r.t,'saveRow(\''+id+'\')')}
-function rowColor(id){sheet('','<b>لون السطر</b><div class="colors">'+ROWC.map(function(c,i){return '<button'+lab('لون '+(i+1))+' style="background:'+c+'" onclick="setRowColor(\''+id+'\',\''+c+'\')"></button>'}).join('')+'</div><div class="row"><button class="btn ghost" onclick="setRowColor(\''+id+'\',\'\')">بدون لون</button>'+closeB()+'</div>')}
+function editRow(id){if(Date.now()-rpT<700)return;rowDlg(id)}
+var rowO=null;
+function rowDlg(id){
+ var l=curAch(),r=l&&l.rows.filter(function(x){return x.id===id})[0];if(!r)return;
+ rowO={t:String(r.t||''),d:(r.d||'').slice(0,7),a:+r.a||0,c:r.c||''};rowC=rowO.c;
+ function cb(c,n){return '<button data-rc="'+c+'" class="'+(c===rowC?'on':'')+'" aria-pressed="'+(c===rowC)+'"'+lab(n)+' style="background:'+(c||'var(--card)')+'" onclick="pickRowC(this,\''+c+'\')">'+(c?'':ic('x'))+'</button>'}
+ sheet('er','<b>تعديل البند</b><div><label for="ern">البند</label><input id="ern" value="'+esc(rowO.t)+'"></div><div><label for="erd">التاريخ</label><input id="erd" type="month" value="'+esc(rowO.d)+'"></div><div><label for="era">المبلغ</label><input id="era" type="number" step="any" inputmode="decimal" value="'+(rowO.a||'')+'"></div><div><label>لون السطر</label><div class="colors">'+cb('','بدون لون')+ROWC.map(function(c,i){return cb(c,'لون '+(i+1))}).join('')+'</div></div><p class="msg out" id="erm" role="alert"></p><div class="row"><button class="btn" onclick="saveRow(\''+id+'\')">حفظ</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>');
+}
 function pickCat(k,id){sheet('','<b>نقل إلى تصنيف</b>'+(cats(k).length?'':'<p>لا توجد تصنيفات بعد. أضيفي تصنيفاً من أعلى الصفحة.</p>')+cats(k).map(function(c){return '<button class="btn ghost" onclick="setCat(\''+k+'\',\''+id+'\',\''+c.id+'\')">'+esc(c.name)+'</button>'}).join('')+'<button class="btn ghost" onclick="setCat(\''+k+'\',\''+id+'\',\'\')">بدون تصنيف</button><button class="btn" onclick="closePop()">إغلاق</button>')}
 function openSettings(){
  var c=look();
  function opt(id,bg,art,n,d){return '<button class="opt'+(c===id?' on':'')+'" aria-pressed="'+(c===id)+'" onclick="reveal(event,function(){setStyle(\''+id+'\')})"><em style="background:'+bg+'">'+art+'</em><span><b>'+n+'</b><small>'+d+'</small></span></button>'}
- sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.9</p>');
+ sheet('','<b>الإعدادات</b>'+(S.safes.length?'<button class="btn ghost" onclick="safesDlg()">'+ic('pen')+'تعديل أسماء الخزن</button>':'')+opt('classic','#8c1c46','<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f0707a"/><path d="M5 20q9-7 17 0t17-1M8 31q8-6 14 0t13-1" stroke="#ffd9a8" stroke-width="5" fill="none"/></svg>','الزهرة','لون مختلف لكل قسم (فاتح وداكن)')+opt('ramadan','#15215c',lantern(34,0,'#d8343f','#2f7bd6'),'رمضان','زينة وخيامية وفوانيس (داكن وفاتح)')+opt('fitr','#0b7c85','<svg width="48" height="48" viewBox="-6 -6 212 212" class="kk">'+kahka().replace('class="kah"','')+'</svg>','عيد الفطر','بلالين وكحك (فاتح وداكن)')+opt('adha','#4c9a45',sheep(52),'عيد الأضحى','الكعبة وخرفان وزينة دهبي (فاتح وداكن)')+'<button class="btn ghost" onclick="closePop();go(\'home\');intro()">إعادة عرض الدخلة</button><button class="btn" onclick="closePop()">إغلاق</button><p style="text-align:center">الإصدار 6.10</p>');
 }
 function openBackup(){sheet('bk','<b>نسخة احتياطية</b>'+acctRow()+'<p>لنقل بياناتك إلى جهاز أو رابط جديد: اضغطي «نسخ» ثم الصقي النص في «استيراد» هناك.</p><textarea id="bk" aria-label="النسخة الاحتياطية" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="copyBk()">نسخ النسخة الاحتياطية</button><b>استيراد</b><textarea id="bi" aria-label="استيراد" placeholder="الصقي النسخة هنا" dir="auto"></textarea><button class="btn red" onclick="doImport()">استيراد (يستبدل البيانات الحالية)</button><span id="bm" role="status" style="text-align:center"></span>'+closeB())}
 /* ---- ملاحظات ---- */
@@ -1066,7 +1088,7 @@ function vAch(){
  h+='<div class="card" data-f="tb" style="padding:8px 10px;overflow-x:auto"><table class="gt"><tr><th>#</th><th>البند</th><th>التاريخ</th><th>المبلغ</th><th></th></tr>';
  l.rows.slice().sort(function(a,b){return (a.d||'9999').localeCompare(b.d||'9999')}).forEach(function(r,i){h+='<tr data-rid="'+r.id+'" data-f="w'+r.id+'" oncontextmenu="return false" style="'+(r.c?'background:'+r.c+';color:#1a0f14':'')+'"><td>'+(i+1)+'</td><td class="go" onclick="editRow(\''+r.id+'\')">'+esc(r.t)+'</td><td>'+(r.d?new Date(r.d.slice(0,7)+'-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{month:'short',year:'numeric'}):'—')+'</td><td class="n">'+fmt(+r.a||0)+'</td><td class="n">'+(delRowId===r.id?'<button class="btn red s" onclick="delRow(\''+r.id+'\')">تأكيد</button><button class="x"'+lab('رجوع')+' onclick="delRowId=null;render()">'+ic('undo')+'</button>':'<button class="x"'+lab('حذف')+' style="color:inherit" onclick="delRowId=\''+r.id+'\';render()">'+ic('x')+'</button>')+'</td></tr>'});
  if(!l.rows.length)h+='<tr><td colspan="5" class="empty">لا توجد بنود بعد</td></tr>';
- return h+'<tr class="tt"><td colspan="3">الإجمالي</td><td colspan="2" class="n">'+fmt(achTotal(l))+'</td></tr></table></div><p class="hint">اضغطي مطوّلاً على أي سطر لتغيير لونه.</p>';
+ return h+'<tr class="tt"><td colspan="3">الإجمالي</td><td colspan="2" class="n">'+fmt(achTotal(l))+'</td></tr></table></div><p class="hint">اضغطي مطوّلاً على أي سطر لتعديل بياناته أو لونه.</p>';
 }
 /* ---- عناية ---- */
 function sqHtml(t){
