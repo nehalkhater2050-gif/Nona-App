@@ -134,7 +134,7 @@ nav button svg{width:24px;height:24px;transition:transform .5s var(--spring),col
 nav button.on svg{transform:translateY(-15px) scale(1.1);color:#3b1020}
 nav button.on{font-weight:700}
 #ind{position:absolute;top:0;inset-inline:6px;pointer-events:none}
-#ind div{width:12.5%;transform:translateX(calc(var(--i)*-100%));transition:transform .55s var(--spring)}
+#ind div{width:16.6667%;transform:translateX(calc(var(--i)*-100%));transition:transform .55s var(--spring)}
 #ind i{display:block;width:54px;height:54px;margin:-19px auto 0;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 0 0 6px var(--bg)}
 nav .on .d{stroke-dasharray:1;animation:draw .65s .12s var(--out) backwards}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -188,6 +188,10 @@ nav button.on::before{content:"";position:absolute;top:-18px;width:52px;height:5
 .en .grid .note{animation:swing .9s .1s var(--spring) backwards;transform-origin:50% 0}@keyframes swing{from{transform:rotate(7deg) scale(.8)}45%{transform:rotate(-3deg)}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#app .card:not(.ls),#app .lg,#app .hn{animation:sv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}@keyframes sv{from{scale:.9;translate:0 34px}}}}
 .btn.red{animation:shk .4s}@keyframes shk{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+/* تبويبات «فلوسي» الداخلية */
+.sub{display:flex;gap:4px;background:var(--card);border-radius:20px;padding:4px;margin-bottom:14px}
+.sub button{flex:1;border:0;background:none;min-height:46px;border-radius:16px;font-weight:600;font-size:15px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .25s var(--spring)}
+.sub button.on{background:var(--pri);color:var(--on)}.sub button:active{transform:scale(.94)}.sub svg.i{width:20px;height:20px}
 /* ---- ذهباتي: خزنة حديد والسبايك على الرفوف ---- */
 .auk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}
 .auk div{border-radius:18px;padding:9px 4px 7px;color:#3d2600;font-size:13px;font-weight:600;box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -3px 0 rgb(90 50 0/.22)}
@@ -217,6 +221,14 @@ nav button.on::before{content:"";position:absolute;top:-18px;width:52px;height:5
 .en .aud{animation:audo 1.25s both}.en .aud g{transform-origin:50px 50px;animation:auwh .55s ease-in-out both}
 @keyframes auwh{to{transform:rotate(200deg)}}
 @keyframes audo{0%,42%{visibility:visible;transform:none;opacity:1}88%{opacity:1}100%{visibility:visible;transform:rotateY(-108deg);opacity:0}}
+.auf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:12px}
+.auf button{border:0;background:none;padding:6px 0 5px;border-radius:16px;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:-.2px;display:grid;justify-items:center;gap:3px;transition:transform .25s var(--spring)}.auf button:active{transform:scale(.92)}
+.auf button.on{background:var(--card);color:var(--pri);font-weight:700;box-shadow:inset 0 0 0 2px var(--pri)}
+.auf svg{width:36px;height:30px;overflow:visible}
+.autp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.autp button{border:2px solid var(--bd);background:none;border-radius:16px;padding:8px 4px 6px;font-weight:600;font-size:15px;display:grid;justify-items:center;gap:4px;transition:transform .25s var(--spring)}.autp button:active{transform:scale(.94)}
+.autp button.on{border-color:var(--pri);background:var(--fill)}.autp svg{width:68px;height:44px;overflow:visible}
+.jw{overflow:visible}.sold .jw{opacity:.3;filter:grayscale(.55)}
+.twk{transform-box:fill-box;transform-origin:50% 50%;animation:twk 3.8s ease-in-out infinite}@keyframes twk{0%,55%,100%{transform:scale(0)}75%{transform:scale(1) rotate(45deg)}}
 .aush{animation:aush 5.5s ease-in-out infinite}@keyframes aush{0%,62%{transform:translateX(-70px) skewX(-20deg)}90%,100%{transform:translateX(200px) skewX(-20deg)}}
 .pbox.au label{display:block;margin-bottom:5px;font-size:14px}.pbox.au .two{margin:0}.pbox.au .msg{margin:0;color:var(--no)}.pbox.au .msg:empty{display:none}
 .aup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aup button{border:0;border-radius:16px;min-height:56px;color:#3d2600;font-weight:600;position:relative;opacity:.55;transition:opacity .2s,transform .25s var(--spring)}
@@ -744,6 +756,11 @@ var ICO={
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>'}
 function lab(t){return ' aria-label="'+t+'" title="'+t+'"'}
 var TABS=[['lists','قوائم'],['notes','ملاحظات'],['care','عناية'],['home','الرئيسية'],['acc','حساباتي'],['vault','الخزنة'],['gold','ذهباتي'],['ach','إنجازاتي']];
+/* الشريط اللي تحت: أقسام الفلوس التلاتة ورا زرار واحد، وبينهم تبويبات داخلية فوق */
+var MONEY=['acc','vault','gold'],lastM='acc',NAV=[['lists','قوائم'],['notes','ملاحظات'],['care','عناية'],['home','الرئيسية'],['money','فلوسي'],['ach','إنجازاتي']];
+function navOf(t){return MONEY.indexOf(t)<0?t:'money'}
+function navGo(n){go(n==='money'?(navOf(tab)==='money'?tab:lastM):n)}
+function subTabs(){return navOf(tab)!=='money'?'':'<div class="sub" role="group" aria-label="أقسام فلوسي">'+MONEY.map(function(k){var t=TABS.filter(function(x){return x[0]===k})[0];return '<button class="'+(k===tab?'on':'')+'" aria-pressed="'+(k===tab)+'" onclick="go(\''+k+'\')">'+ic(k)+t[1]+'</button>'}).join('')+'</div>'}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- الكوكب: طور الزهرة بيتغير مع كل قسم (زي أطوار القمر) ---- */
@@ -877,9 +894,10 @@ function render(keep){
  VK=vk;VI=i;VD=d;runNums();
 }
 function draw(){
- [].forEach.call($('nav').querySelectorAll('button'),function(b){var on=b.dataset.t===tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- $('ind').style.setProperty('--i',TABS.findIndex(function(t){return t[0]===tab}));
- $('app').innerHTML=(look()==='classic'?'':'<div class="gar"></div>')+(pmsg&&(tab==='notes'||tab==='lists')?'<div class="card out" data-f="pm">'+pmsg+'</div>':'')+({home:vHome,notes:vNotes,lists:vLists,vault:vVault,gold:vGold,acc:vAcc,ach:vAch,care:vCare})[tab]()+foot();
+ [].forEach.call($('nav').querySelectorAll('button'),function(b){var on=b.dataset.t===navOf(tab);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(navOf(tab)==='money')lastM=tab;
+ $('ind').style.setProperty('--i',NAV.findIndex(function(t){return t[0]===navOf(tab)}));
+ $('app').innerHTML=(look()==='classic'?'':'<div class="gar"></div>')+subTabs()+(pmsg&&(tab==='notes'||tab==='lists')?'<div class="card out" data-f="pm">'+pmsg+'</div>':'')+({home:vHome,notes:vNotes,lists:vLists,vault:vVault,gold:vGold,acc:vAcc,ach:vAch,care:vCare})[tab]()+foot();
 }
 var HK='';
 function hero(ch,dir){
@@ -1116,7 +1134,7 @@ function showReport(id){
  $('report').className='show';$('report').scrollTop=0;
 }
 /* ---- ذهباتي ----
-   القطعة: n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
+   القطعة: t النوع (AUT)، n الاسم، k العيار، g الوزن، u سعر الجرام، p الإجمالي، d تاريخ الشراء
    والبيع داخلها: sale:{u,p,d} بنفس المعنى، والوزن هو وزن القطعة */
 function auG(){return S.gold||(S.gold=[])}
 function fmtG(n){return (Math.round(n*1000)/1000).toLocaleString('en-US')+' جم'}
@@ -1133,24 +1151,56 @@ function auDefs(){
 function ingot(x){
  var w=Math.round(Math.min(100,70+Math.log(1+(+x.g||0))*7.5)),F='stroke-linejoin="round" stroke-width="5"',k=x.k;
  if(x.sale)return '<svg viewBox="0 0 160 84" style="width:'+w+'%" aria-hidden="true"><path d="M31 10H129L143 33H17zM17 33H143L157 79H3z" fill="#0004" stroke="#d9ab4d" stroke-width="1.800" stroke-dasharray="5 5" stroke-linejoin="round"/><g fill="#f1d79d" text-anchor="middle" font-family="Baloo Bhaijaan 2,Tahoma,sans-serif"><text x="80" y="55" font-size="17" font-weight="700">تم البيع</text><text x="80" y="71" font-size="13">عيار '+k+'، '+fmtG(x.g)+'</text></g></svg>';
- var c={24:['#f2b91f','#ffe887','#9c6500'],21:['#dd9c26','#f8d47a','#7c4a00'],18:['#d19351','#f3cfa4','#6f3f12']}[k];
+ var c=AUC[k];
  return '<svg viewBox="0 0 160 84" style="width:'+w+'%" aria-hidden="true"><path d="M31 10H129L143 33H17z" fill="url(#aut'+k+') '+c[1]+'" stroke="'+c[1]+'" '+F+'/><path d="M39 14H121L130 29H30z" fill="#fff" opacity=".28"/><path d="M17 33H143L157 79H3z" fill="url(#auf'+k+') '+c[0]+'" stroke="'+c[0]+'" '+F+'/><path d="M17 33H143" stroke="#fffbe6" stroke-width="2.500" stroke-linecap="round"/><path d="M26 40H134L144 74H16z" fill="none" stroke="'+c[2]+'" stroke-opacity=".45" stroke-width="1.500" stroke-linejoin="round"/>'+
  '<g text-anchor="middle" font-family="Baloo Bhaijaan 2,Tahoma,sans-serif" font-weight="700" fill="#432700" stroke="#fff3c0" stroke-opacity=".5" stroke-width="1.200" paint-order="stroke"><text x="80" y="57" font-size="18">عيار '+k+'</text><text x="80" y="72" font-size="14">'+fmtG(x.g)+'</text></g><g clip-path="url(#auc0)"><rect class="aush" x="0" y="28" width="22" height="56" fill="#fff" opacity=".38" style="animation-delay:-'+(x.id.charCodeAt(x.id.length-1)%11)*.5+'s;transform:translateX(-70px)"/></g></svg>';
 }
+/* ---- أشكال القطع: كل رسمة في مساحة 160×84 واقفة على خط 82 ---- */
+var AUT=[['bar','سبيكة'],['ban','غويشة'],['ear','حلق'],['ring','خاتم'],['chain','سلسلة'],['ans','أنسيال']],auF='all';
+var AUC={24:['#f2b91f','#ffe887','#8a5a00'],21:['#dd9c26','#f8d47a','#6f4300'],18:['#d19351','#f3cfa4','#66390f']};
+function auT(x){return x.t||'bar'}
+function auTn(t){return AUT.filter(function(a){return a[0]===t})[0][1]}
+function auNm(x){return x.n||auTn(auT(x))}
+function twk(x,y,z){return '<path class="twk" style="animation-delay:-'+(x*7%38)/10+'s" d="M'+x+' '+(y-z)+'Q'+x+' '+y+' '+(x+z)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+z)+'Q'+x+' '+y+' '+(x-z)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-z)+'z" fill="#fffdf0"/>'}
+function jewel(t,k){
+ var c=AUC[k],F='url(#auf'+k+') '+c[0],T='url(#aut'+k+') '+c[1],L=c[1],D=c[2];
+ /* سلسلة حلقات على أي مسار */
+ function links(d,w){return '<g fill="none" stroke-linecap="round"><path d="'+d+'" stroke="'+D+'" stroke-width="'+(w+1.6)+'"/><path d="'+d+'" stroke="'+c[0]+'" stroke-width="'+w+'"/><path d="'+d+'" stroke="'+L+'" stroke-width="'+w*.62+'" stroke-dasharray="'+w*.7+' '+w*1.25+'"/></g>'}
+ if(t==='bar')return '<path d="M31 10H129L143 33H17z" fill="'+T+'" stroke="'+L+'" stroke-width="5" stroke-linejoin="round"/><path d="M17 33H143L157 79H3z" fill="'+F+'" stroke="'+c[0]+'" stroke-width="5" stroke-linejoin="round"/><path d="M26 40H134L144 74H16z" fill="none" stroke="'+D+'" stroke-opacity=".45" stroke-width="1.500"/>';
+ if(t==='ban')return '<g fill="none"><ellipse cx="88" cy="41" rx="39" ry="34" stroke="'+D+'" stroke-width="15"/><ellipse cx="88" cy="41" rx="39" ry="34" stroke="'+c[0]+'" stroke-width="12"/><ellipse cx="76" cy="42" rx="39" ry="34" stroke="'+D+'" stroke-width="15.500"/><ellipse cx="76" cy="42" rx="39" ry="34" stroke="'+F+'" stroke-width="13"/><ellipse cx="76" cy="42" rx="39" ry="34" stroke="'+L+'" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="0 9.580"/><ellipse cx="76" cy="42" rx="43.500" ry="38.500" stroke="#fffbe6" stroke-opacity=".8" stroke-width="1.500"/></g>'+twk(44,20,10)+twk(116,62,7);
+ if(t==='ring')return '<g fill="none"><ellipse cx="84" cy="54" rx="24" ry="23" stroke="'+D+'" stroke-width="10"/><ellipse cx="78" cy="55" rx="24" ry="23" stroke="'+D+'" stroke-width="11"/><ellipse cx="78" cy="55" rx="24" ry="23" stroke="'+F+'" stroke-width="8.500"/><path d="M56 48a24 23 0 0112-13" stroke="#fffbe6" stroke-width="2.500" stroke-linecap="round"/></g><path d="M66 24L72 37H88L94 24z" fill="'+F+'" stroke="'+D+'" stroke-width="1.200" stroke-linejoin="round"/><path d="M68 3H92L102 13 80 33 58 13z" fill="#ffd9e6" stroke="#b64a76" stroke-width="1.400" stroke-linejoin="round"/><path d="M68 3L72 13H58zM92 3L88 13H102zM72 13H88L80 33z" fill="#fff" opacity=".75"/><path d="M72 13L80 3 88 13" fill="#ffb3cc"/>'+twk(94,8,10)+twk(62,64,6);
+ if(t==='ear'){var e=function(x){return '<g transform="translate('+x+' 0)"><path d="M0 16V8a5 5 0 0110 0v4" fill="none" stroke="'+c[0]+'" stroke-width="2.200" stroke-linecap="round"/><path d="M0 24C20 44 20 70 0 72C-20 70-20 44 0 24z" fill="'+F+'" stroke="'+D+'" stroke-width="1.400"/><path d="M0 39C9 50 9 62 0 63C-9 62-9 50 0 39z" fill="#2a1a08" stroke="'+L+'" stroke-width="1.600"/><circle cy="55" r="4.200" fill="#e2487c"/><circle cx="-1.300" cy="53.500" r="1.300" fill="#fff"/><circle cy="20" r="5.500" fill="'+T+'" stroke="'+D+'" stroke-width="1.200"/><circle cy="77" r="4" fill="'+T+'" stroke="'+D+'" stroke-width="1.200"/><path d="M-11 50q0-10 6-16" fill="none" stroke="#fffbe6" stroke-width="2" stroke-linecap="round"/></g>'};
+  return '<path d="M26 5H134M80 5V83" stroke="#a8742a" stroke-width="5" stroke-linecap="round"/>'+e(50)+e(110)+twk(62,34,8)+twk(122,62,7)}
+ if(t==='chain')return '<path d="M66 1H94C94 17 99 23 120 32C132 38 136 56 136 82H24C24 56 28 38 40 32C61 23 66 17 66 1z" fill="#6d1f38"/><path d="M66 1H76C74 22 62 30 46 40C36 47 33 62 33 82H24C24 56 28 38 40 32C61 23 66 17 66 1z" fill="#fff" opacity=".1"/>'+links('M64 14C58 34 68 52 80 54C92 52 102 34 96 14',4.6)+'<path d="M80 80C66 70 66 58 73.500 57.500C77.500 57 79.400 59.500 80 62C80.600 59.500 82.500 57 86.500 57.500C94 58 94 70 80 80z" fill="'+F+'" stroke="'+D+'" stroke-width="1.300"/><path d="M71.500 66q-.5-5 3.500-5" fill="none" stroke="#fffbe6" stroke-width="2" stroke-linecap="round"/>'+twk(90,60,8)+twk(64,24,6);
+ var ch=[[48,46],[64,52],[80,54],[96,52],[112,46]];
+ return '<path d="M12 62C6 50 22 44 80 44S154 50 148 62C158 76 138 83 80 83S2 76 12 62z" fill="#6d1f38"/><path d="M18 62C14 53 34 48 80 48" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>'+links('M80 14C118 14 134 24 134 33S112 54 80 54S26 42 26 33S42 14 80 14z',5)+
+ ch.map(function(p,i){var g='fill="'+(i%2?T:F)+'" stroke="'+D+'" stroke-width="1.100"',y=p[1]+6;return '<path d="M'+p[0]+' '+p[1]+'v6" stroke="'+c[0]+'" stroke-width="1.800"/>'+(i===2?'<path transform="translate('+p[0]+' '+(y+1)+')" d="M0 13C-9 6-8-1-4-1C-1.500-1-.4.6 0 2C.4.6 1.500-1 4-1C8-1 9 6 0 13z" '+g+'/>':i%2?'<path transform="translate('+p[0]+' '+(y+6)+') scale(1.050)" d="'+STAR+'" '+g+'/>':'<circle cx="'+p[0]+'" cy="'+(y+5)+'" r="5" '+g+'/>')}).join('')+twk(110,20,9)+twk(50,44,6);
+}
+/* السبيكة محفور عليها عيارها، وباقي القطع على قاعدة مكتوب عليها */
+function piece(x){
+ var t=auT(x),k=x.k;if(t==='bar')return ingot(x);
+ return '<svg viewBox="0 0 160 128" style="width:94%" aria-hidden="true"><g class="jw">'+jewel(t,k)+'</g><path d="M20 83H140L150 92H10z" fill="#a8742a"/><path d="M10 92H150V128H10z" fill="#5e3d10"/><path d="M10 92.500H150" stroke="#e7bb62" stroke-width="1.500"/><g text-anchor="middle" font-family="Baloo Bhaijaan 2,Tahoma,sans-serif" fill="#ffe9b4"><text x="80" y="107" font-size="15" font-weight="700">'+(x.sale?'تم البيع':'عيار '+k)+'</text><text x="80" y="122" font-size="12.500">'+(x.sale?'عيار '+k+'، ':'')+fmtG(x.g)+'</text></g></svg>';
+}
+function auSetF(t){auF=t;render()}
+function auTabs(){
+ return '<div class="auf" role="group" aria-label="نوع القطعة">'+[['all','الكل']].concat(AUT).map(function(a){return '<button class="'+(auF===a[0]?'on':'')+'" aria-pressed="'+(auF===a[0])+'" onclick="auSetF(\''+a[0]+'\')">'+(a[0]==='all'?ic('vault'):'<svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21).replace(/ class="twk"/g,' opacity="0"')+'</svg>')+a[1]+'</button>'}).join('')+'</div>';
+}
 function auShelf(x){
- var s=x.sale,w=s?auWin(x):0,nm=esc(x.n||'قطعة ذهب');
- return '<div class="aus" data-f="au'+x.id+'"><button class="aub'+(s?' sold':'')+'" aria-label="تعديل '+nm+'، عيار '+x.k+'، '+fmtG(x.g)+'" onclick="auDlg(\''+x.id+'\')">'+ingot(x)+'</button>'+
+ var s=x.sale,w=s?auWin(x):0,nm=esc(auNm(x));
+ return '<div class="aus" data-f="au'+x.id+'"><button class="aub'+(s?' sold':'')+'" aria-label="تعديل '+nm+'، عيار '+x.k+'، '+fmtG(x.g)+'" onclick="auDlg(\''+x.id+'\')">'+piece(x)+'</button>'+
  (s?'<button class="auc won" aria-label="تعديل بيع '+nm+'" onclick="auSell(\''+x.id+'\')"><small><span>الشراء</span><span>'+fmt(x.p)+'</span></small><small><span>البيع</span><span>'+fmt(s.p)+'</span></small><hr>'+(w<0?'الخسارة':'الربح')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span><small><span>فرق الجرام</span><span>'+auSg(r2(s.u-x.u))+'</span></small></button>':
  '<div class="auc buy"><small>إجمالي الشراء</small><span class="fig">'+fmt(x.p)+'</span><small>الجرام '+fmt(x.u)+'</small><button class="btn" onclick="auSell(\''+x.id+'\')">بيع</button></div>')+
  '<div class="aul"><b>'+nm+'</b><span>'+(s?'بيعت ':'')+auDay(s?s.d:x.d)+'</span></div></div>';
 }
+/* الموجود بتاريخ الشراء، والمباع ينزل تحته بتاريخ البيع. الأحدث فوق، ولو نفس اليوم فآخر ما اتسجل فوق */
+function auSort(a,f){return a.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return f(b.x).localeCompare(f(a.x))||b.i-a.i}).map(function(o){return o.x})}
 function vGold(){
- var G=auG(),H=G.filter(function(x){return !x.sale}).sort(function(a,b){return b.d.localeCompare(a.d)}),O=G.filter(function(x){return x.sale}).sort(function(a,b){return b.sale.d.localeCompare(a.sale.d)}),w=auSum(O,auWin);
- return auDefs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+'إضافة قطعة ذهب</button><div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
- '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
+ var A=auG(),G=auF==='all'?A:A.filter(function(x){return auT(x)===auF}),H=auSort(G.filter(function(x){return !x.sale}),function(x){return x.d}),O=auSort(G.filter(function(x){return x.sale}),function(x){return x.sale.d}),w=auSum(O,auWin);
+ return auDefs()+auTabs()+'<button class="btn w" onclick="auDlg(\'\')">'+ic('plus')+(auF==='all'?'إضافة قطعة ذهب':'إضافة '+auTn(auF))+'</button><div class="auk">'+[24,21,18].map(function(k){return '<div class="k'+k+'">عيار '+k+num('auk'+k,auSum(H.filter(function(x){return +x.k===k}),function(x){return x.g*100})/100,'fmtG','fig')+'</div>'}).join('')+'</div>'+
+ '<div class="auv" data-f="auv"><i></i><i></i><i></i><i></i><div class="aui">'+(H.length?H.map(auShelf).join(''):'<div class="aue">'+ic('gold')+'<p>'+(auF!=='all'&&A.length?'لا يوجد في الخزنة '+auTn(auF):G.length?'لا يوجد ذهب في الخزنة الآن':'الخزنة فارغة. أضيفي أول قطعة ذهب')+'</p></div>')+
  (O.length?'<div class="auh" data-f="auh"><span>ذهب تم بيعه</span><span>'+(w<0?'الخسارة ':'الربح ')+'<span class="fig '+(w<0?'dn':'up')+'">'+auSg(w)+'</span></span></div>'+O.map(auShelf).join(''):'')+
  '</div><div class="aud" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#3b3735"/><g stroke="#e9b93f" stroke-width="7" stroke-linecap="round"><path d="M50 10V90M15 30L85 70M85 30L15 70"/><circle cx="50" cy="50" r="29" fill="none" stroke-width="6"/><circle cx="50" cy="50" r="10" fill="#fff0b0" stroke-width="4"/></g></svg></div></div>'+
- (G.length?'<p class="hint">اضغطي على السبيكة لتعديل بياناتها أو حذفها'+(O.length?'، وعلى كارت الربح لتعديل البيع أو إلغائه':'')+'.</p>':'');
+ (G.length?'<p class="hint">اضغطي على أي قطعة لتعديل بياناتها أو حذفها'+(O.length?'، وعلى كارت الربح لتعديل البيع أو إلغائه':'')+'.</p>':'');
 }
 /* ---- نافذة الشراء والبيع: خانتا السعر مرتبطتان، آخر خانة كُتبت هي الأصل والأخرى تُحسب ---- */
 var AU=null;
@@ -1165,15 +1215,16 @@ function auCalc(by){
  if(AU.sell){var p=auVal('aup'),w=r2(p-AU.cost),e=$('aur');e.innerHTML=p?'<span>'+(w<0?'الخسارة':'الربح')+'</span><span class="fig '+(w<0?'out':'in')+'">'+auSg(w)+'</span>':'<span>إجمالي الشراء</span><span class="fig">'+fmt(AU.cost)+'</span>'}
 }
 function auK(k){AU.k=k;[].forEach.call(document.querySelectorAll('.aup button'),function(b){var on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function auTp(t){AU.t=t;[].forEach.call(document.querySelectorAll('.autp button'),function(b){var on=b.dataset.ty===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function auBtns(save,l,del,dl){return '<p class="msg out" id="aum" role="alert"></p><div class="row"><button class="btn" onclick="'+save+'">'+l+'</button><button class="btn ghost" onclick="closePop()">إلغاء</button></div>'+(del?'<button class="btn ghost" onclick="auAsk(this,\''+dl[1]+'\',function(){'+del+'})">'+ic(dl[2])+dl[0]+'</button>':'')}
 function auAsk(b,t,fn){if(b.dataset.c){fn();return}b.dataset.c='1';b.className='btn red';b.textContent=t}
 function auDlg(id){
- var x=id?auOf(id):{n:'',k:21,g:'',d:today()};if(!x)return;
- AU={by:'',k:+x.k,o:{n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
- sheet('au','<b>'+(id?'تعديل القطعة':'إضافة قطعة ذهب')+'</b><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
- auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: سبيكة، غويشة، خاتم"')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
+ var x=id?auOf(id):{n:'',t:auF==='all'?'bar':auF,k:21,g:'',d:today()};if(!x)return;
+ AU={by:'',k:+x.k,o:{t:auT(x),n:x.n,k:+x.k,g:x.g,u:x.u,p:x.p,d:x.d}};
+ sheet('au','<b>'+(id?'تعديل القطعة':'إضافة قطعة ذهب')+'</b><div class="autp" role="group" aria-label="نوع القطعة">'+AUT.map(function(a){return '<button data-ty="'+a[0]+'" onclick="auTp(\''+a[0]+'\')"><svg viewBox="0 0 160 84" aria-hidden="true">'+jewel(a[0],21)+'</svg>'+a[1]+'</button>'}).join('')+'</div><div class="aup" role="group" aria-label="العيار">'+[24,21,18].map(function(k){return '<button class="k'+k+'" data-k="'+k+'" onclick="auK('+k+')">عيار<b>'+k+'</b></button>'}).join('')+'</div>'+
+ auFld('aun','اسم القطعة (اختياري)',x.n,'placeholder="مثلاً: شبكتي، هدية ماما"')+'<div class="two">'+auFld('aug','الوزن بالجرام',x.g,'type="number" step="any" min="0" inputmode="decimal" oninput="auCalc()"')+auFld('aud','تاريخ الشراء',x.d,'type="date" max="'+today()+'"')+'</div>'+auPrices(x)+
  auBtns('auSave(\''+id+'\',event)',id?'حفظ':'ضعيها في الخزنة',id?'auDel(\''+id+'\')':'',['حذف القطعة','تأكيد الحذف','trash']));
- auK(AU.k);if(id)AU.by='p';
+ auK(AU.k);auTp(auT(x));if(id)AU.by='p';
 }
 /* يُرجع القيم أو يعرض سبب الرفض */
 function auRead(g){
@@ -1185,7 +1236,7 @@ function auSave(id,e){
  var g=Math.round(auVal('aug')*1000)/1000,o=auRead(g),x=id&&auOf(id);if(!o)return;
  if(id&&!x){closePop();toast('هذه القطعة لم تعد موجودة');return}
  if(x&&x.sale&&o.d>x.sale.d){$('aum').textContent='تاريخ الشراء بعد تاريخ البيع ('+auDay(x.sale.d)+').';return}
- o.n=$('aun').value.trim();o.k=AU.k;o.g=g;
+ o.n=$('aun').value.trim();o.k=AU.k;o.t=AU.t;o.g=g;if(auF!=='all'&&auF!==o.t)auF='all';
  if(!x){o.id=uid();auG().push(o);save();closePop();toast('دخلت الخزنة');if(e)burst(e.clientX,e.clientY,18);return}
  var ch=false;Object.keys(o).forEach(function(k){if(o[k]!==AU.o[k]){x[k]=o[k];ch=true}});
  if(ch){if(x.sale)x.sale.u=r2(x.sale.p/x.g);save();toast('تم تعديل القطعة')}closePop();
@@ -1193,7 +1244,7 @@ function auSave(id,e){
 function auDel(id){S.gold=auG().filter(function(x){return x.id!==id});save();closePop();toast('حُذفت القطعة')}
 function auSell(id){
  var x=auOf(id);if(!x)return;var s=x.sale;AU={sell:1,by:'',g:x.g,cost:x.p,o:s?{u:s.u,p:s.p,d:s.d}:{}};
- sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(x.n||'قطعة ذهب')+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','تاريخ البيع',s?s.d:today(),'type="date" min="'+x.d+'" max="'+today()+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
+ sheet('au','<b>'+(s?'تعديل بيع ':'بيع ')+esc(auNm(x))+'</b><p style="text-align:center">عيار '+x.k+'، '+fmtG(x.g)+'، اشتُريت '+auDay(x.d)+' بسعر '+fmt(x.u)+' للجرام</p>'+auFld('aud','تاريخ البيع',s?s.d:today(),'type="date" min="'+x.d+'" max="'+today()+'"')+auPrices(s||{})+'<div class="aur" id="aur" role="status"></div>'+
  auBtns('auSold(\''+id+'\',event)',s?'حفظ':'تأكيد البيع',s?'auBack(\''+id+'\')':'',['إلغاء البيع وإرجاعها للخزنة','تأكيد الإرجاع','undo']));auCalc();
 }
 function auSold(id,e){
@@ -1436,7 +1487,7 @@ function endIntro(){
  inR=setTimeout(stopIntro,660);
 }
 /* ---- بناء الثابت في الصفحة ---- */
-$('nav').innerHTML='<div id="ind"><div><i></i></div></div>'+TABS.map(function(t){return '<button data-t="'+t[0]+'" onclick="go(\''+t[0]+'\')">'+ic(t[0])+t[1]+'</button>'}).join('');
+$('nav').innerHTML='<div id="ind"><div><i></i></div></div>'+NAV.map(function(t){return '<button data-t="'+t[0]+'" onclick="navGo(\''+t[0]+'\')">'+ic(t[0]==='money'?'acc':t[0])+t[1]+'</button>'}).join('');
 buildSky();$('bset').innerHTML=ic('gear');$('bbk').innerHTML=ic('cloud');
 
 /* ---- Firebase login + cloud sync ---- */
